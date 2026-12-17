@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l1Z+5imsEb1ea7+hLU+1Oc0L3s8xf4QqEkiq/dLQGEA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Block UAT</title>
+<meta name="theme-color" content="#0F6B55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F6B55'/%3E%3Cpath fill='%23F2BE2F' d='M12 4.5 4.5 11h2v7.5h4v-4.5h3v4.5h4V11h2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F6F3;--sf:#fff;--sf2:#E9EFEB;--ink:#12201A;--mu:#5B6B63;--ln:#DCE5DF;--pr:#0F6B55;--prs:#D9EFE6;--prx:#fff;--ye:#F2BE2F;--wn:#8F5400;--wns:#FCEFCF;--er:#B3261E;--ers:#FBE4E1;--sh:0 1px 2px rgba(18,32,26,.05),0 6px 20px rgba(18,32,26,.05);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1512;--sf:#15201B;--sf2:#1D2B25;--ink:#E8F0EC;--mu:#9AAAA2;--ln:#293830;--pr:#4FD1A8;--prs:#163B2F;--prx:#05231A;--wn:#F2BE2F;--wns:#3B2D0E;--er:#FF9186;--ers:#42201C;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1512;--sf:#15201B;--sf2:#1D2B25;--ink:#E8F0EC;--mu:#9AAAA2;--ln:#293830;--pr:#4FD1A8;--prs:#163B2F;--prx:#05231A;--wn:#F2BE2F;--wns:#3B2D0E;--er:#FF9186;--ers:#42201C;--sh:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pr) 50%,transparent);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--sf);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--pr);display:grid;place-items:center;color:var(--ye)}
+.seg{display:inline-flex;background:var(--sf2);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mu);min-height:36px}
+.seg button.on{background:var(--sf);color:var(--pr);box-shadow:var(--sh)}
+.seg.w{display:flex;width:100%;margin:12px 0}
+.seg.w button{flex:1;min-height:40px}
+.app{max-width:1040px;margin:auto;display:block}
+main{padding:20px 16px 108px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:16px;font-weight:700;margin:26px 0 10px}
+.sub{font-size:13px;color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh);padding:18px;margin-top:14px}
+.list{padding:2px 16px}
+.hero{display:flex;align-items:center;gap:18px}
+.rw{position:relative;width:96px;height:96px;flex:none}
+.rw span{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800}
+.big{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--mu)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 0;border:0;border-top:1px solid var(--ln);background:none;text-align:left}
+.row:first-child{border-top:0}
+.row:active{background:var(--sf2)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--prs);color:var(--pr);display:grid;place-items:center;font-weight:800;flex:none}
+.grow{flex:1;min-width:0}.grow span{display:block}
+.t{font-weight:700}.s{font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.ok{background:var(--prs);color:var(--pr)}.wt{background:var(--wns);color:var(--wn)}.no{background:var(--sf2);color:var(--mu)}.er{background:var(--ers);color:var(--er)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:13px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:15px;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--pr);border-color:var(--pr);color:var(--prx)}
+.btn.d{color:var(--er)}.btn.b{width:100%;margin-top:14px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.srch{position:relative;margin-top:14px}
+.srch svg{position:absolute;left:14px;top:14px;color:var(--mu)}
+input,select{width:100%;min-height:48px;border:1px solid var(--ln);border-radius:13px;padding:0 14px;background:var(--sf);color:var(--ink);font:inherit;font-size:16px}
+.srch input{padding-left:42px}
+label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.mt{text-align:center;font-weight:800;font-size:17px}.mt span{display:block;font-size:13px;font-weight:500;color:var(--mu)}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center}
+.ib:disabled{opacity:.35}.ib.l svg{transform:scaleX(-1)}
+.empty{padding:28px 8px;text-align:center;color:var(--mu);font-size:14px}
+.warn{background:var(--wns);color:var(--wn);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin-top:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mon{border:1px solid var(--ln);border-radius:14px;padding:10px 6px;text-align:center;background:var(--sf)}
+.mon b{display:block;font-size:14px;margin-bottom:6px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln)}
+nav.tabs button{flex:1;min-height:54px;border:0;background:none;border-radius:14px;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700}
+nav.tabs button.on{color:var(--pr);background:var(--prs)}
+.solo nav.tabs{display:none}.solo main{padding-bottom:32px}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(8,18,14,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--sf);border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(28px);opacity:0}}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sh h2{margin:0;font-size:18px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--ln);font-size:14px}.kv span{color:var(--mu)}.kv b{text-align:right;font-weight:700}
+.rc{background:var(--sf2);border-radius:16px;padding:16px;margin:10px 0 16px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcs{display:flex;flex-wrap:wrap;gap:8px}
+.mc{min-height:44px;padding:0 16px;border-radius:13px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:14px}
+.mc.on{border-color:var(--pr);background:var(--prs);color:var(--pr)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:12px;border:2px dashed var(--ln);border-radius:16px;color:var(--mu);text-align:center;cursor:pointer}
+.drop b{color:var(--ink)}.drop img{max-width:100%;max-height:190px;border-radius:10px}
+.msg{color:var(--er);font-size:13px;font-weight:600;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:13px;font-size:14px;font-weight:600;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.solo .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+@media (min-width:860px){
+ .app:not(.solo){display:grid;grid-template-columns:210px 1fr;gap:12px;padding:0 16px}
+ nav.tabs{position:sticky;top:78px;align-self:start;flex-direction:column;background:none;border:0;padding:20px 0;gap:6px}
+ nav.tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;min-height:46px;font-size:14px}
+ main{padding:20px 0 40px}.ov{align-items:center}.sheet{border-radius:22px}.toast{bottom:28px}
+ .tiles{grid-template-columns:repeat(6,1fr)}
+}
+.out nav.tabs{display:none}.app.out{display:block!important}
+.row b{white-space:nowrap}.neg{color:var(--er)}
+.lg{max-width:420px;margin:0 auto}
+.lgp{background:var(--pr);color:var(--prx);border-radius:26px;padding:26px 22px 0;overflow:hidden}
+.lgp .logo{background:var(--prx);color:var(--pr);width:52px;height:52px;border-radius:16px;margin-bottom:16px}
+.lgp h1{font-size:26px}.lgp p{opacity:.88;font-size:14px;margin-top:6px}
+.lgp svg.hs{display:block;width:100%;height:56px;margin-top:16px;fill:currentColor;opacity:.16}
+.bars{display:flex;align-items:flex-end;gap:6px;height:112px}
+.bars button{flex:1;height:100%;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:0;color:var(--mu);font-size:11px;font-weight:700}
+.bars i{display:block;width:100%;background:var(--sf2);border-radius:7px 7px 3px 3px}
+.bars .on i{background:var(--pr)}.bars .on{color:var(--pr)}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button,nav,.seg,.chip{-webkit-user-select:none;user-select:none}
+img,svg{max-width:100%}
+.hero>*,.hd>*,.row>*,.mnav>*,.kv>*,.sh>*{min-width:0}
+.hero .big{font-size:clamp(19px,5.6vw,26px)}
+.big,.t,.kv b,.stat b{overflow-wrap:anywhere}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kv{align-items:baseline}
+.pf{display:block;width:100%;position:relative;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:#fff;padding:0}.pf img{display:block;width:100%;max-height:240px;object-fit:contain;background:#fff}.pf span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sk{height:62px;margin:10px 0;border-radius:14px;background:var(--sf2);animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{opacity:.45}}
+.btn:disabled{opacity:.6;cursor:default}
+.logo svg{display:block}
+
+.toast,.solo .toast{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
+@media (min-width:860px){.toast{top:84px;bottom:auto}}
+
+input[hidden]{display:none!important} @media(max-width:480px){nav.tabs button{font-size:10px;min-width:0}nav.tabs{gap:2px;padding-left:4px;padding-right:4px}}
+
+/* Mobile navigation clearance for hosting badge */
+@media(max-width:859px){nav.tabs{bottom:calc(48px + env(safe-area-inset-bottom,0px));padding-bottom:6px;box-shadow:0 -4px 18px rgba(0,0,0,.06)}main{padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))}nav.tabs button{min-width:0;font-size:10px;gap:4px;padding:3px 1px}nav.tabs button svg{width:20px;height:20px}body:has(.app:not(.out))::after{content:"";position:fixed;bottom:0;left:0;right:0;height:calc(48px + env(safe-area-inset-bottom,0px));background:var(--sf);z-index:19;pointer-events:none}}
+#loading[hidden]{display:none!important}#loading{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(8,20,15,.45);backdrop-filter:blur(5px);touch-action:none}
+.loading-panel{width:min(310px,100%);text-align:center;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:24px;padding:28px 20px;box-shadow:0 20px 80px #0003;animation:up .2s ease-out}.loading-orbit{width:66px;height:66px;position:relative;margin:0 auto 18px;display:grid;place-items:center}.loading-orbit::before{content:"";position:absolute;inset:0;border:4px solid var(--prs);border-top-color:var(--pr);border-radius:50%;animation:spin .85s linear infinite}.loading-orbit .logo{width:40px;height:40px}.loading-panel strong{display:block;font-size:16px}.loading-panel p{font-size:13px;color:var(--mu);margin-top:7px}.loading-track{height:4px;background:var(--sf2);border-radius:99px;overflow:hidden;margin:20px 12px 0}.loading-track i{display:block;width:38%;height:100%;background:var(--pr);border-radius:99px;animation:sweep 1.25s ease-in-out infinite alternate}@keyframes spin{to{transform:rotate(360deg)}}@keyframes sweep{from{transform:translateX(-20%)}to{transform:translateX(180%)}}.refresh-data{font-size:13px;color:var(--mu)}
+@media(prefers-reduced-motion:reduce){.loading-orbit::before,.loading-track i{animation:none!important}}
+
+.copyright{text-align:center;color:var(--mu);font-size:11px;padding:24px 8px 8px;letter-spacing:.02em}
+
+.pos{color:var(--pr)}
+
+.payment-banner{background:var(--prs);border-color:var(--pr);display:grid;gap:10px}.payment-heading{display:flex;align-items:center;gap:8px;color:var(--pr);font-weight:800}.payment-account{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sf);padding:14px;border-radius:14px}.payment-account .big{font-size:clamp(18px,5vw,25px);letter-spacing:.02em;overflow-wrap:anywhere}.payment-account .btn{min-height:40px}
+
+/* v0.8: Safe area for all mobile modal controls and Netlify badge. */
+@media(max-width:859px){
+ :root{--badge-clearance:64px;--mobile-bottom:calc(var(--badge-clearance) + env(safe-area-inset-bottom,0px))}
+ nav.tabs{bottom:var(--mobile-bottom)}
+ main{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
+ body:has(.app:not(.out))::after{height:var(--mobile-bottom)}
+ .ov{padding:calc(12px + env(safe-area-inset-top,0px)) 8px var(--mobile-bottom);overflow:hidden}
+ .ov .sheet{max-height:calc(100vh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:100%;padding:16px 16px 24px;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:24px;min-height:0}
+ .sheet .sh{position:sticky;top:-16px;background:var(--sf);z-index:2;padding:8px 0}
+ body:has(#ov .ov){overflow:hidden}
+ nav.tabs.many-tabs button{font-size:10px;line-height:1.15;min-height:54px}
+}
+@media(max-width:350px){nav.tabs.many-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px} .app:has(nav.tabs.many-tabs) main{padding-bottom:calc(238px + env(safe-area-inset-bottom,0px))}}
+.report-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-dates label{margin-top:0}.report-dates input{min-width:0}.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.report-actions .btn{flex:1;white-space:nowrap}.report-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.report-summary .card{margin:0;padding:16px}.report-summary .big{font-size:clamp(18px,4vw,26px);overflow-wrap:anywhere}.report-final{background:var(--prs);border-color:var(--pr)}.report-final .big{color:var(--pr)}.report-heading h2{margin-bottom:2px}.report-table{padding:0;overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}.report-table table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}.report-table th,.report-table td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}.report-table thead{background:var(--pr);color:var(--prx)}.report-table .money{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.report-table td:first-child{white-space:nowrap}.report-table tbody tr:nth-child(even){background:var(--sf2)}.report-table tfoot,.report-table .opening{background:var(--prs);font-weight:700}.report-table td:nth-child(2){overflow-wrap:anywhere;min-width:160px}.report-note{margin-top:14px;line-height:1.6}.report-table .sub{white-space:normal}.report-table th{font-weight:700}@media(max-width:420px){.report-summary{gap:8px}.report-summary .card{padding:12px}.report-summary .sub{font-size:12px}.report-dates{gap:8px}.report-actions .btn{font-size:13px;padding:0 10px}}
+/* On compact screens, display each transaction as a readable stacked ledger row. */
+@media(max-width:600px){
+ .report-dates{grid-template-columns:1fr}
+ .report-dates input[type=month]{font-size:15px}
+ .report-table table{min-width:0;display:block}
+ .report-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .report-table tbody,.report-table tfoot{display:block}
+ .report-table tbody tr,.report-table tfoot tr{display:grid;gap:0 8px;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;border-bottom:1px solid var(--ln)}
+ .report-table th,.report-table td{padding:4px 0;border:0;min-width:0!important}
+ .ledger-table tbody td:nth-child(1),.ledger-table tbody td:nth-child(2),.ledger-table tfoot th:first-child,.ledger-table td[colspan]{grid-column:1/-1}
+ .ledger-table tbody td:nth-child(1){font-size:12px;color:var(--mu);font-weight:600}
+ .ledger-table tbody td:nth-child(2){padding-bottom:10px}
+ .report-table .money{text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:12px;font-weight:700}
+ .ledger-table td:nth-child(3)::before,.ledger-table tfoot th:nth-child(2)::before{content:'Debit'}
+ .ledger-table td:nth-child(4)::before,.ledger-table tfoot th:nth-child(3)::before{content:'Kredit'}
+ .ledger-table td:nth-child(5)::before,.ledger-table tfoot th:nth-child(4)::before{content:'Saldo'}
+ .report-table .money::before{display:block;color:var(--mu);font-weight:500;font-size:11px;margin-bottom:4px}
+ .monthly-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .monthly-table td:first-child{grid-column:1/-1;font-weight:700;margin-bottom:4px}
+ .monthly-table td:nth-child(2)::before{content:'Iuran'}
+ .monthly-table td:nth-child(3)::before{content:'Masuk lainnya'}
+ .monthly-table td:nth-child(4)::before{content:'Pengeluaran'}
+ .monthly-table td:nth-child(5)::before{content:'Saldo akhir'}
+}
+
+/* v0.9 notification UI */
+.notif-head{position:relative;flex:none;color:var(--pr)}.notif-head[hidden]{display:none!important}.notif-count{position:absolute;right:-4px;top:-5px;border:2px solid var(--sf);background:var(--er);color:#fff;border-radius:20px;min-width:22px;padding:2px 4px;font-size:11px;font-weight:800}.notif-check{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:14px;font-weight:600}.notif-check input{width:20px;height:20px;min-height:0;accent-color:var(--pr);flex:none}#notif-list .row{min-height:76px}#notif-list .t{overflow-wrap:anywhere}
+
+.security-overlay{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px 16px calc(80px + env(safe-area-inset-bottom,0px));overflow:auto}.security-dialog{width:min(100%,420px);background:var(--sf);color:var(--ink);border-radius:18px;padding:20px;border:1px solid var(--ln);max-height:80vh;overflow:auto}.security-dialog h2{margin:0 0 8px}.security-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.v12-group{margin:12px 0;padding:10px;border:1px solid var(--ln);border-radius:12px}.v12-group.late{background:var(--wns)}.v12-group h3{font-size:14px;margin:0 0 8px}.v12-group .mcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.v12-group .mc{min-width:0;padding:8px 4px;white-space:normal;line-height:1.2}.v12-group .mc b,.v12-group .mc small{display:block;font-size:11px}.v12-group .mc small{font-weight:400;margin-top:4px}.v12-summary{padding:12px;border-radius:12px;background:var(--sf2)}.v12-summary .kv{gap:8px}.v12-summary .kv span{min-width:0}.v12-summary .kv b{white-space:nowrap}.v12-summary h3{margin:0 0 8px;font-size:14px}@media(max-width:360px){.v12-group .mcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v1.2.7: cash design system, scoped to cash view */
+.cash-page{display:grid;gap:12px;min-width:0}.cash-page .hd{align-items:center}.cash-page .hd .btn{min-height:40px;padding:0 13px;font-size:13px;border-radius:10px}.cash-page .mnav{margin:0}.cash-page .mnav .ib{border:0;background:transparent;width:40px;height:40px}.cash-page .mt{font-size:15px}.cash-page .card{margin:0;box-shadow:none;border-radius:16px;padding:16px}.cash-page h2{margin:8px 0 0}.cash-page .cash-hero{background:#0F6B55;color:#fff;border:0;padding:18px;border-radius:18px}.cash-hero .sub{color:#D9EFE6}.cash-hero .big{font-size:clamp(23px,5vw,32px);overflow-wrap:anywhere;margin:6px 0 12px}.cash-hero .kv{border-color:#ffffff40;padding:11px 0 0}.cash-hero .kv span{color:#D9EFE6}.cash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cash-grid .card{display:grid;gap:5px;padding:14px;align-content:start}.cash-grid strong{font-size:clamp(15px,3.5vw,23px);overflow-wrap:anywhere;line-height:1.3}.cash-page .cash-breakdown h3{font-size:15px;margin:0 0 6px}.cash-breakdown .kv:first-of-type{border:0}.cash-composition{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--sf2);margin:8px 0 10px}.cash-composition i{display:block;background:#0F6B55}.cash-composition i+i{background:#91C3B3}.cash-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:var(--mu)}.cash-legend span{display:flex;align-items:center;gap:5px}.cash-legend i{width:8px;height:8px;border-radius:2px;background:#0F6B55}.cash-legend span+span i{background:#91C3B3}.cash-page .cash-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--sf2);border-radius:13px;padding:4px}.cash-filter button{min-height:40px;border:0;background:none;color:var(--mu);border-radius:10px;font-size:12px;font-weight:700;padding:5px 2px}.cash-filter button.on{background:var(--pr);color:var(--prx)}.cash-page .cash-category{padding:12px 14px}.cash-category label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px}.cash-category select{appearance:none;padding-right:36px;min-height:44px;font-size:14px}.cash-select-wrap{position:relative}.cash-select-wrap>svg{position:absolute;right:13px;top:14px;pointer-events:none;transform:rotate(90deg);color:var(--mu)}.cash-page .cash-list{padding:2px 14px}.cash-list .row{gap:10px;padding:14px 0;min-height:72px}.cash-list .av{width:40px;height:40px}.cash-list .av.outflow{background:var(--ers);color:var(--er)}.cash-list .t,.cash-list .s{white-space:normal;overflow-wrap:anywhere}.cash-list .t{font-size:14px}.cash-list .s{font-size:12px;margin-top:3px}.cash-list .row>b{font-size:13px;white-space:normal;overflow-wrap:anywhere;text-align:right;max-width:42%;flex:none}.cash-page .cash-period{font-size:12px;color:var(--mu);margin:0}.cash-page .cash-period b{color:var(--ink)}@media(max-width:360px){.cash-page .card{padding:12px}.cash-list .row{gap:7px}.cash-list .av{width:32px;height:32px}.cash-list .row>b{font-size:12px}.cash-filter button{font-size:11px}}
+
+.chip.unpaid127{background:#FBE4E1;color:#B3261E}.chip.exempt127{background:#E6EFFB;color:#24569A}.stat-unpaid127{border-color:#E7B4AF;background:#FFF6F5}.stat-unpaid127 b,.stat-unpaid127 span{color:#B3261E}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo" id="lg"></span>Smart Block <span style="background:#fff0cf;color:#784800;padding:3px 7px;border-radius:6px;font-size:11px">UAT</span></div><button class="ib notif-head" id="notif-head" data-a="nshow" aria-label="Notifikasi" hidden></button></header>
+<div class="app out" id="app"><nav class="tabs" id="nav"></nav><main id="main"></main></div>
+<div id="ov"></div><div id="tt"></div>
+<div id="loading" hidden role="status" aria-live="polite"><div class="loading-panel"><div class="loading-orbit"><span class="logo">⌂</span></div><strong id="loading-title">Memuat data…</strong><p id="loading-detail">Mohon tunggu sebentar</p><div class="loading-track"><i></i></div></div></div>
+<script type="application/json" id="sb-config">{"apiUrl":"https://script.google.com/macros/s/AKfycbwHzx9KpdwUZgHJ7eJCZGPeG91j9vOhLYWVexEFXxURqkWynQfgjycXRJtWyiBCS5QR/exec","environment":"UAT"}</script>
+<script>
+'use strict';
+const SB_CFG=JSON.parse(document.getElementById('sb-config').textContent);
+const API_URL=SB_CFG.apiUrl, ENVIRONMENT=SB_CFG.environment;
+/* Smart Block - Frontend v1.2.7 — API terintegrasi */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IC = {
+  cashin: '<path d="M19 5 5 19M5 8v11h11"/>',
+  cashout: '<path d="M5 19 19 5M8 5h11v11"/>',
+  home: '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 010 6.8M18 14.3c2 .7 3.5 2.4 3.5 5.7"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  refresh: '<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>'
+};
+const ic = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const HOUSE = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.6 11.3a.9.9 0 00.6 1.6H5V20a1 1 0 001 1h4.2v-5.4h3.6V21H18a1 1 0 001-1v-7.1h1.8a.9.9 0 00.6-1.6z"/></svg>`;
+$('#lg').innerHTML = HOUSE(22);
+
+function normKd(s) {
+  const m = String(s || '').trim().toUpperCase().replace(/\s/g, '').match(/^([A-Z])(?:(\d{1,3})-|-?)(\d{1,3})$/);
+  return m ? m[1] + (m[2] ? String(Number(m[2])) : '') + '-' + String(Number(m[3])).padStart(2, '0') : '';
+}
+function kdFromAlamat(al) {
+  const m = String(al || '').trim().match(/^(?:blok\s+)?([a-z]+)\s*(\d{0,3})\s*(?:no\.?|nomor)\s*\.?\s*(\d{1,3})\s*$/i);
+  return m ? normKd(m[1][0] + m[2] + '-' + m[3]) : '';
+}
+const ROLE = { super: 'Super admin', admin: 'Admin', warga: 'Warga' };
+const SES = 'smart_block_uat_session_v11';
+try{localStorage.removeItem('smart_block_uat_session');}catch(e){}
+const S = { boot: true, user: null, token: null, tab: 'home', kk: null, q: '', sh: null, f: {}, err: '', busy: false, tmpPin: null };
+
+/* ---------- sesi & API ---------- */
+function saveSes() { try { sessionStorage.setItem(SES, JSON.stringify({ t: S.token, u: S.user, e: Date.now() + 6 * 36e5 - 6e4 })); } catch (e) {} }
+function loadSes() { try { const s = JSON.parse(sessionStorage.getItem(SES) || 'null'); if (s && s.e > Date.now()) { S.token = s.t; S.user = s.u; return true; } } catch (e) {} return false; }
+function clearSes() { try { sessionStorage.removeItem(SES); } catch (e) {} }
+
+let loadingCount=0, loadingTimer, slowTimer;
+function loadingStart(label){
+ const el=$('#loading'); if(!el)return;
+ if(++loadingCount===1){ $('#loading-title').textContent=label; $('#loading-detail').textContent='Mohon tunggu sebentar'; loadingTimer=setTimeout(()=>{el.hidden=false;$('#app').setAttribute('aria-busy','true');},180); slowTimer=setTimeout(()=>{$('#loading-detail').textContent='Masih terhubung ke server. Jangan tutup halaman.';},6500); }
+}
+function loadingEnd(){if(loadingCount>0&&--loadingCount===0){clearTimeout(loadingTimer);clearTimeout(slowTimer);$('#loading').hidden=true;$('#app').removeAttribute('aria-busy');}}
+const SEC_SENSITIVE_UI=new Set(['kk.save','kk.resetPin','kk.setActive','admin.resetPin','admin.assign','admin.save','admin.payment','admin.revoke','admin.setActive','periode.account','periode.handover','periode.save','periode.delete','settings.save','settings.arrears']);
+function confirmCredential(){return new Promise((resolve,reject)=>{const overlay=document.createElement('div');overlay.className='security-overlay';overlay.innerHTML='<section class="security-dialog" role="dialog" aria-modal="true" aria-labelledby="security-title"><h2 id="security-title">Konfirmasi keamanan</h2><p class="sub">Masukkan PIN atau password saat ini untuk melanjutkan perubahan sensitif.</p><label class="f" for="security-credential">PIN / password</label><input id="security-credential" type="password" maxlength="128" autocomplete="current-password"><div class="security-actions"><button type="button" class="btn b" id="security-cancel">Batal</button><button type="button" class="btn p b" id="security-ok">Konfirmasi</button></div></section>';document.body.appendChild(overlay);const input=overlay.querySelector('input');function close(ok){const secret=input.value;input.value='';overlay.remove();if(ok&&secret)resolve(secret);else reject(new Error('Perubahan dibatalkan'));}overlay.querySelector('#security-cancel').onclick=()=>close(false);overlay.querySelector('#security-ok').onclick=()=>{if(input.value)close(true);else input.focus();};overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close(false);}if(e.key==='Enter'){e.preventDefault();if(input.value)close(true);}});input.focus();});}
+async function secureLogout(){if(S.busy)return;const t=S.token;if(!t){logout();return;}S.busy=true;try{await post({action:'auth.logout',token:t,data:{}});logout();toast('Keluar dari semua perangkat.');}catch(e){if(S.token===t){logout();toast('Keluar lokal. Pembatalan sesi server belum terkonfirmasi.');}}finally{S.busy=false;render();}}
+
+async function post(body) {
+ if(SEC_SENSITIVE_UI.has(body.action))body={...body,reauth:await confirmCredential()};
+ const action=body.action; loadingStart(action==='login'?'Memeriksa akun…':action==='report.cash'?'Menyiapkan laporan…':action==='iuran.bukti'?'Memuat bukti pembayaran…':action==='pin.change'?'Mengubah PIN…':/\.(save|submit|manual|verify|delete|setActive|resetPin)$/.test(action)?'Menyimpan perubahan…':'Memuat data…');
+ try { return await request(body); } finally { loadingEnd(); }
+}
+
+async function request(body) {
+  if(!['UAT','PROD'].includes(ENVIRONMENT)||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL))throw new Error('URL API belum dikonfigurasi.');
+  if(!secureEndpointPromise)secureEndpointPromise=(async()=>{const r=await fetch(API_URL,{cache:'no-store',credentials:'omit'});const j=await r.json();if(!j.ok||j.environment!==ENVIRONMENT||j.security!=='1.1'||j.release!=='1.2.7')throw new Error('Environment atau versi backend tidak sesuai. Request diblokir.');})().catch(e=>{secureEndpointPromise=null;throw e;});
+  await secureEndpointPromise;
+  let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,environment:ENVIRONMENT,release:'1.2.7'}),cache:'no-store',credentials:'omit'});}catch(e){throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda.');}
+  let j;try{j=await r.json();}catch(e){throw new Error('Respons server tidak terbaca. Coba lagi.');}
+  if(!j.ok){if(/Sesi berakhir/.test(j.error||'')&&S.user&&body.token===S.token)logout(true);throw new Error(j.error||'Terjadi kesalahan');}return j;
+}
+let secureEndpointPromise=null;
+const READS = new Set(['config.get','iuran.list','kas.summary','transaksi.list','kk.list','periode.list','admin.list','admin.candidates']);
+const CACHE = new Map(), PENDING = new Map(); let generation=0;
+const TTL=30000;
+function invalidate(actions) { generation++; for(const [k,v] of CACHE) if(!actions || actions.includes(v.action)) CACHE.delete(k); PENDING.clear(); }
+const dependencies={ 'transaksi.save':['transaksi.list','kas.summary'], 'transaksi.delete':['transaksi.list','kas.summary'],  'kk.save':['kk.list','config.get','iuran.list','admin.list','admin.candidates'], 'kk.setActive':['kk.list','config.get','iuran.list','admin.list','admin.candidates'], 'anggota.save':['kk.list'], 'anggota.delete':['kk.list'], 'iuran.submit':['iuran.list','kas.summary'], 'iuran.manual':['iuran.list','kas.summary'], 'iuran.verify':['iuran.list','kas.summary'], 'pengeluaran.save':['pengeluaran.list','kas.summary'], 'pengeluaran.delete':['pengeluaran.list','kas.summary'], 'periode.save':['periode.list','kas.summary','config.get'], 'periode.delete':['periode.list','kas.summary','config.get'], 'settings.save':['config.get','iuran.list','kas.summary'], 'admin.assign':['admin.list','admin.candidates'], 'admin.revoke':['admin.list','admin.candidates'], 'admin.save':['admin.list','admin.candidates'], 'admin.setActive':['admin.list'], 'admin.resetPin':['admin.list'], 'kk.resetPin':[], 'pin.change':null };
+async function api(action,data={}) {
+ const token=S.token, key=JSON.stringify([token,action,data]);
+ if(!READS.has(action)) { const refreshKK=['kk.save','kk.setActive','kk.resetPin','anggota.save','anggota.delete'].includes(action);const r=await post({action,token,data,refreshKK}); if(action!=='me'&&action!=='iuran.bukti') { invalidate(dependencies[action]); F.freshAt=0; } if(Array.isArray(r.kk)){S.kk=r.kk;CACHE.set(JSON.stringify([token,'kk.list',{}]),{action:'kk.list',time:Date.now(),result:{ok:true,data:r.kk}});} return r; }
+ const hit=CACHE.get(key); if(hit && Date.now()-hit.time<TTL)return hit.result;
+ if(PENDING.has(key))return PENDING.get(key);
+ const gen=generation;
+ const p=post({action,token,data}).then(result=>{if(gen===generation&&token===S.token)CACHE.set(key,{action,time:Date.now(),result});return result;}).finally(()=>{if(PENDING.get(key)===p)PENDING.delete(key);});
+ PENDING.set(key,p);return p;
+}
+
+function logout(expired) {
+  S.user = null; S.token = null; S.kk = null; S.sh = null; S.tmpPin = null; S.f = {}; S.err = ''; S.q = '';
+  clearSes();
+  if (expired) toast('Sesi berakhir, silakan masuk lagi');
+  render();
+}
+
+async function run(fn) {
+  S.busy = true; S.err = ''; render();
+  try { await fn(); } catch (e) { S.err = e.message; } finally { S.busy = false; render(); }
+}
+
+async function reloadKK() { S.kk = (await api('kk.list')).data; }
+async function loadKK() {
+  S.kk = null; render();
+  try { await reloadKK(); } catch (e) { S.kk = []; toast(e.message); }
+  render();
+}
+
+let T;
+function toast(t) { $('#tt').innerHTML = `<div class="toast" role="status">${esc(t)}</div>`; clearTimeout(T); T = setTimeout(() => { $('#tt').innerHTML = ''; }, 3000); }
+
+/* ---------- tampilan ---------- */
+const vBoot = () => `<div class="lg" style="padding-top:48px;text-align:center"><div class="logo" style="margin:0 auto 14px;width:56px;height:56px;border-radius:17px">${HOUSE(32)}</div><p class="sub">Memuat aplikasi...</p></div>`;
+
+function vLogin() {
+  return `<div class="lg"><div class="lgp"><div class="logo">${HOUSE(30)}</div><h1>Selamat datang</h1><p>Masuk untuk mengelola data KK, iuran, dan kas lingkungan.</p><svg class="hs" viewBox="0 0 128 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[0, 26, 52, 78, 104].map((x, i) => `<path d="M${x} 44V${24 + i % 2 * 6}l12-10 12 10v${20 - i % 2 * 6}z"/>`).join('')}</svg></div>
+<div class="card"><label class="f" for="lu" style="margin-top:0">Nomor rumah atau username</label><input id="lu" placeholder="Contoh: C5-10" autocomplete="username" autocapitalize="characters" value="${esc(S.f.u || '')}"><label class="f" for="lp">PIN / Password</label><input id="lp" type="password" maxlength="128" placeholder="PIN warga / password Super Admin" autocomplete="current-password">${S.err ? `<p class="msg">${esc(S.err)}</p>` : ''}<button class="btn p b" data-a="login" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Memproses...' : 'Masuk'}</button><p class="sub" style="margin-top:14px;text-align:center">Belum punya PIN? Hubungi pengurus lingkungan.</p></div></div>`;
+}
+
+function kkRows() {
+  if (S.kk === null) return '<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+  const q = S.q.toLowerCase();
+  const r = S.kk.filter(k => (k.nama + ' ' + k.alamat + ' ' + k.kd + ' ' + k.noKK).toLowerCase().includes(q));
+  if (!r.length) return `<p class="empty">${S.kk.length ? 'Tidak ada KK yang cocok.' : 'Belum ada KK terdaftar. Ketuk Tambah untuk memulai.'}</p>`;
+  return r.map(k => `<button class="row" data-a="kk" data-v="${esc(k.id)}"><span class="av">${esc((k.nama || '?')[0])}</span><span class="grow"><span class="t">${esc(k.nama)}</span><span class="s">${esc(k.kd)}, ${esc(k.alamat)}, ${k.anggota.length + 1} jiwa</span></span><span class="chip ${k.aktif === 'Y' ? 'no' : 'er'}">${k.aktif === 'Y' ? esc(k.status) : 'Nonaktif'}</span></button>`).join('');
+}
+
+const vKK = () => `<div class="hd"><div><h1>Data KK</h1><p class="sub">${S.kk ? S.kk.filter(k => k.aktif === 'Y').length + ' KK aktif dari ' + S.kk.length + ' terdaftar' : 'Memuat data...'}</p></div><div style="display:flex;gap:8px;align-items:center"><button class="ib" data-a="reload" aria-label="Muat ulang">${ic('refresh', 20)}</button><button class="btn p" data-a="kkadd">${ic('plus', 18)}Tambah</button></div></div>
+<div class="srch">${ic('search', 18)}<input id="q" type="search" placeholder="Cari nama, alamat, atau No. KK" value="${esc(S.q)}" aria-label="Cari KK"></div>
+<div class="card list" id="list">${kkRows()}</div>`;
+
+const vHome = () => finGuard(() => staff() ? adminHome() : residentHome());
+
+const vAkun = () => `<h1>Akun</h1><div class="card"><div class="row" style="cursor:default;border:0"><span class="av">${esc((S.user.nama || '?')[0])}</span><span class="grow"><span class="t">${esc(S.user.nama)}</span><span class="s">${esc(S.user.username)}</span></span><span class="chip ok">${ROLE[S.user.role]}</span></div></div>
+<button class="btn b" data-a="tab" data-v="guide">Panduan penggunaan</button>${S.user.role==='admin'&&S.user.kkId?'<button class="btn b" data-a="tab" data-v="personal">Iuran pribadi</button>':''}<button class="btn b" data-a="chpin">${S.user.role==='super'?'Ganti password':'Ganti PIN'}</button><button class="btn d b" data-a="logout">Keluar</button><p class="sub" style="text-align:center;margin-top:18px">Smart Block, versi 1.2.7</p>`;
+
+const kkOf = () => S.kk.find(k => k.id === S.sh.id);
+// v1.2.1: monetary inputs are formatted for display only; API receives raw digits.
+const moneyFields = new Set(['fnom','fxamount','fpbalance','faramnt']);
+const moneyDigits = value => String(value ?? '').replace(/[^0-9]/g,'');
+const moneyFormat = value => moneyDigits(value).replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const field = (id, label, val, extra, first) => {
+  const money=moneyFields.has(id);
+  const attrs=money?'type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0"':(extra||'');
+  return `<label class="f" for="${id}"${first ? ' style="margin-top:0"' : ''}>${label}</label><input id="${id}" value="${esc(money?moneyFormat(val):(val||''))}" ${attrs}>`;
+};
+document.addEventListener('input', ev=>{
+  const el=ev.target;if(!el.matches?.('input[data-money="1"]'))return;
+  const raw=el.value, pos=el.selectionStart??raw.length;
+  const right=moneyDigits(raw.slice(pos)).length;
+  const formatted=moneyFormat(raw);if(raw===formatted)return;
+  el.value=formatted;let caret=formatted.length, remaining=right;
+  while(caret>0&&remaining>0){caret--;if(/[0-9]/.test(formatted[caret]))remaining--;}
+  el.setSelectionRange(caret,caret);
+});
+document.addEventListener('keydown',ev=>{
+  const el=ev.target;if(!el.matches?.('input[data-money="1"]')||el.selectionStart!==el.selectionEnd)return;
+  const p=el.selectionStart;
+  if(ev.key==='Backspace'&&p>0&&el.value[p-1]==='.')el.setSelectionRange(p-2,p);
+  if(ev.key==='Delete'&&el.value[p]==='.')el.setSelectionRange(p,p+2);
+});
+const sel = (id, label, opts, cur) => `<label class="f" for="${id}">${label}</label><select id="${id}">${opts.map(o => `<option ${cur === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+const wmsg = s => `Halo ${s.nama}, berikut akses aplikasi Smart Block.\nAlamat aplikasi: ${location.origin + location.pathname}\nNomor rumah: ${s.kd}\nPIN sementara: ${s.pin}\nSilakan masuk lalu ganti PIN Anda. Jangan bagikan PIN ini ke siapa pun.`;
+
+function sheet() {
+  const s = S.sh, f = S.f, bz = S.busy;
+  const err = S.err ? `<p class="msg">${esc(S.err)}</p>` : '';
+  const k = s.id && S.kk ? kkOf() : null;
+  let h = '', t = '';
+  if (s.t === 'kk') {
+    if (!k) { S.sh = null; return ''; }
+    t = esc(k.nama);
+    h = `<div class="kv"><span>No. KK</span><b>${esc(k.noKK)}</b></div><div class="kv"><span>Kode rumah</span><b>${esc(k.kd)}</b></div><div class="kv"><span>Alamat</span><b>${esc(k.alamat)}</b></div><div class="kv"><span>Status hunian</span><b>${esc(k.status)}</b></div><div class="kv"><span>No. WhatsApp</span><b>${esc(k.wa)}</b></div><div class="kv"><span>Status</span><b>${k.aktif === 'Y' ? 'Aktif' : 'Nonaktif'}</b></div>
+<div class="kv"><span>Mulai wajib iuran</span><b>${esc(k.iuranMulai||'Ikuti awal lingkungan')}</b></div><div class="kv"><span>Berakhir wajib iuran</span><b>${esc(k.iuranAkhir||'Tidak terbatas')}</b></div><h2>Anggota keluarga</h2><div class="row" style="cursor:default;min-height:54px"><span class="av">${esc((k.nama || '?')[0])}</span><span class="grow"><span class="t">${esc(k.nama)}</span><span class="s">Kepala keluarga</span></span></div>${k.anggota.map(a => `<button class="row" style="min-height:54px" data-a="agedit" data-v="${esc(a.id)}"><span class="av">${esc((a.nama || '?')[0])}</span><span class="grow"><span class="t">${esc(a.nama)}</span><span class="s">${esc(a.hubungan)}</span></span>${ic('chev', 18)}</button>`).join('')}
+<button class="btn b" data-a="agadd">${ic('plus', 18)}Tambah anggota</button>
+<div class="act" style="margin-top:12px"><button class="btn" data-a="kkedit">Ubah data</button><button class="btn" data-a="kkpin">Reset PIN</button></div>
+<button class="btn ${k.aktif === 'Y' ? 'd' : ''} b" data-a="kktgl">${k.aktif === 'Y' ? 'Nonaktifkan KK' : 'Aktifkan kembali'}</button>`;
+  }
+  if (s.t === 'kkform') {
+    t = k ? 'Ubah data KK' : 'Tambah KK';
+    h = field('f1', 'Nama kepala keluarga', f.nama, 'autocomplete="off"', 1) + field('f2', 'No. KK (16 digit)', f.noKK, 'inputmode="numeric" maxlength="16"') + field('f3', 'Alamat', f.alamat, 'placeholder="Blok A No. 4"') +
+      field('f4', 'Kode rumah (untuk login)', f.kd, 'placeholder="Otomatis, contoh C5-10 atau D3-12" autocapitalize="characters"') + '<p class="sub" style="margin-top:6px">Kode otomatis dari alamat (Cempaka 5 No.10 → C5-10). Dapat diubah manual.</p><button class="btn b" type="button" data-a="kdauto">Gunakan kode otomatis</button>' + field('f5', 'No. WhatsApp', f.wa, 'inputmode="tel" placeholder="0812xxxxxxx"') +
+      sel('f6', 'Status hunian', ['Tetap', 'Kontrak', 'Pendatang'], f.status) + '<h2>Masa wajib iuran</h2>' + field('fbillfrom','Mulai wajib iuran',f.iuranMulai||'','type="month"') + '<p class="sub">Kosong = mengikuti awal iuran lingkungan. KK baru: pilih bulan efektif mulai tinggal.</p>' + field('fbillto','Berakhir wajib iuran (opsional)',f.iuranAkhir||'','type="month"') + '<p class="sub">Bulan terakhir masih ditagih. Kosong = tidak terbatas.</p>' + err + `<button class="btn p b" data-a="kksave" ${bz ? 'disabled' : ''}>${bz ? 'Menyimpan...' : 'Simpan'}</button>`;
+  }
+  if (s.t === 'agform') {
+    t = s.aid ? 'Ubah anggota' : 'Tambah anggota';
+    h = field('g1', 'Nama lengkap', f.nama, 'autocomplete="off"', 1) + field('g2', 'NIK (opsional, 16 digit)', f.nik, 'inputmode="numeric" maxlength="16"') + sel('g3', 'Jenis kelamin', ['L', 'P'], f.jk) +
+      `<label class="f" for="g4">Tanggal lahir</label><input id="g4" type="date" value="${esc(f.tglLahir || '')}">` + sel('g5', 'Hubungan dalam keluarga', ['Istri', 'Suami', 'Anak', 'Orang tua', 'Famili lain'], f.hubungan) + field('g6', 'Pekerjaan', f.pekerjaan) + err +
+      `<button class="btn p b" data-a="agsave" ${bz ? 'disabled' : ''}>${bz ? 'Menyimpan...' : 'Simpan'}</button>` + (s.aid ? `<button class="btn d b" data-a="agdel">Hapus anggota</button>` : '');
+  }
+  if (s.t === 'send') {
+    t = s.first ? 'KK terdaftar' : 'PIN baru';
+    const wn = '62' + String(s.wa || '').replace(/^0/, '');
+    h = `<p class="sub">PIN sementara untuk ${esc(s.nama)}. PIN hanya tampil sekarang. Setelah ditutup, PIN hanya bisa direset.</p><div class="rc" style="text-align:center"><div class="sub">PIN sementara, kode rumah ${esc(s.kd)}</div><div class="big" style="letter-spacing:.2em">${esc(s.pin)}</div></div>
+<a class="btn p b" style="text-decoration:none" href="https://wa.me/${wn}?text=${encodeURIComponent(wmsg(s))}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a><button class="btn b" data-a="cpm">${ic('copy', 18)}Salin pesan</button>`;
+  }
+  if (s.t === 'pin') {
+    t = s.lock ? 'Buat PIN baru' : 'Ganti PIN';
+    h = `<p class="sub">${s.lock ? 'Demi keamanan, ganti PIN sementara Anda sebelum melanjutkan.' : 'Gunakan 6 digit angka yang mudah Anda ingat dan tidak dibagikan.'}</p>` +
+      (S.tmpPin ? '' : `<label class="f" for="p0">PIN / password saat ini</label><input id="p0" type="password" maxlength="128" autocomplete="current-password">`) +
+      `<label class="f" for="p1">${S.user.role==='super'?'Password baru (minimal 15 karakter)':'PIN baru (6 digit, bukan kombinasi umum)'}</label><input id="p1" type="password" inputmode="${S.user.role==='super'?'text':'numeric'}" maxlength="${S.user.role==='super'?128:6}" autocomplete="new-password"><label class="f" for="p2">Ulangi ${S.user.role==='super'?'password':'PIN'} baru</label><input id="p2" type="password" inputmode="${S.user.role==='super'?'text':'numeric'}" maxlength="${S.user.role==='super'?128:6}" autocomplete="new-password">${err}<button class="btn p b" data-a="pinsave" ${bz ? 'disabled' : ''}>${bz ? 'Menyimpan...' : 'Simpan PIN'}</button>`;
+  }
+  if (s.t === 'cfm') {
+    t = esc(s.title);
+    h = `<p>${esc(s.text)}</p>${err}<div class="act" style="margin-top:16px"><button class="btn" data-a="back">Batal</button><button class="btn ${s.danger ? 'd' : 'p'}" data-a="cfmok" ${bz ? 'disabled' : ''}>${bz ? 'Memproses...' : esc(s.btn)}</button></div>`;
+  }
+  return `<div class="ov" data-a="ovx"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2>${t}</h2>${s.lock ? '' : `<button class="ib" data-a="close" aria-label="Tutup">${ic('x')}</button>`}</div>${h}</div></div>`;
+}
+
+function render() {
+  const L = !!S.user, adm = L && S.user.role !== 'warga';
+  $('#app').className = 'app' + (L ? '' : ' out');
+  $('#nav').innerHTML = L ? (adm ? [['kk', 'users', 'Data KK'], ['akun', 'user', 'Akun']] : [['home', 'home', 'Beranda'], ['akun', 'user', 'Akun']])
+    .map(t => `<button data-a="tab" data-v="${t[0]}" class="${S.tab === t[0] ? 'on' : ''}">${ic(t[1])}${t[2]}</button>`).join('') : '';
+  $('#main').innerHTML = S.boot ? vBoot() : !L ? vLogin() : S.tab === 'kk' ? vKK() : S.tab === 'akun' ? vAkun() : vHome();
+  $('#ov').innerHTML = L && S.sh ? sheet() : '';
+}
+
+/* ---------- aksi ---------- */
+const g = id => { const value=$('#' + id).value.trim(); return moneyFields.has(id)?moneyDigits(value):value; };
+const ask = (title, text, btn, danger, op, extra) => { S.sh = Object.assign({ t: 'cfm', title: title, text: text, btn: btn, danger: danger, op: op, back: S.sh }, extra || {}); S.err = ''; render(); };
+
+async function act(a, v, b, ev) {
+  if (a === 'ovx') { if (ev.target !== b || (S.sh && S.sh.lock)) return; S.sh = null; S.err = ''; return render(); }
+  if (a === 'close') { S.sh = null; S.err = ''; return render(); }
+  if (a === 'back') { S.sh = S.sh.back; S.err = ''; return render(); }
+  if (a === 'tab') { S.tab = v; S.sh = null; scrollTo(0, 0); if (v === 'kk' && S.kk === null) return loadKK(); return render(); }
+  if (a === 'logout') return secureLogout();
+  if (a === 'login') {
+    const u = g('lu'), p = $('#lp').value; S.f = { u: u };
+    if (!u || !p || p.length>128) { S.err = 'Isi nomor rumah atau username dan PIN/password.'; return render(); }
+    return run(async () => {
+      const r = await post({ action: 'login', username: u, pin: p });
+      S.token = r.token; S.user = r.user; S.tmpPin = p; S.f = {}; saveSes();
+      S.tab = 'home';
+      S.sh = r.user.mustChange ? { t: 'pin', lock: 1 } : null;
+      
+    });
+  }
+  if (a === 'chpin') { S.sh = { t: 'pin' }; S.err = ''; return render(); }
+  if (a === 'pinsave') {
+    const o = S.tmpPin || ($('#p0') ? $('#p0').value : ''), n1 = $('#p1').value, n2 = $('#p2').value;
+    if (S.user.role==='super'?(n1.length<15||n1.length>128):!/^\d{6}$/.test(n1)) { S.err = S.user.role==='super'?'Password Super Admin minimal 15 karakter.':'PIN baru harus 6 digit angka.'; return render(); }
+    if (n1 === o) { S.err = 'PIN baru harus berbeda dari PIN lama.'; return render(); }
+    if (n1 !== n2) { S.err = 'Konfirmasi PIN/password tidak sama.'; return render(); }
+    return run(async () => {
+      const r = await api('pin.change', { oldPin: o, newPin: n1 });
+      S.token = r.token; S.user = r.user; S.tmpPin = null; saveSes(); S.sh = null; toast('PIN/password berhasil diganti');
+    });
+  }
+  if (a === 'reload') { invalidate(['kk.list']); F.freshAt=0; return loadKK(); }
+  if (a === 'kk') { S.sh = { t: 'kk', id: v }; S.err = ''; return render(); }
+  if (a === 'kkadd') { S.f = {iuranMulai:NOW}; S.sh = { t: 'kkform' }; S.err = ''; return render(); }
+  if (a === 'kkedit') { const k = kkOf(); S.f = { nama: k.nama, noKK: k.noKK, alamat: k.alamat, kd: k.kd, wa: k.wa, status: k.status,iuranMulai:k.iuranMulai||'',iuranAkhir:k.iuranAkhir||'' }; S.sh = { t: 'kkform', id: k.id, kdManual: true }; S.err = ''; return render(); }
+  if (a === 'kdauto') { S.sh.kdManual=false; $('#f4').value=kdFromAlamat(g('f3')); return; }
+  if (a === 'kksave') {
+    const f = S.f = { nama: g('f1'), noKK: g('f2'), alamat: g('f3'), kd: g('f4'), wa: g('f5'), status: $('#f6').value,iuranMulai:g('fbillfrom'),iuranAkhir:g('fbillto') };
+    if (!normKd(f.kd || kdFromAlamat(f.alamat))) { S.err='Kode rumah tidak valid. Contoh C5-10 atau D3-12.'; return render(); }
+    const k = S.sh.id ? kkOf() : null;
+    return run(async () => {
+      const r = await api('kk.save', Object.assign({ id: k ? k.id : undefined, rt: k ? k.rt : '', rw: k ? k.rw : '', catatan: k ? k.catatan : '' }, f));
+      await reloadKK(); S.f = {};
+      S.sh = r.pin ? { t: 'send', nama: f.nama, kd: r.kd, wa: r.wa, pin: r.pin, first: 1 } : { t: 'kk', id: r.id };
+      toast('Data KK disimpan');
+    });
+  }
+  if (a === 'kkpin') return ask('Reset PIN', 'PIN lama tidak akan berlaku lagi dan PIN sementara baru dibuat. Lanjutkan?', 'Reset PIN', false, 'resetpin', { id: S.sh.id });
+  if (a === 'kktgl') { const on = kkOf().aktif !== 'Y'; return ask(on ? 'Aktifkan KK' : 'Nonaktifkan KK', on ? 'KK akan dihitung kembali sebagai rumah aktif dan warganya bisa masuk lagi.' : 'KK tidak dapat login. Bulan ini menjadi bulan terakhir wajib iuran (kecuali tanggal akhir yang lebih awal sudah ditetapkan). Riwayat tetap tersimpan.', on ? 'Aktifkan' : 'Nonaktifkan', !on, 'tgl', { id: S.sh.id, on: on }); }
+  if (a === 'agadd') { S.f = {}; S.sh = { t: 'agform', kkId: S.sh.id }; S.err = ''; return render(); }
+  if (a === 'agedit') { const k = kkOf(), m = k.anggota.find(x => x.id === v); S.f = { nama: m.nama, nik: m.nik, jk: m.jk, tglLahir: m.tglLahir, hubungan: m.hubungan, pekerjaan: m.pekerjaan }; S.sh = { t: 'agform', kkId: k.id, aid: m.id }; S.err = ''; return render(); }
+  if (a === 'agsave') {
+    const f = S.f = { nama: g('g1'), nik: g('g2'), jk: $('#g3').value, tglLahir: $('#g4').value, hubungan: $('#g5').value, pekerjaan: g('g6') }, s0 = S.sh;
+    return run(async () => { await api('anggota.save', Object.assign({ id: s0.aid, kkId: s0.kkId }, f)); await reloadKK(); S.f = {}; S.sh = { t: 'kk', id: s0.kkId }; });
+  }
+  if (a === 'agdel') return ask('Hapus anggota', 'Anggota ini akan dihapus dari KK. Lanjutkan?', 'Hapus', true, 'agdel', { id: S.sh.kkId, aid: S.sh.aid });
+  if (a === 'cfmok') {
+    const s = S.sh;
+    return run(async () => {
+      if (s.op === 'resetpin') { const r = await api('kk.resetPin', { id: s.id }); S.sh = { t: 'send', nama: r.nama, kd: r.kd, wa: r.wa, pin: r.pin }; }
+      if (s.op === 'tgl') { await api('kk.setActive', { id: s.id, aktif: s.on ? 'Y' : 'N' }); await reloadKK(); S.sh = { t: 'kk', id: s.id }; toast(s.on ? 'KK diaktifkan' : 'KK dinonaktifkan'); }
+      if (s.op === 'agdel') { await api('anggota.delete', { id: s.aid }); await reloadKK(); S.sh = { t: 'kk', id: s.id }; toast('Anggota dihapus'); }
+    });
+  }
+  if (a === 'cpm') {
+    try { await navigator.clipboard.writeText(wmsg(S.sh)); toast('Pesan disalin'); } catch (e) { toast('Pesan gagal disalin'); }
+  }
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-a]');
+  if (b && !b.disabled) act(b.dataset.a, b.dataset.v, b, ev).catch(e => toast(e.message));
+});
+document.addEventListener('input', ev => { if(S.sh?.t==='kkform'){if(ev.target.id==='f4')S.sh.kdManual=true;if(ev.target.id==='f3'&&!S.sh.kdManual)$('#f4').value=kdFromAlamat(ev.target.value);} if (ev.target.id === 'q') { S.q = ev.target.value; $('#list').innerHTML = kkRows(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'lp') act('login', null, null, ev); });
+
+/* Finance and administration views — real API only */
+Object.assign(IC,{wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'});
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+const NOW=today.year+'-'+today.month, YEAR=+today.year, RP=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const F={year:YEAR,m:+today.month,seg:'pending',data:null,error:'',seq:0,freshAt:0,loadedYear:null};
+const ym=m=>F.year+'-'+String(m).padStart(2,'0'), monthTitle=()=>MN[F.m-1]+' '+F.year;
+const staff=()=>S.user.role!=='warga', superRole=()=>S.user.role==='super';
+const statuses={exempt:['Bebas iuran','exempt127'],na:['Tidak ditagih','no'],paid:['Terbayar','ok'],pending:['Menunggu','wt'],rejected:['Ditolak','er'],none:['Belum bayar','unpaid127']};
+const chipFin=s=>`<span class="chip ${statuses[s]?.[1]||'no'}">${statuses[s]?.[0]||'Belum bayar'}</span>`;
+const rec=(id,m)=>F.data.iuran.find(r=>r.kkId===id&&r.periode===ym(m));
+const billableFin=(id,m)=>(ym(m)>=(F.data.billStarts[id]||F.data.cfg.billStart)&&(!F.data.billEnds[id]||ym(m)<=F.data.billEnds[id]))||F.data.arrears.some(a=>a.kkId===id&&a.periode===ym(m));
+const isExempt126=(id,m)=>(F.data.exemptions[id]||[]).includes(ym(m));
+const statusFin=(id,m)=>['paid','pending'].includes(rec(id,m)?.status)?rec(id,m).status:isExempt126(id,m)&&billableFin(id,m)?'exempt':rec(id,m)?.status||(billableFin(id,m)?'none':'na');
+const monthNominal=(id,m)=>statusFin(id,m)==='exempt'?0:rec(id,m)?.nominal??F.data.arrears.find(a=>a.kkId===id&&a.periode===ym(m))?.nominal??F.data.cfg.nominal;
+const activeKK=()=>F.data.kk.filter(k=>k.aktif==='Y');
+const finBtn=(a,label,v='',cls='')=>`<button class="btn ${cls}" data-a="${a}" data-v="${esc(v)}">${label}</button>`;
+const finRow=(title,sub,right,a='',v='',opts={})=>`<${a?'button':'div'} class="row" ${a?`data-a="${a}" data-v="${esc(v)}"`:''}><span class="av">${opts.dues?ic('wallet',20):esc((title||'?')[0])}</span><span class="grow"><span class="t">${esc(title)}</span><span class="s" ${opts.dues?'style="white-space:normal;overflow-wrap:anywhere"':''}>${esc(sub)}</span>${opts.meta?`<span class="s" style="white-space:normal">${esc(opts.meta)}</span>`:''}</span>${right}</${a?'button':'div'}>`;
+async function loadFinance(force=false,background=false){if(force){invalidate();F.freshAt=0;}if(F.data&&F.loadedYear===F.year&&Date.now()-F.freshAt<TTL){render();return;}const seq=++F.seq,token=S.token,year=F.year;if(F.loadedYear!==year)F.data=null;F.error='';if(!S.busy)render();try{const r=await (background?request:post)({action:'finance.bundle',token,data:{year},background});if(seq!==F.seq||token!==S.token)return;installFinance(r,year);}catch(e){if(seq===F.seq){F.error=e.message;F.freshAt=0;}}if(seq===F.seq&&(!background||!S.sh&&!S.busy))render();}
+function installFinance(r,year){N.seq++;N.working=false;F.data={cfg:r.cfg,iuran:r.iuran,kas:r.kas,expenses:r.expenses,kk:r.kk,periods:r.periods,admins:r.admins,paymentOptions:r.paymentOptions||[],arrears:r.arrears||[],billStarts:r.billStarts||{},billEnds:r.billEnds||{},exemptions:r.exemptions||{},terms:r.terms||[]};F.freshAt=Date.now();F.loadedYear=year;F.error='';if(staff())S.kk=r.kk;applyNotifications(r.notifications);}
+function finNav(){return `<div class="mnav"><button class="ib l" data-a="fmonth" data-v="-1">${ic('chev')}</button><div class="mt">${monthTitle()}</div><button class="ib" data-a="fmonth" data-v="1" ${ym(F.m)>=NOW?'disabled':''}>${ic('chev')}</button></div>`;}
+function finGuard(fn){return F.error?`<div class="card"><p class="msg">${esc(F.error)}</p>${finBtn('freload','Coba lagi')}</div>`:!F.data?'<div class="card"><div class="sk"></div><p class="sub">Memuat data...</p></div>':fn();}
+const currentCash=()=>F.data.kas.months.find(r=>r.ym===ym(F.m));
+function adminHome(){const m=F.m,a=F.data.kk.filter(k=>statusFin(k.id,m)!=='na'),free=a.filter(k=>billableFin(k.id,m)&&isExempt126(k.id,m)),due=a.filter(k=>!(billableFin(k.id,m)&&isExempt126(k.id,m))),paid=due.filter(k=>statusFin(k.id,m)==='paid'),pending=a.filter(k=>statusFin(k.id,m)==='pending'),unpaid=due.filter(k=>statusFin(k.id,m)!=='paid'&&statusFin(k.id,m)!=='pending'),p=due.length?Math.round(100*paid.length/due.length):0,target=due.reduce((n,k)=>n+monthNominal(k.id,m),0);return `<h1>Ringkasan iuran</h1>${finNav()}<div class="card hero"><div class="rw"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--sf2)" stroke-width="9"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--pr)" stroke-width="9" stroke-dasharray="${p*2.136} 214" transform="rotate(-90 40 40)"/></svg><span>${due.length?p+'%':'—'}</span></div><div><div class="sub">Target iuran bulan tagihan</div><div class="big">${RP(target)}</div><div class="sub">${paid.length} dari ${due.length} KK wajib iuran</div><div class="sub">Kas iuran diterima: ${RP(currentCash()?.pemasukan||0)}</div></div></div><div class="grid3">${[[a.length,'KK ditagih / bebas'],[due.length,'Wajib iuran'],[paid.length,'Terbayar wajib'],[pending.length,'Menunggu verifikasi'],[unpaid.length,'Belum bayar'],[free.length,'Bebas iuran']].map(([n,t])=>`<div class="stat ${t==='Belum bayar'&&n?'stat-unpaid127':''}"><b>${n}</b><span>${t}</span></div>`).join('')}</div><div class="card"><div class="kv"><span>Sisa tagihan wajib (termasuk pending)</span><b>${RP(due.filter(k=>statusFin(k.id,m)!=='paid').reduce((n,k)=>n+monthNominal(k.id,m),0))}</b></div><p class="sub">Penerimaan kas aktual tidak sama dengan pelunasan bulan tagihan. Pembayaran lama yang sudah diterima tetap tercatat.</p></div><h2>Perlu diverifikasi${N.count===null?'':' ('+N.count+')'}</h2><p class="sub">Semua periode tagihan · satu baris per laporan</p><div class="card list">${N.data.map(r=>finRow(r.nama+' · '+r.kd,(r.periodes||[r.periode]).map(reportPeriod).join(', ')+' · '+RP(r.nominal),'<span class="chip wt">Cek bukti</span>','nopen',r.id,{dues:true})).join('')||(N.count===null?'<p class="empty">Memuat laporan…</p>':'<p class="empty">Tidak ada laporan menunggu.</p>')}${N.count>N.data.length?'<p class="sub">Menampilkan 200 laporan terbaru.</p>':''}</div>`;}
+const periodLabel = ym => MN[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
+function paymentBanner(){const p=F.data.cfg.payment;if(!p)return `<div class="warn">Rekening iuran periode aktif belum tersedia. Hubungi pengurus sebelum melakukan transfer.</div>`;return `<section class="card payment-banner"><div class="payment-heading">${ic('wallet',20)} Rekening pembayaran iuran</div><p class="sub">Pembayaran iuran periode ${esc(periodLabel(p.mulai))} – ${esc(periodLabel(p.selesai))} dilakukan ke rekening berikut.</p><div class="payment-account"><div><div class="sub">${esc(p.bank)}</div><div class="big">${esc(p.noRekening)}</div><div class="sub">a.n. ${esc(p.atasNama)}</div></div>${finBtn('fcopybank',ic('copy',18)+' Salin','','')}</div><div class="sub">Ketua: ${esc(p.ketua)}</div></section>`;}
+function residentHome(){const id=S.user.kkId,m=F.m,r=rec(id,m),s=statusFin(id,m),late=F.data.paymentOptions.filter(x=>x.kind==='late'),eligible=F.data.paymentOptions;return `<p class="sub">Selamat datang</p><h1>${esc(S.user.nama)}</h1>${paymentBanner()}${finNav()}<div class="card"><div class="sub">Iuran ${monthTitle()}</div><div class="big">${s==='na'?'—':RP(monthNominal(id,m))}</div>${chipFin(s)}<p class="sub" style="margin-top:10px">${s==='exempt'?'Anda bebas iuran rutin untuk bulan ini karena masa jabatan pengurus.':s==='na'?'Bulan ini tidak termasuk tagihan Smart Block.':s==='paid'?'Terima kasih, iuran sudah tercatat.':s==='pending'?'Bukti sudah dikirim, menunggu verifikasi.':s==='rejected'?esc(r.catatan||'Laporan ditolak. Silakan kirim kembali.'):'Unggah bukti transfer agar admin bisa memverifikasi.'}</p>${late.length?`<p class="sub">${late.length} bulan tunggakan · ${RP(late.reduce((n,x)=>n+x.nominal,0))}</p>`:''}${eligible.length?finBtn('freport','Lapor iuran','','p b'):''}${r?.hasBukti?finBtn('fproof','Lihat bukti',r.id,'b'):''}</div><div class="card"><div class="sub">Saldo kas ${esc(F.data.cfg.namaBlok)}, ${monthTitle()}</div><div class="big">${currentCash()?.saldo==null?'Belum ada periode':RP(currentCash().saldo)}</div>${finBtn('tab','Lihat pengeluaran kas','kas','b')}</div><h2>Riwayat ${F.year}</h2><div class="tiles">${MN.map((n,i)=>`<button class="mon" data-a="fpick" data-v="${i+1}" ${ym(i+1)>NOW?'disabled':''}><b>${n.slice(0,3)}</b>${ym(i+1)>NOW&&!rec(id,i+1)&&!isExempt126(id,i+1)?'<span class="chip no">—</span>':chipFin(statusFin(id,i+1))}</button>`).join('')}</div>`;}
+function finIuran(){const m=F.m,a=F.data.kk.filter(k=>statusFin(k.id,m)!=='na'),groups={paid:[],pending:[],none:[],exempt:[]};a.forEach(k=>{const s=statusFin(k.id,m);groups[s==='rejected'?'none':s].push(k)});return `<h1>Iuran warga</h1>${finNav()}<div class="seg w">${Object.entries(groups).map(([s,l])=>`<button class="${F.seg===s?'on':''}" data-a="fseg" data-v="${s}">${statuses[s][0]} ${l.length}</button>`).join('')}</div><div class="card list">${groups[F.seg].map(k=>{const r=rec(k.id,m);return finRow(k.nama,k.alamat,chipFin(statusFin(k.id,m)),r&&statusFin(k.id,m)!=='exempt'?'fproof':statusFin(k.id,m)==='exempt'||k.aktif!=='Y'?'':'fmanual',r?r.id:k.id)}).join('')||'<p class="empty">Tidak ada data di kategori ini.</p>'}</div>${finBtn('fmanualchoose','Catat pembayaran iuran (pilih KK)','','p b')}${finBtn('fwa','Salin rekap WhatsApp','','b')}`;}
+const cashDateUI=d=>{const p=String(d||'').split('-');return p.length===3?Number(p[2])+' '+(MN[Number(p[1])-1]||'').slice(0,3)+' '+p[0]:String(d||'');};
+const cashMonthsUI=a=>Array.isArray(a)?a.map(x=>reportPeriod(x.periode)).join(', '):'';
+function finKas(){
+ const r=currentCash(),p=F.data.kas.periods.find(p=>p.mulai<=ym(F.m)&&p.selesai>=ym(F.m)),mx=Math.max(1,...F.data.kas.months.map(x=>Math.abs(x.saldo||0)));
+ const income=Number(r?.totalPemasukan||0),dues=Number(r?.pemasukan||0),other=Number(r?.pemasukanLain||0),out=Number(r?.pengeluaran||0),opening=r?.saldo==null?null:Number(r.saldo)-income+out;
+ const ratio=income>0?Math.max(0,Math.min(100,100*dues/income)):0,otherRatio=income>0?100-ratio:0;
+ const filter=F.transFilter||'all',category=F.transCategory||'all';
+ const rows=F.data.expenses.filter(x=>x.tanggal.slice(0,7)===ym(F.m)&&(filter==='all'||x.jenis===filter)&&(filter!=='pemasukan'||category==='all'||(category==='iuran'?x.source==='iuran':x.source!=='iuran')));
+ return `<section class="cash-page"><div class="hd"><h1>Kas ${esc(F.data.cfg.namaBlok)}</h1>${staff()?finBtn('fexpense','+ Catat','','p'):''}</div>${finNav()}
+ <div class="card cash-hero"><div class="sub">Saldo kas akhir</div><div class="big">${r?.saldo==null?'Belum ada periode':RP(r.saldo)}</div><div class="kv"><span>Saldo awal</span><b>${opening===null?'—':RP(opening)}</b></div></div>
+ <div class="cash-grid"><div class="card"><span class="pos">${ic('cashin',18)}</span><span class="sub">Total pemasukan</span><strong class="pos">${RP(income)}</strong></div><div class="card"><span class="neg">${ic('cashout',18)}</span><span class="sub">Total pengeluaran</span><strong class="neg">${RP(out)}</strong></div></div>
+ <div class="card cash-breakdown"><h3>Rincian pemasukan</h3><div class="kv"><span>Iuran rutin</span><b>${RP(dues)}</b></div><div class="kv"><span>Pemasukan lainnya</span><b>${RP(other)}</b></div><div class="cash-composition" role="img" aria-label="Komposisi pemasukan: iuran ${Math.round(ratio)} persen"><i style="width:${ratio}%"></i><i style="width:${otherRatio}%"></i></div><div class="cash-legend"><span><i></i>Iuran rutin</span><span><i></i>Pemasukan lainnya</span></div></div>
+ <p class="cash-period">${p?esc('Periode '+p.mulai+' – '+p.selesai+' · '+p.adminNama):'Hubungi pengurus untuk mengatur periode kepengurusan.'}</p>
+ <h2>Riwayat transaksi</h2><div class="cash-filter" role="group" aria-label="Filter riwayat transaksi">${[['all','Semua'],['pemasukan','Pemasukan'],['pengeluaran','Pengeluaran']].map(([k,n])=>`<button data-a="ftransfilter" data-v="${k}" aria-pressed="${filter===k}" class="${filter===k?'on':''}">${n}</button>`).join('')}</div>
+ ${filter==='pemasukan'?`<div class="card cash-category"><label for="cash-category">Kategori pemasukan</label><div class="cash-select-wrap"><select id="cash-category">${[['all','Semua pemasukan'],['iuran','Iuran rutin'],['other','Pemasukan lainnya']].map(([k,n])=>`<option value="${k}" ${category===k?'selected':''}>${n}</option>`).join('')}</select>${ic('chev',16)}</div></div>`:''}
+ <div class="card list cash-list">${rows.map(x=>{const dues=x.source==='iuran',isIn=x.jenis==='pemasukan',a=dues?'fduesdetail':staff()?'fexpense':'',tag=a?'button':'div';return `<${tag} class="row" ${a?`data-a="${a}" data-v="${esc(x.id)}"`:''}><span class="av ${isIn?'':'outflow'}">${ic(dues?'wallet':isIn?'cashin':'cashout',20)}</span><span class="grow"><span class="t">${esc(x.keterangan)}</span><span class="s">${esc(dues?cashMonthsUI(x.allocations)||'Bulan iuran tidak tersedia':x.kategori)}</span><span class="s">${esc([cashDateUI(x.tanggal),dues?x.metodeBayar:''].filter(Boolean).join(' · '))}</span></span><b class="${isIn?'pos':'neg'}">${isIn?'+':'−'}${RP(x.jumlah)}</b></${tag}>`;}).join('')||'<p class="empty">Belum ada transaksi.</p>'}</div>
+ <h2>Saldo per bulan</h2><div class="card"><div class="bars">${F.data.kas.months.map((x,i)=>`<button data-a="fpick" data-v="${i+1}" ${x.ym>NOW?'disabled':''} class="${i+1===F.m?'on':''}" aria-label="${esc(x.ym+' '+(x.saldo==null?'belum ada periode':RP(x.saldo)))}"><i style="height:${x.saldo==null?2:Math.max(4,80*Math.abs(x.saldo)/mx)}px;${x.saldo<0?'background:var(--er)':''}"></i>${MN[i].slice(0,1)}</button>`).join('')}</div></div></section>`;
+}
+
+function finSettings(){return `<h1>Pengaturan</h1><p class="sub">Khusus Super Admin</p><h2>Iuran</h2><div class="card">${field('fnom','Nominal iuran (Rp)',F.data.cfg.nominal,'inputmode="numeric"',1)}${field('fblok','Nama blok',F.data.cfg.namaBlok)}${field('fstartbill','Awal pencatatan iuran',F.data.cfg.billStart,'type="month"')}${field('fahead','Maksimal bulan ke depan (0–12)',String(F.data.cfg.advanceLimit),'type="number" min="0" max="12"') }<p class="sub">Bulan sebelum awal pencatatan tidak otomatis menjadi tunggakan. Awal wajib iuran masing-masing KK diatur pada Data KK, bukan tanggal registrasi.</p>${finBtn('fnomsave','Simpan','','b p')}</div>${arrearsViewV12()}<h2>Periode kepengurusan</h2><div class="card list">${F.data.periods.map(p=>finRow(p.mulai+' – '+p.selesai,p.adminNama+' · '+(p.bank||'Rekening belum diatur')+' · '+(p.saldoAwal===''?'Saldo otomatis':RP(p.saldoAwal)),ic('chev',18),'fperiod',p.id)).join('')||'<p class="empty">Belum ada periode.</p>'}</div>${finBtn('fperiod','Tambah periode','','b')}${termSettings126()}<h2>Akun admin</h2><div class="card list">${F.data.admins.filter(a=>a.role==='admin').map(a=>finRow(a.nama,a.username,`<span class="chip ${a.aktif?'ok':'er'}">${a.aktif?'Aktif':'Nonaktif'}</span>`,'fadmin',a.username)).join('')||'<p class="empty">Belum ada admin.</p>'}</div><p class="sub">Penunjukan dan pergantian ketua melalui Periode kepengurusan / Handover Admin.</p>`;}
+const baseSheet=sheet,baseAct=act,baseLogout=logout;
+function adminPaymentFields(s){const p=s.payment||{};const periods=F.data.periods||[];return `<h2>Rekening pembayaran per periode</h2><p class="sub">Pilih periode. Hanya satu ketua per periode. Akses Admin mengikuti periode aktif; pengurus periode berikutnya belum mendapatkan akses.</p><label class="f" for="fap">Periode kepengurusan</label><select id="fap"><option value="">Pilih periode</option>${periods.map(x=>`<option value="${esc(x.id)}" ${p.periodId===x.id?'selected':''}>${esc(x.mulai+' – '+x.selesai+' · '+(x.adminNama||'Belum ada ketua'))}</option>`).join('')}</select>${!periods.length?'<p class="sub">Buat periode terlebih dahulu melalui Atur → Periode kepengurusan.</p>':''}${field('fabank','Nama bank',p.bank,'placeholder="Contoh: BCA"')}${field('farek','Nomor rekening',p.noRekening,'inputmode="numeric" maxlength="34"')}${field('faan','Atas nama rekening',p.atasNama)}<p class="sub">Rekening hanya ditampilkan kepada warga selama periode tersebut aktif.</p>`;}
+function readAdminPayment(){const p={periodId:g('fap'),bank:g('fabank'),noRekening:g('farek'),atasNama:g('faan')};if(!p.periodId){if(p.bank||p.noRekening||p.atasNama)throw new Error('Pilih periode untuk menyimpan rekening');return null;}if(!p.bank||!/^\d{5,34}$/.test(p.noRekening)||!p.atasNama)throw new Error('Lengkapi bank, nomor rekening dan atas nama');return p;}
+sheet=function(){const s=S.sh;if(!s.t.startsWith('f:'))return baseSheet();let h='',t='';const err=S.err?`<p class="msg">${esc(S.err)}</p>`:'';if(s.t==='f:report'){t='Lapor iuran';h=paymentFormV12(s,false);}
+if(s.t==='f:proof'){const r=s.r,k=F.data.kk.find(k=>k.id===r.kkId);t='Detail iuran';h=`<div class="rc"><div class="big">${RP(r.nominal)}</div>${chipFin(r.status)}<div class="kv"><span>Bulan tagihan</span><b>${esc(r.periode)}</b></div><div class="kv"><span>Tanggal pembayaran</span><b>${esc(reportDate(r.tglBayar||''))}</b></div><div class="kv"><span>Metode pembayaran</span><b>${r.metodeBayar==='tunai'?'Tunai':r.metodeBayar==='transfer'?'Transfer bank':'Tidak tercatat (data lama)'}</b></div>${proofAllocV12(r)}<p>${esc(k?.nama||S.user.nama)}</p>${r.catatan?`<p class="sub">${esc(r.catatan)}</p>`:''}</div>${s.image?`<img style="max-height:320px;object-fit:contain" src="${s.image}" alt="Bukti transfer">`:r.hasBukti?'<p class="sub">Bukti belum dimuat.</p>':''}${staff()&&S.tab!=='personal'&&r.status==='pending'?`${field('freason','Alasan penolakan (wajib jika menolak)','')}<div class="act">${finBtn('fverify','Tolak laporan','no','d')}${finBtn('fverify','Setujui laporan','yes','p')}</div>`:''}${staff()&&S.tab!=='personal'&&r.status==='rejected'?finBtn('fmanual','Catat pembayaran iuran',r.kkId,'b'):''}`;}
+if(s.t==='f:manual'){t='Catat pembayaran iuran';h=paymentFormV12(s,true);}
+if(s.t==='f:manualchoose'){t='Pilih KK';h=activeKK().map(k=>finRow(k.nama,k.kd,ic('chev',18),'fmanual',k.id)).join('')||'<p class="empty">Tidak ada KK aktif.</p>';}
+if(s.t==='f:arrear'){t=s.x?'Ubah tunggakan awal':'Tambah tunggakan awal';h=arrearsFormV12(s);}
+if(s.t==='f:duesdetail'){const x=s.x;t='Detail penerimaan iuran';h=`<div class="rc"><div class="big pos">${RP(x.jumlah)}</div><p>${esc(x.keterangan)}</p><div class="kv"><span>Tanggal penerimaan</span><b>${esc(cashDateUI(x.tanggal))}</b></div>${x.metodeBayar?`<div class="kv"><span>Metode</span><b>${esc(x.metodeBayar)}</b></div>`:''}<h3>Rincian bulan dibayar</h3>${x.allocations.map(r=>`<div class="kv"><span>${esc(reportPeriod(r.periode))}</span><b>${RP(r.nominal)}</b></div>`).join('')}<p class="sub">Pembayaran terverifikasi. Dikelola melalui menu Iuran, bukan Catat transaksi.</p></div>`;}
+if(s.t==='f:expense'){const x=s.x,jenis=x.jenis||'pengeluaran';t=x.id?'Ubah transaksi':'Catat transaksi';h=`<label class="f">Jenis transaksi</label><div class="seg w">${['pengeluaran','pemasukan'].map(j=>`<button data-a="fxtype" data-v="${j}" class="${jenis===j?'on':''}" ${x.id?'disabled':''}>${j==='pemasukan'?'Pemasukan':'Pengeluaran'}</button>`).join('')}</div>${jenis==='pemasukan'?'<p class="sub">Pemasukan di luar iuran bulanan, misalnya Agustusan atau PHBI.</p>':''}`+sel('fxcat','Kategori',jenis==='pemasukan'?F.data.cfg.kategoriMasuk:F.data.cfg.kategori,x.kategori)+field('fxdesc','Keterangan',x.keterangan)+field('fxamount','Jumlah (Rp)',x.jumlah,'inputmode="numeric"')+field('fxdate','Tanggal',x.tanggal||NOW+'-'+today.day,'type="date"')+finBtn('fexpensesave','Simpan','','p b')+(x.id?finBtn('fexpensedel','Hapus','','d b'):'');}
+if(s.t==='f:period'){const x=s.x;t=x.id?'Ubah periode':'Tambah periode';const list=s.candidates||[];h=field('fpstart','Mulai',x.mulai||ym(F.m),'type="month"')+field('fpend','Selesai',x.selesai||ym(F.m),'type="month"')+`<label class="f" for="fpketua">Ketua (warga aktif)</label><select id="fpketua"><option value="">Pilih ketua</option>${list.map(k=>`<option value="${esc(k.id)}" ${x.ketuaKKId===k.id?'selected':''}>${esc(k.nama+' — '+k.kd)}</option>`).join('')}</select>${x.adminNama&&!list.some(k=>k.id===x.ketuaKKId)?`<p class="sub">Ketua sebelumnya: ${esc(x.adminNama)}. Pilih kembali warga aktif.</p>`:''}`+field('fpbank','Nama bank',x.bank,'placeholder="Contoh: BCA"')+field('fprekening','Nomor rekening',x.noRekening,'inputmode="numeric" maxlength="34"')+field('fpatas','Atas nama rekening',x.atasNama)+field('fpbalance','Saldo awal (kosong = otomatis)',x.saldoAwal==null?'':String(x.saldoAwal),'inputmode="numeric"')+field('fpnote','Catatan',x.catatan)+(!x.id?'<label class="f"><input id="fexempt" type="checkbox" checked> Bebaskan iuran ketua selama masa jabatan</label>':'<p class="sub">Perubahan ketua dan rekening melalui Riwayat pengurus. Rentang periode yang sudah tercatat dikunci.</p>')+finBtn('fperiodsave','Simpan','','p b')+(x.id?finBtn('fperioddel','Hapus','','d b'):'');}
+if(s.t==='f:admin'){t=s.x?'Kelola admin':'Tetapkan warga sebagai admin';h=s.x?`<p>${esc(s.x.nama)} · ${esc(s.x.username)}</p>${s.x.kkId?'<p class="sub">Akun warga tetap aktif setelah akses admin dicabut.</p>'+finBtn('fadminrevoke','Cabut akses admin','','d b'): '<p class="sub">Akun admin lama tanpa KK.</p>'+finBtn('fadmintoggle',s.x.aktif?'Nonaktifkan':'Aktifkan','','b')}${finBtn('fadminreset','Reset PIN','','b')}${s.x.kkId&&s.x.aktif?adminPaymentFields(s)+finBtn('fadminpayment','Simpan rekening periode','','p b'):''}`:`<p class="sub">Pilih warga aktif. Username, PIN dan riwayat tetap sama.</p><label class="f" for="fauser">Warga</label><select id="fauser"><option value="">Pilih warga</option>${(s.candidates||[]).map(x=>`<option value="${esc(x.username)}" ${s.selected===x.username?'selected':''}>${esc(x.nama)} · ${esc(x.username)}</option>`).join('')}</select>${(s.candidates||[]).length?adminPaymentFields(s)+finBtn('fadminsave','Tetapkan sebagai admin','','p b'):'<p class="empty">Tidak ada warga aktif yang dapat ditunjuk.</p>'}`;}
+if(s.t==='f:pin'){t='PIN sementara';h=`<div class="rc"><p>${esc(s.username)}</p><div class="big">${esc(s.pin)}</div></div><p class="sub">Berikan PIN secara pribadi. PIN hanya ditampilkan sekarang.</p>`;}
+return `<div class="ov" data-a="ovx"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2>${t}</h2><button class="ib" data-a="close">${ic('x')}</button></div>${h}${err}</div></div>`;};
+render=function(){const L=!!S.user,adm=L&&staff();$('#app').className='app'+(L?'':' out');const tabs=!L?[]:adm?[['home','home','Beranda'],['kk','users','Data KK'],['iuran','wallet','Iuran'],['kas','chart','Kas'],['laporan','report','Laporan'],...(superRole()?[['set','gear','Atur']]:[]),['akun','user','Akun']]:[['home','home','Beranda'],['kas','chart','Kas'],['akun','user','Akun']];$('#nav').classList.toggle('many-tabs',tabs.length>=6);$('#nav').innerHTML=tabs.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${S.tab===t[0]?'on':''}">${ic(t[1])}${t[2]}</button>`).join('');$('#main').innerHTML=S.boot?vBoot():!L?vLogin():S.tab==='kk'?vKK():S.tab==='akun'?vAkun():S.tab==='guide'?guideView():S.tab==='laporan'?reportView():finGuard(()=>S.tab==='personal'?residentHome():S.tab==='home'?(adm?adminHome():residentHome()):S.tab==='iuran'?finIuran():S.tab==='kas'?finKas():S.tab==='set'&&superRole()?finSettings():'');if(L&&!S.boot&&!S.sh&&['home','iuran','kas','set','personal'].includes(S.tab)&&F.data){$('#main').insertAdjacentHTML('beforeend','<button class="btn b refresh-data" data-a="freload">'+ic('refresh',18)+' Muat ulang data</button>');}$('#main').insertAdjacentHTML('beforeend','<footer class="copyright">© Bapak-Bapak ComplEx 2027</footer>');$('#ov').innerHTML=L&&S.sh?sheet():'';if(S.busy)$('#ov').querySelectorAll('button').forEach(b=>b.disabled=true);};
+logout=function(expired){resetReport();invalidate();F.freshAt=0;F.loadedYear=null;F.seq++;F.data=null;F.error='';F.year=YEAR;F.m=+today.month;baseLogout(expired);};
+async function finMutation(action,data,keep=false){if(S.busy)return;S.busy=true;S.err='';try{const r=await post({action,token:S.token,data,refreshYear:F.year});invalidate(dependencies[action]);F.freshAt=0;if(!keep)S.sh=null;toast('Data berhasil disimpan');if(r.snapshot){installFinance(r.snapshot,F.year);}else await loadFinance();return r;}catch(e){S.err=e.message;toast(e.message);}finally{S.busy=false;render();}}
+act=async function(a,v,b,ev){if(S.busy||loadingCount)return;if(S.user?.mustChange&&!['pinsave','logout'].includes(a))return;
+if(a==='login'||a==='pinsave'){await baseAct(a,v,b,ev);if(S.user&&!S.user.mustChange){S.tmpPin=null;S.tab='home';await loadFinance();}return;}
+if(a==='tab'){const allowed=staff()?['home','kk','iuran','kas','laporan','akun','guide',...(S.user.role==='admin'&&S.user.kkId?['personal']:[]),...(superRole()?['set']:[])]:['home','kas','akun','guide'];if(!allowed.includes(v))return;S.tab=v;S.sh=null;S.err='';scrollTo(0,0);if(v==='kk'){if(S.kk!==null&&F.freshAt&&Date.now()-F.freshAt<TTL)return render();return loadKK();}if(v==='akun'||v==='guide')return render();if(v==='laporan'){resetReport();return render();}return loadFinance();}
+if(a==='rload')return loadReport();if(a==='rpdf')return exportReport();
+if(!a.startsWith('f'))return baseAct(a,v,b,ev);if(!S.user)return;
+if(a==='freload')return loadFinance(true);if(!F.data)return;S.err='';
+if(a==='fmonth'){let m=F.m+Number(v);if(m<1){F.year--;m=12;}if(m>12){F.year++;m=1;}F.m=m;return loadFinance();}if(a==='fpick'){F.m=+v;return render();}if(a==='fseg'){F.seg=v;return render();}
+if(a==='freport'&&S.user.kkId&&(!staff()||S.tab==='personal')){const options=F.data.paymentOptions;S.sh={t:'f:report',options,selected:initialPickV12(options),date:F.data.cfg.today};}
+if(a==='fselect'&&['f:report','f:manual'].includes(S.sh?.t)){const s=S.sh;if(!s.options.some(x=>x.periode===v))return;if(s.selected.includes(v))s.selected=s.selected.filter(x=>x!==v);else if(s.selected.length<12)s.selected.push(v);else{toast('Maksimal 12 bulan dalam satu laporan.');return;}S.err='';}
+if(a==='fsubmit'&&S.sh?.t==='f:report'){const s=S.sh;if(!s.selected.length||!s.image||!s.date){S.err='Pilih bulan, tanggal pembayaran, dan unggah bukti transfer.';return render();}return finMutation('iuran.submit',{periodes:s.selected,tglBayar:s.date,total:totalV12(s),bukti:{mime:'image/jpeg',data:s.image.split(',')[1]}});}
+
+if(a==='fproof'){const r=F.data.iuran.find(r=>r.id===v);if(!r)return;const s=S.sh={t:'f:proof',r};render();if(r.hasBukti){try{const b=await api('iuran.bukti',{id:r.id});if(S.sh===s&&['image/jpeg','image/png','image/webp'].includes(b.mime)&&/^[A-Za-z0-9+/=]+$/.test(b.data))s.image='data:'+b.mime+';base64,'+b.data;}catch(e){if(S.sh===s)S.err=e.message;}}}
+if(a==='fverify'&&staff()){const note=g('freason');if(S.sh.r.allocations?.filter(x=>x.status==='pending').length>1&&!confirm('Proses seluruh bulan yang masih menunggu pada laporan ini?'))return;if(v==='no'&&!note){S.err='Alasan penolakan wajib diisi';return render();}return finMutation('iuran.verify',{id:S.sh.r.id,ok:v==='yes',catatan:note});}
+if(a==='fmanualchoose'&&staff())S.sh={t:'f:manualchoose'};
+if(a==='fmanual'&&staff()){try{const options=(await api('iuran.options',{kkId:v})).data;S.sh={t:'f:manual',id:v,options,selected:initialPickV12(options),date:F.data.cfg.today,note:'',method:'tunai',back:S.sh?.t==='f:manualchoose'?{t:'f:manualchoose'}:null};}catch(e){toast(e.message);return;}}
+if(a==='fmethod'&&staff()&&S.sh?.t==='f:manual'){if(!['tunai','transfer'].includes(v))return;S.sh.method=v;if(v==='tunai')S.sh.image=null;S.err='';return render();}
+if(a==='fmanualsave'&&staff()&&S.sh?.t==='f:manual'){const s=S.sh;if(!s.selected.length||!s.date){S.err='Pilih bulan dan tanggal penerimaan.';return render();}return finMutation('iuran.manual',{kkId:s.id,periodes:s.selected,tglBayar:s.date,total:totalV12(s),catatan:s.note||'',metodeBayar:s.method||'tunai',...(s.method==='transfer'&&s.image?{bukti:{mime:'image/jpeg',data:s.image.split(',')[1]}}:{})});}
+if(a==='farrear'&&superRole()){const x=F.data.arrears.find(r=>r.kkId+'|'+r.periode===v);S.sh={t:'f:arrear',x};}
+if(a==='farrearsave'&&superRole())return finMutation('settings.arrears',{kkId:g('farhouse'),periode:g('farmonth'),nominal:Number(g('faramnt'))});
+if(a==='farreardel'&&superRole()&&S.sh?.x&&confirm('Hapus tunggakan awal ini?'))return finMutation('settings.arrears',{kkId:S.sh.x.kkId,periode:S.sh.x.periode,remove:true});
+if(a==='fwa'&&staff()){try{const a=F.data.kk.filter(k=>statusFin(k.id,F.m)!=='na'),text='Rekap iuran '+monthTitle()+'\n'+a.map(k=>k.nama+': '+statuses[statusFin(k.id,F.m)][0]).join('\n');await navigator.clipboard.writeText(text);toast('Rekap disalin');}catch(e){toast('Gagal menyalin rekap');}return;}
+if(a==='ftransfilter'){F.transFilter=v;F.transCategory='all';return render();}
+if(a==='ftranscategory'){F.transCategory=v;return render();}
+if(a==='fduesdetail'){const x=F.data.expenses.find(x=>x.id===v&&x.source==='iuran');if(x){S.sh={t:'f:duesdetail',x};return render();}return;}
+if(a==='fexpense'&&staff()&&String(v||'').startsWith('dues:'))return;
+if(a==='fexpense'&&staff())S.sh={t:'f:expense',x:{...(F.data.expenses.find(x=>x.id===v)||{jenis:'pengeluaran',tanggal:ym(F.m)===NOW?NOW+'-'+today.day:ym(F.m)+'-01'})}};
+if(a==='fxtype'&&staff()&&!S.sh.x.id){Object.assign(S.sh.x,{jenis:v,kategori:'',keterangan:g('fxdesc'),jumlah:g('fxamount'),tanggal:g('fxdate')});return render();}
+if(a==='fexpensesave'&&staff()){const x=S.sh.x;Object.assign(x,{kategori:g('fxcat'),keterangan:g('fxdesc'),jumlah:g('fxamount'),tanggal:g('fxdate')});return finMutation('transaksi.save',{...x,jumlah:Number(x.jumlah)});}
+if(a==='fexpensedel'&&staff()&&confirm('Hapus transaksi ini?'))return finMutation('transaksi.delete',{id:S.sh.x.id,jenis:S.sh.x.jenis});
+if(a==='fnomsave'&&superRole())return finMutation('settings.save',{nominal:Number(g('fnom')),namaBlok:g('fblok'),billStart:g('fstartbill'),advanceLimit:Number(g('fahead'))});
+if(a==='fperiod'&&superRole()){const candidates=(await api('periode.candidates')).data;S.sh={t:'f:period',x:{...(F.data.periods.find(x=>x.id===v)||{})},candidates};}
+if(a==='fperiodsave'&&superRole()){const x=S.sh.x, old=F.data.periods.find(p=>p.id===x.id), next=g('fpketua');let replaceChair=false;if(old?.ketuaKKId&&old.ketuaKKId!==next){if(!confirm('Ganti ketua periode ini? Hanya satu ketua yang dapat ditetapkan.'))return;replaceChair=true;}Object.assign(x,{mulai:g('fpstart'),selesai:g('fpend'),ketuaKKId:g('fpketua'),bank:g('fpbank'),noRekening:g('fprekening'),atasNama:g('fpatas'),saldoAwal:g('fpbalance'),catatan:g('fpnote')});return finMutation('periode.save',{...x,replaceChair,bebasIuran:$('#fexempt')?.checked!==false});}
+if(a==='fcopybank'){const p=F.data.cfg.payment;if(!p)return;try{await navigator.clipboard.writeText(p.noRekening);toast('Nomor rekening disalin');}catch(e){toast('Tidak bisa menyalin. Salin nomor rekening secara manual.');}return;}
+if(a==='fperioddel'&&superRole()&&confirm('Hapus periode ini? Saldo kas akan dihitung ulang.'))return finMutation('periode.delete',{id:S.sh.x.id});
+if(a==='fadmin'&&superRole()){const x=F.data.admins.find(x=>x.username===v);S.sh={t:'f:admin',x,candidates:x?[]:(await api('admin.candidates')).data};}
+if(a==='fadminrevoke'&&superRole()&&confirm('Cabut akses admin? Akun tetap menjadi warga.'))return finMutation('admin.revoke',{username:S.sh.x.username});
+if(a==='fadmintoggle'&&superRole())return finMutation('admin.setActive',{username:S.sh.x.username,aktif:!S.sh.x.aktif});
+if(a==='fadminsave'&&superRole()){const username=g('fauser');if(!username){S.err='Pilih warga terlebih dahulu';return render();}let payment;try{payment=readAdminPayment();}catch(e){toast(e.message);return;}Object.assign(S.sh,{selected:username,payment});if(!payment){toast('Pilih periode dan lengkapi rekening');return;}if(!confirm('Tetapkan warga ini sebagai ketua tunggal periode yang dipilih? Ketua sebelumnya pada periode tersebut akan diganti.'))return;payment.replaceChair=true;return finMutation('admin.assign',{username,payment});}
+if(a==='fadminpayment'&&superRole()){let payment;try{payment=readAdminPayment();if(!payment)throw new Error('Pilih periode');}catch(e){toast(e.message);return;}S.sh.payment=payment;if(!confirm('Ganti ketua dan rekening pada periode yang dipilih?'))return;payment.replaceChair=true;return finMutation('admin.payment',{username:S.sh.x.username,payment});}
+if(a==='fadminreset'&&superRole()){if(!confirm('Reset PIN admin ini?'))return;const r=await finMutation('admin.resetPin',{username:S.sh.x.username});if(r){S.sh={t:'f:pin',username:r.username,pin:r.pin};render();}return;}
+render();};
+document.addEventListener('change',async ev=>{if(ev.target.id!=='ffile')return;const file=ev.target.files[0],s=S.sh;if(!file||!s)return;try{if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024)throw new Error('Gunakan JPG, PNG atau WebP maksimal 20 MB.');const u=URL.createObjectURL(file);try{const img=new Image();img.src=u;await img.decode();const c=document.createElement('canvas');const scale=Math.min(1,1280/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let q=.80,data=c.toDataURL('image/jpeg',q);while(data.length>650000&&q>.25){q-=.1;data=c.toDataURL('image/jpeg',q);}if(data.length>650000)throw new Error('Foto terlalu besar setelah kompresi.');if(S.sh===s&&(s.t!=='f:manual'||s.method==='transfer'))s.image=data;}finally{URL.revokeObjectURL(u);}}catch(e){S.err=e.message;}render();});
+
+document.addEventListener('change',ev=>{if(['rfrom','rto'].includes(ev.target.id)){RPT.from=$('#rfrom').value;RPT.to=$('#rto').value;RPT.data=null;RPT.error='';render();}});
+/* Financial report — month-based ledger, staff only. No cache for report requests. */
+Object.assign(IC,{report:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>'});
+const RPT={from:NOW,to:NOW,data:null,error:'',loading:false};
+const reportPeriod=m=>{const [y,n]=String(m).split('-');return (MN[Number(n)-1]||'')+' '+y;};
+const reportDate=d=>String(d).length===7?reportPeriod(d):String(d).split('-').reverse().join('/');
+const reportAmount=n=>RP(Number(n||0));
+const reportSigned=n=>(n<0?'−':'+')+RP(Math.abs(n));
+const reportNote='Cash basis: iuran terverifikasi dicatat pada tanggal penerimaan aktual, bukan bulan tagihan. Urutan transaksi pada hari yang sama tidak menunjukkan jam mutasi bank.';
+function resetReport(){Object.assign(RPT,{from:NOW,to:NOW,data:null,error:'',loading:false});}
+function reportView(){
+  if(!S.user||!staff())return '<p class="msg">Akses ditolak.</p>';
+  const d=RPT.data;
+  const summary=d?`<div class="report-summary"><div class="card"><div class="sub">Saldo awal</div><div class="big">${reportAmount(d.opening)}</div></div><div class="card"><div class="sub">Total pemasukan (Debit)</div><div class="big pos">${reportAmount(d.totalDebit)}</div><p class="sub">Iuran ${reportAmount(d.dues)} · Lainnya ${reportAmount(d.income)}</p></div><div class="card"><div class="sub">Total pengeluaran (Kredit)</div><div class="big neg">${reportAmount(d.expense)}</div></div><div class="card report-final"><div class="sub">Saldo akhir</div><div class="big">${reportAmount(d.closing)}</div>${d.adjustment?`<p class="sub">Penyesuaian saldo ${reportSigned(d.adjustment)}</p>`:''}</div></div>`:'';
+  const ledger=d?`<div class="hd report-heading"><div><h2>Rincian transaksi</h2><p class="sub">${d.rows.length} baris · ${esc(reportPeriod(d.from))} – ${esc(reportPeriod(d.to))}</p></div></div><div class="card report-table ledger-table"><table><thead><tr><th>Tanggal / periode</th><th>Keterangan</th><th class="money">Debit</th><th class="money">Kredit</th><th class="money">Saldo</th></tr></thead><tbody><tr class="opening"><td>${esc(reportPeriod(d.from))}</td><td>Saldo awal</td><td class="money">—</td><td class="money">—</td><td class="money">${reportAmount(d.opening)}</td></tr>${d.rows.map(r=>`<tr><td>${esc(reportDate(r.date))}</td><td><b>${esc(r.category)}</b><div class="sub">${esc(r.description)}${r.adjustment?' ('+reportSigned(r.adjustment)+')':''}</div></td><td class="money pos">${r.debit?reportAmount(r.debit):'—'}</td><td class="money neg">${r.credit?reportAmount(r.credit):'—'}</td><td class="money">${reportAmount(r.balance)}</td></tr>`).join('')}${!d.rows.length?'<tr><td colspan="5" class="empty">Tidak ada transaksi pada rentang yang dipilih.</td></tr>':''}</tbody><tfoot><tr><th colspan="2">Total / saldo akhir</th><th class="money">${reportAmount(d.totalDebit)}</th><th class="money">${reportAmount(d.expense)}</th><th class="money">${reportAmount(d.closing)}</th></tr></tfoot></table></div><h2>Ringkasan bulanan</h2><div class="card report-table monthly-table"><table><thead><tr><th>Bulan</th><th class="money">Iuran</th><th class="money">Masuk lain</th><th class="money">Keluar</th><th class="money">Saldo akhir</th></tr></thead><tbody>${d.months.map(m=>`<tr><td>${esc(reportPeriod(m.month))}</td><td class="money">${reportAmount(m.iuran)}</td><td class="money">${reportAmount(m.pemasukanLain)}</td><td class="money">${reportAmount(m.pengeluaran)}</td><td class="money">${reportAmount(m.saldo)}</td></tr>`).join('')}</tbody></table></div><p class="sub report-note">${esc(reportNote)}${d.adjustment?' Penyesuaian saldo bukan arus kas dan tidak masuk total debit/kredit.':''}</p>`:'';
+  return `<div class="hd"><div><h1>Laporan kas</h1><p class="sub">Ringkasan debit, kredit dan saldo lingkungan.</p></div></div><div class="card"><div class="report-dates"><div><label class="f" for="rfrom">Bulan awal</label><input type="month" id="rfrom" value="${esc(RPT.from)}" max="${NOW}"></div><div><label class="f" for="rto">Bulan akhir</label><input type="month" id="rto" value="${esc(RPT.to)}" max="${NOW}"></div></div><div class="report-actions"><button class="btn p" data-a="rload" ${RPT.loading?'disabled':''}>${ic('refresh',18)} Tampilkan laporan</button><button class="btn" data-a="rpdf" ${!d||RPT.loading?'disabled':''}>${ic('report',18)} Export PDF</button></div><p class="sub" style="margin-top:10px">Pilih rentang hingga 60 bulan, maksimal bulan berjalan.</p>${RPT.error?`<p class="msg" role="alert">${esc(RPT.error)}</p>`:''}</div>${summary}${ledger}${!d&&!RPT.error?'<p class="empty">Pilih rentang bulan dan tampilkan laporan.</p>':''}`;
+}
+async function loadReport(){
+  if(!S.user||!staff()||S.user.mustChange||RPT.loading)return;
+  RPT.from=$('#rfrom')?.value??RPT.from;RPT.to=$('#rto')?.value??RPT.to;
+  RPT.data=null;RPT.error='';RPT.loading=true;render();const token=S.token;
+  try{const d=await post({action:'report.cash',token,data:{from:RPT.from,to:RPT.to}});if(token===S.token&&S.user&&staff())RPT.data=d;}
+  catch(e){if(token===S.token)RPT.error=e.message;}
+  finally{if(token===S.token){RPT.loading=false;render();}}
+}
+/* Client-side PDF export: renders A4 landscape pages at 2x density. No third-party service. */
+function cashReportPdf(d){
+  const W=842,H=595,scale=2,c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;const ctx=c.getContext('2d');
+  const pages=[];let y=0;
+  function text(s,x,yy,size=10,color='#12201A',bold=false,align='left'){ctx.fillStyle=color;ctx.font=(bold?'700 ':'400 ')+size+'px Arial, sans-serif';ctx.textAlign=align;ctx.textBaseline='top';ctx.fillText(String(s??''),x,yy);}
+  function rect(x,yy,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,yy,w,h);}
+  function wrap(s,width,size=10,bold=false){ctx.font=(bold?'700 ':'400 ')+size+'px Arial, sans-serif';const out=[];let line='';for(const word of String(s??'').replace(/\s+/g,' ').split(' ')){let part=word;while(ctx.measureText(part).width>width){if(line){out.push(line);line='';}let n=1;while(n<part.length&&ctx.measureText(part.slice(0,n+1)).width<=width)n++;out.push(part.slice(0,n));part=part.slice(n);}if(line&&ctx.measureText(line+' '+part).width>width){out.push(line);line=part;}else line=line?line+' '+part:part;}if(line||!out.length)out.push(line);return out;}
+  function footer(){rect(30,552,782,1,'#DCE5DF');text('© Bapak-Bapak ComplEx 2027 | Smart Block',30,561,9,'#5B6B63');text('Halaman '+(pages.length+1),812,561,9,'#5B6B63',false,'right');}
+  function finish(){footer();const b64=c.toDataURL('image/jpeg',.96).split(',')[1];pages.push(Uint8Array.from(atob(b64),x=>x.charCodeAt(0)));}
+  function header(first){ctx.setTransform(scale,0,0,scale,0,0);rect(0,0,W,H,'#FFFFFF');rect(0,0,W,7,'#0F6B55');text('SMART BLOCK',30,24,11,'#0F6B55',true);text('Laporan Kas Lingkungan',30,41,22,'#12201A',true);text(String(d.namaBlok||'Lingkungan'),30,70,11,'#5B6B63');text(reportPeriod(d.from)+' – '+reportPeriod(d.to),812,28,12,'#12201A',true,'right');const when=new Date(d.generatedAt).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'});text('Dibuat: '+when+' WIB',812,47,9,'#5B6B63',false,'right');y=96;
+    if(first){const cards=[['Saldo awal',reportAmount(d.opening),'#12201A'],['Total pemasukan / Debit',reportAmount(d.totalDebit),'#0F6B55'],['Total pengeluaran / Kredit',reportAmount(d.expense),'#B3261E'],['Saldo akhir',reportAmount(d.closing),'#0F6B55']];cards.forEach((a,i)=>{let x=30+i*198;rect(x,y,188,58,i===3?'#D9EFE6':'#F2F6F3');text(a[0],x+11,y+10,10,'#5B6B63');text(a[1],x+11,y+28,a[1].length>18?13:17,a[2],true);});y+=71;text('Iuran rutin: '+reportAmount(d.dues)+'   |   Pemasukan lainnya: '+reportAmount(d.income)+(d.adjustment?'   |   Penyesuaian saldo: '+reportSigned(d.adjustment):''),30,y,10,'#12201A',true);y+=19;
+    for(const line of wrap(reportNote+(d.adjustment?' Penyesuaian saldo tidak termasuk debit/kredit.':''),782,9)){text(line,30,y,9,'#5B6B63');y+=12;}y+=10;}
+  }
+  const cols=[30,155,480,590,700,812], monthlyCols=[30,210,365,520,665,812];
+  function tableHead(monthly){rect(30,y,782,24,'#0F6B55');const labels=monthly?['Bulan','Iuran','Masuk lainnya','Pengeluaran','Saldo akhir']:['Tanggal / periode','Keterangan','Debit (Rp)','Kredit (Rp)','Saldo (Rp)'];const cc=monthly?monthlyCols:cols;labels.forEach((v,i)=>{const left=i<(monthly?1:2);text(v,left?cc[i]+8:cc[i+1]-8,y+7,10,'#FFFFFF',true,left?'left':'right');});y+=24;}
+  function next(monthly){finish();header(false);text(monthly?'Ringkasan bulanan (lanjutan)':'Rincian transaksi (lanjutan)',30,y,13,'#12201A',true);y+=20;tableHead(monthly);}
+  header(true);text('Rincian transaksi',30,y,13,'#12201A',true);y+=20;tableHead(false);
+  let count=0;
+  function ledgerRow(r){const dates=wrap(reportDate(r.date),117,10),cat=wrap(r.category,310,10,true),desc=r.description?wrap(r.description+(r.adjustment?' ('+reportSigned(r.adjustment)+')':''),310,9):[];const lines=Math.max(dates.length,cat.length+desc.length),maxLines=24;
+    // Split long descriptions across pages, retaining amounts on the first segment.
+    for(let start=0;start<lines;start+=maxLines){const n=Math.min(maxLines,lines-start),ht=12*n+8;if(y+ht>540)next(false);rect(30,y,782,ht,count++%2?'#FFFFFF':'#F2F6F3');for(let j=0;j<n;j++){const k=start+j;if(dates[k])text(dates[k],38,y+4+j*12,10);if(k<cat.length)text(cat[k],163,y+4+j*12,10,'#12201A',true);else if(desc[k-cat.length])text(desc[k-cat.length],163,y+4+j*12,9,'#5B6B63');}if(start===0){text(r.debit?reportAmount(r.debit):'—',582,y+4,10,'#0F6B55',false,'right');text(r.credit?reportAmount(r.credit):'—',692,y+4,10,'#B3261E',false,'right');text(reportAmount(r.balance),804,y+4,10,'#12201A',true,'right');}y+=ht;}}
+  ledgerRow({date:d.from,category:'Saldo awal',description:'',debit:0,credit:0,balance:d.opening});d.rows.forEach(ledgerRow);
+  if(y+28>540)next(false);rect(30,y,782,27,'#D9EFE6');text('TOTAL / SALDO AKHIR',38,y+8,10,'#0F6B55',true);text(reportAmount(d.totalDebit),582,y+8,10,'#0F6B55',true,'right');text(reportAmount(d.expense),692,y+8,10,'#B3261E',true,'right');text(reportAmount(d.closing),804,y+8,10,'#0F6B55',true,'right');y+=40;
+  if(y+70>540){finish();header(false);}text('Ringkasan bulanan',30,y,13,'#12201A',true);y+=20;tableHead(true);
+  d.months.forEach((m,i)=>{if(y+24>540)next(true);rect(30,y,782,24,i%2?'#FFFFFF':'#F2F6F3');text(reportPeriod(m.month),38,y+7,10);text(reportAmount(m.iuran),357,y+7,10,'#12201A',false,'right');text(reportAmount(m.pemasukanLain),512,y+7,10,'#12201A',false,'right');text(reportAmount(m.pengeluaran),657,y+7,10,'#B3261E',false,'right');text(reportAmount(m.saldo),804,y+7,10,'#12201A',true,'right');y+=24;});
+  if(y+20>540){finish();header(false);}text('Disiapkan oleh: '+String(d.generatedBy||'Pengurus'),30,y+9,9,'#5B6B63');finish();
+  // Assemble standard PDF image streams; byte offsets are computed, not guessed.
+  const enc=new TextEncoder(),chunks=[],offsets=[0];let length=0;
+  const add=v=>{const b=typeof v==='string'?enc.encode(v):v;chunks.push(b);length+=b.length;};
+  const obj=(n,body)=>{offsets[n]=length;add(n+' 0 obj\n');add(body);add('\nendobj\n');};
+  add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+  pages.forEach((im,i)=>{const p=3+i*3,img=p+1,stream=p+2;obj(p,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im ${img} 0 R >> >> /Contents ${stream} 0 R >>`);offsets[img]=length;add(`${img} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${W*scale} /Height ${H*scale} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.length} >>\nstream\n`);add(im);add('\nendstream\nendobj\n');const content=`q ${W} 0 0 ${H} 0 0 cm /Im Do Q`;obj(stream,`<< /Length ${enc.encode(content).length} >>\nstream\n${content}\nendstream`);});
+  const start=length;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');add(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF\n`);return new Blob(chunks,{type:'application/pdf'});
+}
+async function exportReport(){if(!S.user||!staff()||S.user.mustChange||!RPT.data)return;try{const d=RPT.data;const blob=cashReportPdf(d),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Smart_Block_Laporan_Kas_'+d.from+'_'+d.to+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Laporan PDF siap diunduh');}catch(e){toast('Gagal membuat PDF: '+e.message);}}
+
+
+/* Notification center — pending queue, no external push service. */
+Object.assign(IC,{bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>'});
+const N={count:null,data:[],announcement:null,error:'',working:false,seq:0,deep:new URLSearchParams(location.search).get('view')==='pending'};
+const canNotify=()=>!!S.user&&!S.user.mustChange;
+function announcementUnread(){if(!N.announcement||!S.user)return false;try{return localStorage.getItem('sb_uat_chair_seen_'+S.user.username)!==N.announcement.id;}catch(e){return true;}}
+function markAnnouncement(){if(N.announcement&&S.user)try{localStorage.setItem('sb_uat_chair_seen_'+S.user.username,N.announcement.id);}catch(e){}}
+function applyNotifications(r){if(!r)return;N.count=r.count;N.data=r.data;N.announcement=r.announcement;N.error='';notificationHeader();}
+function notificationHeader(){const el=$('#notif-head');if(!el)return;el.hidden=!canNotify();if(el.hidden)return;const count=(N.count||0)+(announcementUnread()?1:0);el.innerHTML=ic('bell',22)+(count>0?`<span class="notif-count">${count>99?'99+':count}</span>`:'');el.setAttribute('aria-label',`Notifikasi, ${count} perlu perhatian`);}
+function notificationPanel(){return `<div class="ov" data-a="ovx"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2>Notifikasi</h2><button class="ib" data-a="close" aria-label="Tutup">${ic('x')}</button></div><div id="notif-list">${notificationRows()}</div>${finBtn('nrefresh','Muat ulang','','b')}</div></div>`;}
+function notificationRows(){const p=N.announcement;return `${p?`<div class="card"><h2 style="margin-top:0">Informasi pengurus</h2><p>${p.effectiveDate?'Efektif '+esc(cashDateUI(p.effectiveDate))+'. ':''}Ketua periode ${esc(reportPeriod(p.mulai))} – ${esc(reportPeriod(p.selesai))} adalah <b>${esc(p.nama)}</b>.</p><p class="sub">Silakan periksa rekening pembayaran pada Beranda.</p></div>`:''}${N.error?`<p class="msg">${esc(N.error)}</p>`:''}${staff()?`<p class="sub">${N.count===null?'Memuat pembayaran…':N.count+' iuran menunggu verifikasi (semua periode)'}</p>${N.data.map(r=>`<button class="row" data-a="nopen" data-v="${esc(r.id)}"><span class="av">${ic('wallet',20)}</span><span class="grow"><span class="t">${esc(r.nama)} · ${esc(r.kd)}</span><span class="s">${esc(r.periodes?.length>1?r.periodes.length+' bulan · '+reportPeriod(r.periodes[0])+' – '+reportPeriod(r.periodes.at(-1)):reportPeriod(r.periode))} · ${esc(RP(r.nominal))}</span></span>${ic('chev',18)}</button>`).join('')}${N.count===0?'<p class="empty">Tidak ada pembayaran menunggu verifikasi.</p>':''}${N.count>N.data.length?'<p class="sub">Menampilkan 200 laporan terbaru.</p>':''}`:!p?'<p class="empty">Belum ada informasi pengurus.</p>':''}`;}
+async function refreshNotifications(){if(!canNotify()||N.working||document.hidden||S.busy)return;const token=S.token,seq=++N.seq;N.working=true;try{const old=N.announcement?.id,oldQueue=JSON.stringify([N.count,N.data]);const r=await request({action:'notification.pending',token,data:{}});if(token!==S.token||seq!==N.seq)return;applyNotifications(r);if(old!==N.announcement?.id||oldQueue!==JSON.stringify([N.count,N.data])){F.freshAt=0;if(!S.sh&&S.tab==='home'&&!S.busy&&!loadingCount){render();loadFinance(false,true);}}if(S.sh?.t==='notifications')markAnnouncement();}catch(e){if(token===S.token&&seq===N.seq)N.error=e.message;}finally{if(seq===N.seq){N.working=false;notificationHeader();const list=$('#notif-list');if(list&&S.sh?.t==='notifications')list.innerHTML=notificationRows();}}}
+function guideView(){const steps=(items)=>items.map((x,i)=>`<div class="row" style="cursor:default;align-items:flex-start"><span class="av">${i+1}</span><span class="grow"><span class="t">${x[0]}</span><span class="s" style="white-space:normal">${x[1]}</span></span></div>`).join('');return `<div class="hd"><div><h1>Panduan penggunaan</h1><p class="sub">Cara menggunakan Smart Block</p></div>${finBtn('tab','Kembali','akun')}</div><h2>Warga — Lapor iuran</h2><div class="card">${steps([['Masuk','Gunakan kode rumah dan PIN. Ganti PIN sementara saat pertama kali masuk. PIN sementara berlaku 24 jam.'],['Cek rekening','Buka Beranda dan periksa bank, nomor rekening, atas nama serta periode aktif.'],['Transfer iuran','Transfer sesuai nominal iuran ke rekening yang ditampilkan. Simpan bukti transfer.'],['Lapor iuran','Pilih tunggakan, bulan berjalan atau pembayaran di muka (maksimal 12 tagihan per laporan). Isi tanggal transfer sebenarnya, lalu unggah foto bukti.'],['Kirim laporan','Periksa kembali bulan dan bukti transfer, lalu tekan Kirim laporan. Status menjadi Menunggu.'],['Cek hasil','Terbayar berarti sudah diverifikasi. Jika Ditolak, baca catatan pengurus dan laporkan ulang.']])}</div>${staff()?`<h2>Admin — Verifikasi iuran</h2><div class="card">${steps([['Buka notifikasi','Ketuk lonceng atau buka menu Iuran dan pilih Menunggu.'],['Periksa bukti','Buka laporan, cocokkan seluruh bulan, total dan tanggal pembayaran dengan mutasi bank. Satu laporan diproses sekaligus.'],['Verifikasi','Setujui jika sesuai. Jika tidak sesuai, tolak dan isi alasan penolakan.'],['Pembayaran manual','Gunakan catat pembayaran manual untuk transaksi yang telah diterima dan dipastikan.'],['Laporan kas','Buka Laporan, pilih rentang bulan dan export PDF jika diperlukan.']])}</div>`:''}${superRole()?`<h2>Super Admin — Pergantian pengurus</h2><div class="card">${steps([['Atur periode','Buka Atur → Periode kepengurusan. Pilih rentang yang tidak bertumpuk.'],['Tetapkan ketua','Pilih satu warga aktif sebagai ketua dan lengkapi rekening.'],['Pergantian','Akses Admin mengikuti ketua periode aktif. Pengurus lama kembali menjadi warga dan harus login ulang.']])}</div>`:''}`;}
+const render09=render;render=function(){if(S.sh?.t==='notifications'){const sh=S.sh;S.sh=null;try{render09();}finally{S.sh=sh;}$('#ov').innerHTML=notificationPanel();}else render09();notificationHeader();syncBackGuard();};
+const tabTrail=[];
+const act09=act;act=async function(a,v,b,ev){
+ if(S.busy||loadingCount)return;
+ if(a==='nshow'&&canNotify()){markAnnouncement();S.sh={t:'notifications'};render();return refreshNotifications();}
+ if(a==='nrefresh'&&canNotify())return refreshNotifications();
+ if(a==='nopen'&&canNotify()&&staff()){const r=N.data.find(x=>x.id===v);if(!r)return;S.sh=null;if(S.tab!=='iuran')tabTrail.push(S.tab);S.tab='iuran';F.year=Number(r.periode.slice(0,4));F.m=Number(r.periode.slice(5));F.seg='pending';await loadFinance(true);if(canNotify()&&F.data&&!F.error){await act09('fproof',v,b,ev);if(S.sh?.t==='f:proof')S.sh.back={t:'notifications'};}return;}
+ const prev=S.tab;await act09(a,v,b,ev);if(a==='tab'&&S.user&&prev!==S.tab){if(S.tab==='home')tabTrail.length=0;else if(tabTrail.at(-1)===S.tab)tabTrail.pop();else tabTrail.push(prev);}
+};
+const logout09=logout;logout=function(expired){tabTrail.length=0;N.seq++;Object.assign(N,{count:null,data:[],announcement:null,error:'',working:false});logout09(expired);};
+function backSheet(s){if(s.back)return s.back;if(s.t==='kkform'&&s.id)return {t:'kk',id:s.id};if(s.t==='agform'&&s.kkId)return {t:'kk',id:s.kkId};return null;}
+let backGuard=false;
+function syncBackGuard(){if(S.user&&(S.sh||S.tab!=='home')&&!backGuard){try{history.pushState({sbGuard:true},'');backGuard=true;}catch(e){console.warn('Navigasi browser tidak tersedia',e);}}}
+window.addEventListener('popstate',()=>{backGuard=false;if(!S.user)return;if(S.busy||loadingCount||S.sh?.lock){history.pushState({sbGuard:true},'');backGuard=true;return;}if(S.sh){S.sh=backSheet(S.sh);S.err='';render();return;}if(S.tab!=='home'){S.tab=tabTrail.pop()||'home';S.err='';render();if(['home','iuran','kas','set','personal'].includes(S.tab))loadFinance();}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&S.sh&&!S.sh.lock&&!S.busy){S.sh=backSheet(S.sh);S.err='';render();}});
+document.addEventListener('change',ev=>{if(ev.target.id==='fauser'&&S.sh?.t==='f:admin')S.sh.selected=ev.target.value;});
+setInterval(()=>{if(canNotify()&&!S.busy&&!loadingCount)refreshNotifications();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&canNotify())refreshNotifications();});
+
+function initialPickV12(options){const preferred=options.find(x=>x.periode===ym(F.m))||options.find(x=>x.kind==='now')||options.find(x=>x.kind==='late')||options[0];return preferred?[preferred.periode]:[];}
+function totalV12(s){return s.options.filter(x=>s.selected.includes(x.periode)).reduce((n,x)=>n+x.nominal,0);}
+function paymentFormV12(s,manual){const options=s.options||[],groups=[['late','Tunggakan'],['now','Bulan berjalan'],['future','Pembayaran di muka']];return `${manual?`<p class="sub">${esc(F.data.kk.find(k=>k.id===s.id)?.nama||'KK')}</p><label class="f">Metode pembayaran</label><div class="seg w"><button class="${s.method!=='transfer'?'on':''}" data-a="fmethod" data-v="tunai">Tunai</button><button class="${s.method==='transfer'?'on':''}" data-a="fmethod" data-v="transfer">Transfer bank</button></div><p class="sub">Pembayaran yang disimpan langsung terbayar. Pastikan dana sudah diterima.</p>`:''}<p class="sub">Pilih maksimal 12 bulan. Bulan terbayar, menunggu atau bebas iuran pengurus tidak dapat dipilih.</p>${((F.data.exemptions[s.id||S.user.kkId]||[]).length)?`<div class="warn">Bebas iuran tahun ${F.year}: ${(F.data.exemptions[s.id||S.user.kkId]||[]).map(reportPeriod).map(esc).join(', ')}.</div>`:''}${groups.map(([key,label])=>{const list=options.filter(x=>x.kind===key);return list.length?`<section class="v12-group ${key}"><h3>${label} <span class="sub">(${list.length})</span></h3><div class="mcs">${list.map(x=>`<button class="mc ${s.selected.includes(x.periode)?'on':''}" data-a="fselect" data-v="${esc(x.periode)}" aria-pressed="${s.selected.includes(x.periode)}"><b>${esc(reportPeriod(x.periode))}</b><small>${RP(x.nominal)}</small></button>`).join('')}</div></section>`:'';}).join('')||'<p class="empty">Tidak ada bulan yang dapat dilaporkan.</p>'}<div class="card v12-summary"><div class="kv"><span>${s.selected.length} bulan dipilih</span><b>${RP(totalV12(s))}</b></div>${s.options.filter(x=>s.selected.includes(x.periode)).map(x=>`<div class="kv"><span>${esc(reportPeriod(x.periode))}</span><b>${RP(x.nominal)}</b></div>`).join('')}<div class="kv"><b>Total ${manual?'penerimaan':'transfer'}</b><b class="pos">${RP(totalV12(s))}</b></div></div>${field('fpaydate',manual?'Tanggal penerimaan aktual':'Tanggal transfer aktual',s.date,'type="date" max="'+esc(F.data.cfg.today)+'"')}<p class="sub">Kas dibukukan pada tanggal ini setelah pembayaran terverifikasi. Pilih tanggal sesuai bukti, bukan tanggal laporan.</p>${manual?field('fmanualnote','Catatan (opsional)',s.note||'','maxlength="500"'):''}${(!manual||s.method==='transfer')?`<label class="drop">${s.image?`<img src="${s.image}" alt="Bukti transfer">`:manual?'Unggah bukti transfer (opsional)':'Unggah foto bukti transfer'}<input id="ffile" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>`:''}${options.length?finBtn(manual?'fmanualsave':'fsubmit',manual?'Simpan pembayaran':'Kirim laporan ('+s.selected.length+' bulan)','','p b'):''}`;}
+function proofAllocV12(r){const a=r.allocations||[],p=a.filter(x=>x.status==='pending');return a.length>1?`<div class="v12-summary"><h3>Rincian satu laporan</h3>${a.map(x=>`<div class="kv"><span>${esc(reportPeriod(x.periode))} ${chipFin(x.status)}</span><b>${RP(x.nominal)}</b></div>`).join('')}<div class="kv"><b>Total laporan</b><b>${RP(a.reduce((n,x)=>n+x.nominal,0))}</b></div>${p.length?`<p class="sub">Verifikasi berlaku untuk ${p.length} bulan menunggu: ${RP(p.reduce((n,x)=>n+x.nominal,0))}.</p>`:''}</div>`:'';}
+function arrearsViewV12(){const a=F.data.arrears||[];return `<h2>Tunggakan awal</h2><p class="sub">Hanya tagihan yang benar-benar belum dibayar sebelum awal pencatatan KK. Tidak menambah kas sebelum dibayar dan diverifikasi.</p><div class="card list">${a.map(x=>{const k=F.data.kk.find(k=>k.id===x.kkId);return finRow((k?.nama||'KK')+' · '+reportPeriod(x.periode),(k?.kd||'')+' · '+RP(x.nominal),ic('chev',18),'farrear',x.kkId+'|'+x.periode);}).join('')||'<p class="empty">Belum ada tunggakan awal.</p>'}</div>${finBtn('farrear','Tambah tunggakan awal','','b')}`;}
+function arrearsFormV12(s){const x=s.x||{},ks=activeKK();return `<p class="sub">Pastikan data sesuai pembukuan sebelum Go-Live. Tunggakan yang sudah memiliki laporan tidak dapat diubah.</p><label class="f" for="farhouse">KK aktif</label><select id="farhouse" ${s.x?'disabled':''}><option value="">Pilih KK</option>${ks.map(k=>`<option value="${esc(k.id)}" ${x.kkId===k.id?'selected':''}>${esc(k.nama+' · '+k.kd)}</option>`).join('')}</select>${field('farmonth','Bulan tunggakan',x.periode||addMonthUIV12(F.data.cfg.billStart,-1),'type="month" '+(s.x?'readonly':''))}${field('faramnt','Nominal tunggakan (Rp)',x.nominal||F.data.cfg.nominal,'type="number" min="1000" max="10000000"')}${finBtn('farrearsave','Simpan tunggakan','','p b')}${s.x?finBtn('farreardel','Hapus tunggakan','','d b'):''}`;}
+function addMonthUIV12(m,n){const a=m.split('-').map(Number),k=a[1]-1+n;return String(a[0]+Math.floor(k/12))+'-'+String((k%12+12)%12+1).padStart(2,'0');}
+document.addEventListener('input',ev=>{if(ev.target.id==='fpaydate'&&['f:manual','f:report'].includes(S.sh?.t))S.sh.date=ev.target.value;if(ev.target.id==='fmanualnote'&&S.sh?.t==='f:manual')S.sh.note=ev.target.value;});
+document.addEventListener('change',ev=>{if(ev.target.id==='fpaydate'&&['f:manual','f:report'].includes(S.sh?.t))S.sh.date=ev.target.value;});
+
+
+function termSettings126(){return `<h2>Riwayat pengurus & handover</h2>${F.data.periods.map(p=>{const ts=F.data.terms.filter(t=>t.periodeId===p.id),last=ts.at(-1);return `<div class="card"><h3>${esc(p.mulai)} – ${esc(p.selesai)}</h3>${ts.map((t,i)=>`<div class="row"><span class="grow"><span class="t">${esc(t.nama)} · ${esc(t.kd)}</span><span class="s" style="white-space:normal">Mulai ${esc(cashDateUI(t.tanggalMulai))}${ts[i+1]?' · sampai sebelum '+esc(cashDateUI(ts[i+1].tanggalMulai)):' · akhir periode '+esc(p.selesai)} · ${t.bebasIuran==='Y'?'Bebas iuran':'Wajib iuran'}${t.saldoHandover!==''?' · Serah terima '+RP(t.saldoHandover):''}</span><span class="s">${esc(t.bank)} · ${esc(t.noRekening)} · ${esc(t.atasNama)}</span></span><span class="chip ${t.tanggalMulai>F.data.cfg.today?'wt':'ok'}">${t.tanggalMulai>F.data.cfg.today?'Terjadwal':t===last&&p.selesai>=F.data.cfg.today.slice(0,7)?'Terakhir':'Histori'}</span></div>`).join('')}${last&&p.selesai>=F.data.cfg.today.slice(0,7)?finBtn('fhandover','Handover Admin',p.id,'p b')+finBtn('faccount126','Koreksi rekening',last.id,'b'):''}</div>`;}).join('')}`;}
+const sheet125=sheet;sheet=function(){const s=S.sh;if(!['f:handover126','f:account126'].includes(s?.t))return sheet125();const t=s.term,hand=s.t==='f:handover126',x=s.values||{};const body=(hand?`<p class="sub">Pengurus terakhir: ${esc(t.nama)} · ${esc(t.kd)}</p><label class="f">Admin pengganti</label><select id="hkk"><option value="">Pilih warga aktif</option>${s.candidates.filter(k=>k.id!==t.kkId).map(k=>`<option value="${esc(k.id)}" ${x.kkId===k.id?'selected':''}>${esc(k.nama+' · '+k.kd)}</option>`).join('')}</select>${field('hdate','Tanggal efektif',x.tanggalMulai||F.data.cfg.today,'type="date" min="'+esc(F.data.cfg.today)+'"')}${field('hreason','Alasan pergantian',x.alasan||'')}`:'<p class="sub">Koreksi rekening pengurus terakhir tanpa mengubah masa jabatan.</p>')+field('hbank','Nama bank',x.bank??(hand?'':t.bank))+field('haccount','Nomor rekening',x.noRekening??(hand?'':t.noRekening),'inputmode="numeric" maxlength="34"')+field('howner','Atas nama',x.atasNama??(hand?'':t.atasNama))+(hand?field('hsaldo','Saldo serah terima (Rp)',x.saldo??'','inputmode="numeric"')+field('hnote','Catatan',x.catatan||'')+'<div class="warn">Hak akses dan rekening berpindah pada tanggal efektif. Pembebasan mengikuti ketua pada tanggal 1 setiap bulan. Saldo handover tidak menambah atau mengurangi kas.</div>':'')+finBtn('fhandoverSave',hand?'Konfirmasi handover':'Simpan rekening','','p b');return `<div class="ov" data-a="ovx"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2>${hand?'Handover Admin':'Koreksi rekening'}</h2><button class="ib" data-a="close">${ic('x')}</button></div>${body}${S.err?`<p class="msg">${esc(S.err)}</p>`:''}</div></div>`;};
+const act125=act;act=async function(a,v,b,ev){if(S.busy||loadingCount)return;if(['fhandover','faccount126','fhandoverSave'].includes(a)){if(!superRole()||S.user.mustChange)return;try{if(a==='fhandover'){const term=F.data.terms.filter(t=>t.periodeId===v).at(-1);if(!term)return;S.sh={t:'f:handover126',term,candidates:(await api('periode.candidates')).data};S.err='';render();return;}if(a==='faccount126'){const term=F.data.terms.find(t=>t.id===v);if(!term)return;S.sh={t:'f:account126',term};S.err='';render();return;}const s=S.sh;if(!['f:handover126','f:account126'].includes(s?.t))return;const hand=s.t==='f:handover126',data={bank:g('hbank'),noRekening:g('haccount'),atasNama:g('howner')};if(hand)Object.assign(data,{periodeId:s.term.periodeId,previousId:s.term.id,kkId:g('hkk'),tanggalMulai:g('hdate'),alasan:g('hreason'),saldo:g('hsaldo').replace(/\./g,''),catatan:g('hnote')});s.values=data;if(!confirm(hand?'Konfirmasi pergantian pengurus?':'Konfirmasi koreksi rekening?'))return;return finMutation(hand?'periode.handover':'periode.account',hand?data:{...data,id:s.term.id});}catch(e){S.err=e.message;render();return;}}return act125(a,v,b,ev);};
+document.addEventListener('input',e=>{if(e.target.id==='hsaldo')e.target.value=e.target.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.');});
+
+(async function start() {
+  if (loadSes()) {
+    try {
+      const r = await api('me'); S.user = r.user; S.tab = 'home';
+      if (S.user.mustChange) S.sh = { t: 'pin', lock: 1 };
+      saveSes();
+      
+    } catch (e) { S.user = null; S.token = null; clearSes(); }
+  }
+  S.boot = false; render(); if(S.user && !S.user.mustChange) {await loadFinance();if(canNotify()){if(N.deep){N.deep=false;S.sh={t:'notifications'};render();}}}
+})();
+
+document.addEventListener('change',ev=>{if(ev.target.id==='cash-category'){F.transCategory=ev.target.value;render();$('#cash-category')?.focus({preventScroll:true});}});
+
+document.addEventListener('change',ev=>{if(ev.target.id==='fap'&&S.sh?.t==='f:admin'){const p=F.data.periods.find(x=>x.id===ev.target.value);$('#fabank').value=p?.bank||'';$('#farek').value=p?.noRekening||'';$('#faan').value=p?.atasNama||'';}});
+
+</script>
+</body>
+</html>
