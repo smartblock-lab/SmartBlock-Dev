@@ -2,10 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l1Z+5imsEb1ea7+hLU+1Oc0L3s8xf4QqEkiq/dLQGEA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l1Z+5imsEb1ea7+hLU+1Oc0L3s8xf4QqEkiq/dLQGEA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smart Block UAT</title>
 <meta name="theme-color" content="#0F6B55">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F6B55'/%3E%3Cpath fill='%23F2BE2F' d='M12 4.5 4.5 11h2v7.5h4v-4.5h3v4.5h4V11h2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -141,17 +144,17 @@ input[hidden]{display:none!important} @media(max-width:480px){nav.tabs button{fo
 
 /* v0.8: Safe area for all mobile modal controls and Netlify badge. */
 @media(max-width:859px){
- :root{--badge-clearance:64px;--mobile-bottom:calc(var(--badge-clearance) + env(safe-area-inset-bottom,0px))}
+ :root{--badge-clearance:0px;--mobile-bottom:calc(var(--badge-clearance) + env(safe-area-inset-bottom,0px))}
  nav.tabs{bottom:var(--mobile-bottom)}
- main{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
+ main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
  body:has(.app:not(.out))::after{height:var(--mobile-bottom)}
  .ov{padding:calc(12px + env(safe-area-inset-top,0px)) 8px var(--mobile-bottom);overflow:hidden}
- .ov .sheet{max-height:calc(100vh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:100%;padding:16px 16px 24px;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:24px;min-height:0}
+ .ov .sheet{max-height:calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:100%;padding:16px 16px 24px;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:24px;min-height:0}
  .sheet .sh{position:sticky;top:-16px;background:var(--sf);z-index:2;padding:8px 0}
  body:has(#ov .ov){overflow:hidden}
  nav.tabs.many-tabs button{font-size:10px;line-height:1.15;min-height:54px}
 }
-@media(max-width:350px){nav.tabs.many-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px} .app:has(nav.tabs.many-tabs) main{padding-bottom:calc(238px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:350px){nav.tabs.many-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px} .app:has(nav.tabs.many-tabs) main{padding-bottom:calc(174px + env(safe-area-inset-bottom,0px))}}
 .report-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-dates label{margin-top:0}.report-dates input{min-width:0}.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.report-actions .btn{flex:1;white-space:nowrap}.report-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.report-summary .card{margin:0;padding:16px}.report-summary .big{font-size:clamp(18px,4vw,26px);overflow-wrap:anywhere}.report-final{background:var(--prs);border-color:var(--pr)}.report-final .big{color:var(--pr)}.report-heading h2{margin-bottom:2px}.report-table{padding:0;overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}.report-table table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}.report-table th,.report-table td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}.report-table thead{background:var(--pr);color:var(--prx)}.report-table .money{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.report-table td:first-child{white-space:nowrap}.report-table tbody tr:nth-child(even){background:var(--sf2)}.report-table tfoot,.report-table .opening{background:var(--prs);font-weight:700}.report-table td:nth-child(2){overflow-wrap:anywhere;min-width:160px}.report-note{margin-top:14px;line-height:1.6}.report-table .sub{white-space:normal}.report-table th{font-weight:700}@media(max-width:420px){.report-summary{gap:8px}.report-summary .card{padding:12px}.report-summary .sub{font-size:12px}.report-dates{gap:8px}.report-actions .btn{font-size:13px;padding:0 10px}}
 /* On compact screens, display each transaction as a readable stacked ledger row. */
 @media(max-width:600px){
@@ -181,7 +184,7 @@ input[hidden]{display:none!important} @media(max-width:480px){nav.tabs button{fo
 /* v0.9 notification UI */
 .notif-head{position:relative;flex:none;color:var(--pr)}.notif-head[hidden]{display:none!important}.notif-count{position:absolute;right:-4px;top:-5px;border:2px solid var(--sf);background:var(--er);color:#fff;border-radius:20px;min-width:22px;padding:2px 4px;font-size:11px;font-weight:800}.notif-check{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:14px;font-weight:600}.notif-check input{width:20px;height:20px;min-height:0;accent-color:var(--pr);flex:none}#notif-list .row{min-height:76px}#notif-list .t{overflow-wrap:anywhere}
 
-.security-overlay{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px 16px calc(80px + env(safe-area-inset-bottom,0px));overflow:auto}.security-dialog{width:min(100%,420px);background:var(--sf);color:var(--ink);border-radius:18px;padding:20px;border:1px solid var(--ln);max-height:80vh;overflow:auto}.security-dialog h2{margin:0 0 8px}.security-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.security-overlay{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}.security-dialog{width:min(100%,420px);background:var(--sf);color:var(--ink);border-radius:18px;padding:20px;border:1px solid var(--ln);max-height:80vh;overflow:auto}.security-dialog h2{margin:0 0 8px}.security-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .v12-group{margin:12px 0;padding:10px;border:1px solid var(--ln);border-radius:12px}.v12-group.late{background:var(--wns)}.v12-group h3{font-size:14px;margin:0 0 8px}.v12-group .mcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.v12-group .mc{min-width:0;padding:8px 4px;white-space:normal;line-height:1.2}.v12-group .mc b,.v12-group .mc small{display:block;font-size:11px}.v12-group .mc small{font-weight:400;margin-top:4px}.v12-summary{padding:12px;border-radius:12px;background:var(--sf2)}.v12-summary .kv{gap:8px}.v12-summary .kv span{min-width:0}.v12-summary .kv b{white-space:nowrap}.v12-summary h3{margin:0 0 8px;font-size:14px}@media(max-width:360px){.v12-group .mcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* v1.2.7: cash design system, scoped to cash view */
@@ -195,7 +198,7 @@ input[hidden]{display:none!important} @media(max-width:480px){nav.tabs button{fo
 <div class="app out" id="app"><nav class="tabs" id="nav"></nav><main id="main"></main></div>
 <div id="ov"></div><div id="tt"></div>
 <div id="loading" hidden role="status" aria-live="polite"><div class="loading-panel"><div class="loading-orbit"><span class="logo">⌂</span></div><strong id="loading-title">Memuat data…</strong><p id="loading-detail">Mohon tunggu sebentar</p><div class="loading-track"><i></i></div></div></div>
-<script type="application/json" id="sb-config">{"apiUrl":"https://script.google.com/macros/s/AKfycbwHzx9KpdwUZgHJ7eJCZGPeG91j9vOhLYWVexEFXxURqkWynQfgjycXRJtWyiBCS5QR/exec","environment":"UAT"}</script>
+<script type="application/json" id="sb-config">{"apiUrl":"PASTE_URL_APPS_SCRIPT_UAT_DI_SINI","environment":"UAT"}</script>
 <script>
 'use strict';
 const SB_CFG=JSON.parse(document.getElementById('sb-config').textContent);
