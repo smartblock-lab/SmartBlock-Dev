@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6cy9vl4b85w+j5s5dvXZJ2+RCgALxsfCm4wQSR3qoXc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b3Zr8XNeA7t1p77DjBtpSJxc+rOUZZihX6gSQT/9Oy0=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartBlock Dev</title>
 <meta name="theme-color" content="#105B46">
@@ -187,7 +187,7 @@ input[hidden]{display:none!important} @media(max-width:480px){nav.tabs button{fo
 .security-overlay{position:fixed;inset:0;z-index:10000;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}.security-dialog{width:min(100%,420px);background:var(--sf);color:var(--ink);border-radius:18px;padding:20px;border:1px solid var(--ln);max-height:80vh;overflow:auto}.security-dialog h2{margin:0 0 8px}.security-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .v12-group{margin:12px 0;padding:10px;border:1px solid var(--ln);border-radius:12px}.v12-group.late{background:var(--wns)}.v12-group h3{font-size:14px;margin:0 0 8px}.v12-group .mcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.v12-group .mc{min-width:0;padding:8px 4px;white-space:normal;line-height:1.2}.v12-group .mc b,.v12-group .mc small{display:block;font-size:11px}.v12-group .mc small{font-weight:400;margin-top:4px}.v12-summary{padding:12px;border-radius:12px;background:var(--sf2)}.v12-summary .kv{gap:8px}.v12-summary .kv span{min-width:0}.v12-summary .kv b{white-space:nowrap}.v12-summary h3{margin:0 0 8px;font-size:14px}@media(max-width:360px){.v12-group .mcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* v1.4.0: cash design system, scoped to cash view */
+/* v1.4.1: cash design system, scoped to cash view */
 .cash-page{display:grid;gap:12px;min-width:0}.cash-page .hd{align-items:center}.cash-page .hd .btn{min-height:40px;padding:0 13px;font-size:13px;border-radius:10px}.cash-page .mnav{margin:0}.cash-page .mnav .ib{border:0;background:transparent;width:40px;height:40px}.cash-page .mt{font-size:15px}.cash-page .card{margin:0;box-shadow:none;border-radius:16px;padding:16px}.cash-page h2{margin:8px 0 0}.cash-page .cash-hero{background:#0F6B55;color:#fff;border:0;padding:18px;border-radius:18px}.cash-hero .sub{color:#D9EFE6}.cash-hero .big{font-size:clamp(23px,5vw,32px);overflow-wrap:anywhere;margin:6px 0 12px}.cash-hero .kv{border-color:#ffffff40;padding:11px 0 0}.cash-hero .kv span{color:#D9EFE6}.cash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cash-grid .card{display:grid;gap:5px;padding:14px;align-content:start}.cash-grid strong{font-size:clamp(15px,3.5vw,23px);overflow-wrap:anywhere;line-height:1.3}.cash-page .cash-breakdown h3{font-size:15px;margin:0 0 6px}.cash-breakdown .kv:first-of-type{border:0}.cash-composition{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--sf2);margin:8px 0 10px}.cash-composition i{display:block;background:#0F6B55}.cash-composition i+i{background:#91C3B3}.cash-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:var(--mu)}.cash-legend span{display:flex;align-items:center;gap:5px}.cash-legend i{width:8px;height:8px;border-radius:2px;background:#0F6B55}.cash-legend span+span i{background:#91C3B3}.cash-page .cash-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--sf2);border-radius:13px;padding:4px}.cash-filter button{min-height:40px;border:0;background:none;color:var(--mu);border-radius:10px;font-size:12px;font-weight:700;padding:5px 2px}.cash-filter button.on{background:var(--pr);color:var(--prx)}.cash-page .cash-category{padding:12px 14px}.cash-category label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px}.cash-category select{appearance:none;padding-right:36px;min-height:44px;font-size:14px}.cash-select-wrap{position:relative}.cash-select-wrap>svg{position:absolute;right:13px;top:14px;pointer-events:none;transform:rotate(90deg);color:var(--mu)}.cash-page .cash-list{padding:2px 14px}.cash-list .row{gap:10px;padding:14px 0;min-height:72px}.cash-list .av{width:40px;height:40px}.cash-list .av.outflow{background:var(--ers);color:var(--er)}.cash-list .t,.cash-list .s{white-space:normal;overflow-wrap:anywhere}.cash-list .t{font-size:14px}.cash-list .s{font-size:12px;margin-top:3px}.cash-list .row>b{font-size:13px;white-space:normal;overflow-wrap:anywhere;text-align:right;max-width:42%;flex:none}.cash-page .cash-period{font-size:12px;color:var(--mu);margin:0}.cash-page .cash-period b{color:var(--ink)}@media(max-width:360px){.cash-page .card{padding:12px}.cash-list .row{gap:7px}.cash-list .av{width:32px;height:32px}.cash-list .row>b{font-size:12px}.cash-filter button{font-size:11px}}
 
 .chip.unpaid127{background:#FBE4E1;color:#B3261E}.chip.exempt127{background:#E6EFFB;color:#24569A}.stat-unpaid127{border-color:#E7B4AF;background:#FFF6F5}.stat-unpaid127 b,.stat-unpaid127 span{color:#B3261E}
@@ -213,7 +213,7 @@ header.top{padding:12px 18px;min-height:68px}.brand{gap:9px}.brand-word{display:
 @media(max-width:350px){.verify-actions{grid-template-columns:1fr}.dues-status span{font-size:12px}}
 .perf-sync{margin:0 0 10px;font-size:12px;line-height:1.45;min-height:17px;color:var(--muted,var(--tx2,#697A71))}
 
-/* v1.4.0 compact login: scoped to signed-out layout; never lock scrolling. */
+/* v1.4.1 compact login: scoped to signed-out layout; never lock scrolling. */
 .app.out main{padding:12px 16px 8px!important;}
 .app.out .lg{max-width:440px;}
 .app.out .lgp{padding:16px 18px 12px;border-radius:20px;}
@@ -257,14 +257,14 @@ header.top{padding:12px 18px;min-height:68px}.brand{gap:9px}.brand-word{display:
 /* Checkbox pembebasan iuran: hanya pengaturan periode. */
 label.f.period-exempt{display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.45;cursor:pointer}
 label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;flex:0 0 18px;width:18px;height:18px;min-width:18px;min-height:18px;padding:0;margin:0;accent-color:var(--pr);border-radius:4px}
-/* v1.4.0 personal history */
+/* v1.4.1 personal history */
 .hist-filter{margin-bottom:0}.hist-filter label.f{margin-top:0}.hist-filter p.sub{margin:8px 0 0;line-height:1.4}
 .hist-tiles .mon{min-width:0}.hist-tiles .mon b{font-size:12px}.hist-tiles .hist-selected{outline:2px solid var(--pr);outline-offset:-2px;background:#f3faf5}.hist-tiles .mon:disabled{opacity:.72}
 @media(max-width:340px){.hist-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* 1.4.0 arrears report */
+/* 1.4.1 arrears report */
 .ar-shortcut{border:1px solid #d5e5db;background:#f7fbf8}.ar-kicker,.ar-small,.ar-pending,.ar-list-title{display:flex;align-items:center;gap:8px;justify-content:space-between}.ar-kicker{justify-content:flex-start;color:var(--pr)}.ar-small{flex-wrap:wrap;font-size:12px}.ar-total{background:linear-gradient(145deg,#105b46,#176d50);color:#fff;padding:18px;border-radius:18px;margin:12px 0}.ar-total .sub{color:#d7eee3}.ar-total .big{font-size:clamp(24px,6vw,32px);line-height:1.25;margin:7px 0;overflow-wrap:anywhere}.ar-total .ar-small{border-top:1px solid #ffffff42;padding-top:10px}.ar-pending{background:#fff9e8;border:1px solid #efdca6;color:#805810}.ar-pending p{margin:4px 0 0}.ar-filters .report-dates{margin-top:8px}.ar-list-title h2{margin:12px 0}.ar-row{padding:0;overflow:hidden}.ar-row summary{display:flex;align-items:center;gap:8px;padding:13px;cursor:pointer;list-style:none}.ar-row summary::-webkit-details-marker{display:none}.ar-person{display:flex;align-items:center;gap:8px;flex:1;min-width:0;overflow-wrap:anywhere}.ar-person .av{flex-shrink:0}.ar-money{text-align:right;max-width:48%;overflow-wrap:anywhere}.ar-money .sub{white-space:normal}.ar-months{border-top:1px solid #e2eae5;padding:0 13px}.ar-month{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf0ee}.ar-month:last-child{border-bottom:0}.ar-row[open] summary>svg{transform:rotate(90deg)}.ar-export{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.ar-export .btn{font-size:13px;margin:0;white-space:normal}.ar-filters input,.ar-filters select{min-width:0}.ar-filters .report-dates>div{min-width:0}#arpreview{width:100%;resize:vertical;font-size:13px;line-height:1.45;min-height:140px}.ar-row .neg,.ar-shortcut .neg{color:#b3261e}@media(max-width:360px){.ar-person .av{display:none}.ar-export{grid-template-columns:1fr}.ar-row summary{padding:10px;gap:5px}}
 
-/* v1.4.0 Action Center */
+/* v1.4.1 Action Center */
 .q-center{border:1px solid #e8c98b;background:#fffbf2;padding:16px;margin:0 0 16px;border-radius:16px;color:#49381d}
 .q-center.clear{border-color:#c4ded0;background:#f3faf6;color:#204c36}
 .q-head{display:flex;align-items:center;gap:8px;font-weight:750;font-size:16px}
@@ -290,7 +290,7 @@ label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:ch
 'use strict';
 const SB_CFG=JSON.parse(document.getElementById('sb-config').textContent);
 const API_URL=SB_CFG.apiUrl, ENVIRONMENT=SB_CFG.environment;
-/* SmartBlock - Frontend v1.4.0 — API terintegrasi */
+/* SmartBlock - Frontend v1.4.1 — API terintegrasi */
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const IC = {
@@ -349,9 +349,9 @@ async function post(body) {
 
 async function request(body) {
   if(!['UAT','PROD'].includes(ENVIRONMENT)||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL))throw new Error('URL API belum dikonfigurasi.');
-  if(!secureEndpointPromise)secureEndpointPromise=(async()=>{const r=await fetch(API_URL,{cache:'no-store',credentials:'omit'});const j=await r.json();if(!j.ok||j.environment!==ENVIRONMENT||j.security!=='1.1'||j.release!=='1.4.0')throw new Error('Environment atau versi backend tidak sesuai. Request diblokir.');})().catch(e=>{secureEndpointPromise=null;throw e;});
+  if(!secureEndpointPromise)secureEndpointPromise=(async()=>{const r=await fetch(API_URL,{cache:'no-store',credentials:'omit'});const j=await r.json();if(!j.ok||j.environment!==ENVIRONMENT||j.security!=='1.1'||j.release!=='1.4.1')throw new Error('Environment atau versi backend tidak sesuai. Request diblokir.');})().catch(e=>{secureEndpointPromise=null;throw e;});
   await secureEndpointPromise;
-  let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,clientRole:body.token&&S.user?S.user.role:undefined,environment:ENVIRONMENT,release:'1.4.0'}),cache:'no-store',credentials:'omit'});}catch(e){throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda.');}
+  let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,clientRole:body.token&&S.user?S.user.role:undefined,environment:ENVIRONMENT,release:'1.4.1'}),cache:'no-store',credentials:'omit'});}catch(e){throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda.');}
   let j;try{j=await r.json();}catch(e){throw new Error('Respons server tidak terbaca. Coba lagi.');}
   if(j.sessionUser&&body.token===S.token&&S.user&&j.sessionUser.username===S.user.username&&j.sessionUser.role!==S.user.role&&body.action!=='me'){
  S.user=j.sessionUser;saveSes();document.body.style.visibility='hidden';location.reload();throw new Error('Hak akses berubah. Memuat ulang aplikasi.');
@@ -420,7 +420,7 @@ const vKK = () => `${pageHeader('Data KK',S.kk?S.kk.filter(k=>k.aktif==='Y').len
 const vHome = () => finGuard(() => staff() ? adminHome() : residentHome());
 
 const vAkun = () => `${pageHeader('Akun saya','Kelola profil dan keamanan akun Anda.','user')}<div class="card"><div class="row" style="cursor:default;border:0"><span class="av">${esc((S.user.nama || '?')[0])}</span><span class="grow"><span class="t">${esc(S.user.nama)}</span><span class="s">${esc(S.user.username)}</span></span><span class="chip ok">${ROLE[S.user.role]}</span></div></div>
-<button class="btn b" data-a="tab" data-v="guide">Panduan penggunaan</button>${S.user.role==='admin'&&S.user.kkId?'<button class="btn b" data-a="tab" data-v="personal">Iuran pribadi</button>':''}<button class="btn b" data-a="chpin">${S.user.role==='super'?'Ganti password':'Ganti PIN'}</button><button class="btn d b" data-a="logout">Keluar</button><p class="sub" style="text-align:center;margin-top:18px">SmartBlock · Design System 2.0 Preview · Backend 1.4.0</p>`;
+${pushView141()}<button class="btn b" data-a="tab" data-v="guide">Panduan penggunaan</button>${S.user.role==='admin'&&S.user.kkId?'<button class="btn b" data-a="tab" data-v="personal">Iuran pribadi</button>':''}<button class="btn b" data-a="chpin">${S.user.role==='super'?'Ganti password':'Ganti PIN'}</button><button class="btn d b" data-a="logout">Keluar</button><p class="sub" style="text-align:center;margin-top:18px">SmartBlock · Design System 2.0 Preview · Backend 1.4.1</p>`;
 
 const kkOf = () => S.kk.find(k => k.id === S.sh.id);
 // v1.2.1: monetary inputs are formatted for display only; API receives raw digits.
@@ -682,7 +682,7 @@ if(s.t==='f:admin'){
 }
 if(s.t==='f:pin'){t='PIN sementara';h=`<div class="rc"><p>${esc(s.username)}</p><div class="big">${esc(s.pin)}</div></div><p class="sub">Berikan PIN secara pribadi. PIN hanya ditampilkan sekarang.</p>`;}
 return `<div class="ov" data-a="ovx"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2>${t}</h2><button class="ib" data-a="close">${ic('x')}</button></div>${h}${err}</div></div>`;};
-render=function(){const L=!!S.user,adm=L&&staff();$('#app').className='app'+(L?'':' out');const tabs=!L?[]:adm?[['home','home','Beranda'],['kk','users','Data KK'],['iuran','wallet','Iuran'],['kas','chart','Kas'],['laporan','report','Laporan'],...(superRole()?[['set','gear','Atur']]:[]),['akun','user','Akun']]:[['home','home','Beranda'],['kas','chart','Kas'],['akun','user','Akun']];$('#nav').classList.remove('many-tabs');const navItem=(t,extra='')=>`<button data-a="tab" data-v="${t[0]}" class="${extra} ${S.tab===t[0]?'on':''}" ${S.tab===t[0]?'aria-current="page"':''}><span class="nav-icon">${ic(t[1])}</span><span>${t[2]}</span></button>`;$('#nav').innerHTML=tabs.map(t=>navItem(t,adm&&!['home','iuran','kas'].includes(t[0])?'desktop-extra':'')).join('')+(adm?`<button class="mobile-more ${!['home','iuran','kas'].includes(S.tab)?'on':''}" data-a="navmore" aria-haspopup="dialog" aria-expanded="${S.sh?.t==='navmore'}"><span class="nav-icon">${ic('more')}</span><span>Lainnya</span></button>`:'');$('#main').innerHTML=S.boot?vBoot():!L?vLogin():S.tab==='kk'?vKK():S.tab==='akun'?vAkun():S.tab==='guide'?guideView():S.tab==='laporan'?reportView():finGuard(()=>S.tab==='personal'?residentHome():S.tab==='home'?(adm?adminHome():residentHome()):S.tab==='iuran'?finIuran():S.tab==='kas'?finKas():S.tab==='set'&&superRole()?finSettings():'');if(L&&!S.boot&&!S.sh&&S.tab==='set'&&F.data){$('#main').insertAdjacentHTML('beforeend','<button class="btn b refresh-data" data-a="freload">'+ic('refresh',18)+' Muat ulang data</button>');}$('#main').insertAdjacentHTML('beforeend','<footer class="copyright">'+(!L&&!S.boot?'<span class="login-version">Versi 1.4.0 (UAT) · </span>':'')+'© Bapak-Bapak ComplEx 2027</footer>');$('#ov').innerHTML=L&&S.sh?sheet():'';if(S.busy)$('#ov').querySelectorAll('button').forEach(b=>b.disabled=true);};
+render=function(){const L=!!S.user,adm=L&&staff();$('#app').className='app'+(L?'':' out');const tabs=!L?[]:adm?[['home','home','Beranda'],['kk','users','Data KK'],['iuran','wallet','Iuran'],['kas','chart','Kas'],['laporan','report','Laporan'],...(superRole()?[['set','gear','Atur']]:[]),['akun','user','Akun']]:[['home','home','Beranda'],['kas','chart','Kas'],['akun','user','Akun']];$('#nav').classList.remove('many-tabs');const navItem=(t,extra='')=>`<button data-a="tab" data-v="${t[0]}" class="${extra} ${S.tab===t[0]?'on':''}" ${S.tab===t[0]?'aria-current="page"':''}><span class="nav-icon">${ic(t[1])}</span><span>${t[2]}</span></button>`;$('#nav').innerHTML=tabs.map(t=>navItem(t,adm&&!['home','iuran','kas'].includes(t[0])?'desktop-extra':'')).join('')+(adm?`<button class="mobile-more ${!['home','iuran','kas'].includes(S.tab)?'on':''}" data-a="navmore" aria-haspopup="dialog" aria-expanded="${S.sh?.t==='navmore'}"><span class="nav-icon">${ic('more')}</span><span>Lainnya</span></button>`:'');$('#main').innerHTML=S.boot?vBoot():!L?vLogin():S.tab==='kk'?vKK():S.tab==='akun'?vAkun():S.tab==='guide'?guideView():S.tab==='laporan'?reportView():finGuard(()=>S.tab==='personal'?residentHome():S.tab==='home'?(adm?adminHome():residentHome()):S.tab==='iuran'?finIuran():S.tab==='kas'?finKas():S.tab==='set'&&superRole()?finSettings():'');if(L&&!S.boot&&!S.sh&&S.tab==='set'&&F.data){$('#main').insertAdjacentHTML('beforeend','<button class="btn b refresh-data" data-a="freload">'+ic('refresh',18)+' Muat ulang data</button>');}$('#main').insertAdjacentHTML('beforeend','<footer class="copyright">'+(!L&&!S.boot?'<span class="login-version">Versi 1.4.1 (UAT) · </span>':'')+'© Bapak-Bapak ComplEx 2027</footer>');$('#ov').innerHTML=L&&S.sh?sheet():'';if(S.busy)$('#ov').querySelectorAll('button').forEach(b=>b.disabled=true);};
 logout=function(expired){financeFlight=null;kkFreshAt=0;F.lastSynced=0;F.refreshing=false;resetReport();invalidate();F.freshAt=0;F.loadedYear=null;F.seq++;F.data=null;F.error='';F.year=YEAR;F.m=+today.month;F.historyKey="";baseLogout(expired);};
 async function finMutation(action,data,keep=false){if(S.busy)return;F.seq++;F.refreshing=false;financeFlight=null;S.busy=true;S.err='';try{const r=await post({action,token:S.token,data,refreshYear:F.year});invalidate(dependencies[action]);F.freshAt=0;if(!keep)S.sh=null;toast('Data berhasil disimpan');if(r.snapshot){installFinance(r.snapshot,F.year);}else await loadFinance();return r;}catch(e){S.err=e.message;toast(e.message);}finally{S.busy=false;render();}}
 act=async function(a,v,b,ev){if(S.busy||loadingCount)return;if(S.user?.mustChange&&!['pinsave','logout'].includes(a))return;
@@ -848,7 +848,7 @@ sheet=function(){if(S.sh?.t!=='navmore')return dsPreviousSheet();if(!S.user||!st
 const dsPreviousAct=act;
 act=async function(a,v,b,ev){if(a==='navmore'){if(S.busy||loadingCount||!S.user||!staff()||S.user.mustChange||S.sh?.lock)return;S.sh={t:'navmore'};S.err='';render();$('#ov .ib')?.focus();return;}return dsPreviousAct(a,v,b,ev);};
 
-/* v1.4.0 reporting — scoped data, no persistent browser storage. */
+/* v1.4.1 reporting — scoped data, no persistent browser storage. */
 const AR={from:'',to:'',own:false,data:null,error:'',loading:false,seq:0,status:'all',search:'',sort:'amount',share:'summary'};
 const arStatus=x=>({unpaid:'Belum bayar',rejected:'Ditolak',pending:'Menunggu verifikasi'})[x];
 const arNote='Rekap kewajiban, bukan saldo kas. Bulan berjalan termasuk; bulan mendatang tidak ditagih. Tarif aktif digunakan untuk bulan tanpa histori nominal.';
@@ -962,7 +962,7 @@ async function arPdf(d){
 }
 
 
-// v1.4.0 — verification queue, independent of selected month/year.
+// v1.4.1 — verification queue, independent of selected month/year.
 const canQueue133=()=>!!S.user&&['admin','super'].includes(S.user.role)&&!S.user.mustChange;
 let Q133={returnTab:'home',saved:null,limit:50,reviewing:false,serial:0};
 function age133(r){const t=Number(r.submittedAt);return r.submittedAt==null||!Number.isFinite(t)||t>Date.now()?null:Math.floor((Date.now()-t)/60000);}
@@ -1008,6 +1008,141 @@ function adminAccess140(){
  const rows=type=>admins.filter(x=>x.type===type).map(x=>finRow(x.nama,x.username+(type==='extra'?' · hingga '+x.until:''),'<span class="chip '+(x.aktif?'ok':'no')+'">'+(type==='chair'?'Ketua':type==='extra'?'Admin':x.aktif?'Aktif':'Nonaktif')+'</span>','fadmin',x.username)).join('');
  return '<h2>Kelola Akses Admin</h2><div class="card"><p class="sub">'+(p?'Periode aktif '+esc(p.mulai+' – '+p.selesai):'Tidak ada periode aktif')+'</p><h3>Admin utama</h3><div class="list">'+(rows('chair')||'<p class="empty">Belum ada ketua aktif.</p>')+'</div><h3>Admin tambahan</h3><div class="list">'+(rows('extra')||'<p class="empty">Belum ada Admin Tambahan.</p>')+'</div><p class="sub">Akses tambahan tidak otomatis membebaskan iuran. Berakhir saat periode selesai.</p>'+(p?.ketuaKKId?finBtn('fadmin','+ Tambah Admin','','p b'):'')+(rows('legacy')?'<h3>Akun admin lama</h3>'+rows('legacy'):'')+'</div>';
 }
+// v1.4.1 — opt-in, per-device registration; no financial data in push payloads.
+const PUSH_CFG141={"apiKey":"AIzaSyBb_RnSY0j5PcX6-3vUeJsWYdoGWJaaaDY","authDomain":"smartblock-dev.firebaseapp.com","projectId":"smartblock-dev","storageBucket":"smartblock-dev.firebasestorage.app","messagingSenderId":"34080111107","appId":"1:34080111107:web:a5ca26987e2795cf8c6c36"};
+const PUSH_VAPID141="BEBmwyq5E3Gmv1QhswKi4JPZwKm4jQ0WrDJGIgkCLqwECF4mm_tmN0xDMxE6mfvN2aEXc04hSMlSaJ9PTlP_x5w";
+const PUSH_SDK141='https://www.gstatic.com/firebasejs/12.9.0/';
+const PUSH_STORE141='sb_push141_'+ENVIRONMENT+'_';
+let P141={status:null,error:'',busy:false,owner:'',messaging:null,sdk:null,seq:0,resumeKey:'',lastSync:0};
+function pushSupported141(){return window.isSecureContext&&'Notification'in window&&'serviceWorker'in navigator&&'PushManager'in window&&!!window.crypto?.getRandomValues;}
+function pushRead141(k){try{return localStorage.getItem(PUSH_STORE141+k)||'';}catch(e){return '';}}
+function pushWrite141(k,v){try{if(v)localStorage.setItem(PUSH_STORE141+k,v);else localStorage.removeItem(PUSH_STORE141+k);return true;}catch(e){return false;}}
+function pushLocalId141(create=true){let id=pushRead141('id');if(/^[a-f0-9]{32}$/.test(id))return id;if(!create)return '';id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');if(!pushWrite141('id',id))throw Error('Penyimpanan browser tidak tersedia.');return id;}
+function pushMe141(token,user){return S.token===token&&S.user?.username===user&&!S.user.mustChange;}
+function pushView141(){
+ if(!pushSupported141())return '<h2>Notifikasi</h2><div class="card"><p class="sub">Perangkat atau browser belum mendukung Web Push. Pada iPhone iOS 16.4+, tambahkan SmartBlock ke Home Screen lalu buka dari icon aplikasi.</p><p class="sub">Lonceng dan Action Center tetap tersedia.</p></div>';
+ const st=P141.owner===S.user.username?P141.status:null,permission=Notification.permission,active=permission==='granted'&&!!st?.active,prefs=st?.prefs||{payment:true,review:true};
+ const lock=P141.busy?' disabled':'',bt=(a,t,cls='b')=>'<button class="btn '+cls+'" data-a="'+a+'"'+lock+'>'+t+'</button>';
+ return '<h2>Pengaturan notifikasi</h2><div class="card"><div class="kv"><span>Perangkat ini</span><b class="chip '+(active?'ok':'no')+'">'+(active?'Aktif':permission==='denied'?'Izin diblokir':st?'Nonaktif':'Belum diperiksa')+'</b></div>'+
+  '<p class="sub">'+(P141.busy?'Memproses…':st&&!st.ready?'Push belum diaktifkan oleh pengelola.':permission==='denied'?'Ubah izin notifikasi pada pengaturan browser / perangkat, kemudian muat ulang.':'Aktifkan pemberitahuan untuk menerima status iuran ketika aplikasi ditutup.')+'</p>'+
+  (st?'<p class="sub">Perangkat aktif akun: '+Number(st.count||0)+'</p>':'')+
+  (P141.error?'<p class="msg" role="status">'+esc(P141.error)+'</p>':'')+
+  (!st?bt('pushload','Periksa status'):st.ready&&!active&&permission!=='denied'?bt('pushenable','Aktifkan notifikasi','p b'):'')+
+  (st?.active?bt('pushdisable','Nonaktifkan perangkat ini'):'')+
+  (active?bt('pushtest','Kirim notifikasi percobaan'): '')+
+  (st?.count?bt('pushall','Nonaktifkan semua perangkat','d b'):'')+
+  (st?'<h3>Preferensi akun</h3><label class="f period-exempt"><input type="checkbox" id="pushpayment" '+(prefs.payment?'checked':'')+lock+'><span>Status iuran pribadi</span></label>'+
+   (staff()?'<label class="f period-exempt"><input type="checkbox" id="pushreview" '+(prefs.review?'checked':'')+lock+'><span>Laporan baru menunggu verifikasi</span></label>':'')+
+   bt('pushprefs','Simpan preferensi'):'')+
+  '<p class="sub">Notifikasi hanya pengingat; status resmi tetap ditampilkan dalam aplikasi.</p></div>';
+}
+function pushRender141(){if(S.user&&S.tab==='akun'&&!S.sh&&!S.boot)render();}
+function pushLoadScript141(file){return new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=PUSH_SDK141+file;tag.async=true;tag.onload=resolve;tag.onerror=()=>{tag.remove();reject(Error('SDK Firebase tidak dapat dimuat. Periksa koneksi.'));};document.head.appendChild(tag);});}
+async function pushMessaging141(){
+ if(!pushSupported141())throw Error('Web Push tidak didukung perangkat ini.');
+ if(P141.messaging)return P141.messaging;
+ if(!P141.sdk)P141.sdk=(async()=>{
+  if(!window.firebase?.initializeApp)await pushLoadScript141('firebase-app-compat.js');
+  if(!window.firebase?.messaging)await pushLoadScript141('firebase-messaging-compat.js');
+  if(!(await firebase.messaging.isSupported()))throw Error('Firebase Messaging tidak didukung browser ini.');
+  const app=firebase.apps.find(x=>x.name==='[DEFAULT]')||firebase.initializeApp(PUSH_CFG141);
+  const messaging=app.messaging();
+  messaging.onMessage(payload=>{
+    if(!S.user||S.user.mustChange||pushRead141('owner')!==S.user.username)return;
+    // Only fixed client labels; do not render arbitrary remote payload.
+    if(payload?.data?.kind==='test')toast('Notifikasi percobaan SmartBlock diterima.');
+    else if(['submitted','approved','rejected'].includes(payload?.data?.kind)){toast('Ada pembaruan SmartBlock.');F.freshAt=0;if(!S.busy&&!S.sh)loadFinance(true,true);refreshNotifications();}
+  });
+  P141.messaging=messaging;return messaging;
+ })().catch(e=>{P141.sdk=null;throw e;});
+ return P141.sdk;
+}
+async function pushReg141(){
+ const url=new URL('./firebase-messaging-sw.js',location.href),scope=new URL('./',location.href).href;
+ const reg=await navigator.serviceWorker.register(url.href,{scope});
+ const ready=reg.active?reg:await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Service Worker belum siap. Coba muat ulang.')),15000))]);
+ if(ready.scope!==scope||!ready.active||ready.active.scriptURL!==url.href)throw Error('Scope Service Worker tidak sesuai SmartBlock.');
+ return ready;
+}
+async function pushCall141(action,data,token){return request({action,token,data});}
+async function pushStatusUI141(){
+ if(!pushSupported141()||!S.user||S.user.mustChange||P141.busy)return;
+ const token=S.token,user=S.user.username,seq=++P141.seq;P141.busy=true;P141.owner=user;P141.error='';pushRender141();
+ try{const st=await pushCall141('push.status',{deviceId:pushLocalId141()},token);if(pushMe141(token,user)&&seq===P141.seq)P141.status=st;}
+ catch(e){if(pushMe141(token,user)&&seq===P141.seq)P141.error='Status notifikasi belum dapat dimuat.';}
+ finally{if(seq===P141.seq){P141.busy=false;pushRender141();}}
+}
+async function pushEnable141(ask){
+ const token=S.token,user=S.user?.username;if(!user||S.user.mustChange||P141.busy||!pushSupported141())return;
+ P141.busy=true;P141.owner=user;P141.error='';const seq=++P141.seq;
+ try{
+   // Permission prompt must run synchronously on the user's click (especially iOS).
+   const permission=Notification.permission==='default'&&ask?await Notification.requestPermission():Notification.permission;
+   if(permission!=='granted')throw Error('Izin notifikasi belum diberikan.');
+   if(!pushMe141(token,user))return;
+   pushRender141();
+   const messaging=await pushMessaging141(),reg=await pushReg141();
+   const registration=await messaging.getToken({vapidKey:PUSH_VAPID141,serviceWorkerRegistration:reg});
+   if(!registration||!pushMe141(token,user))throw Error('Registrasi notifikasi belum berhasil.');
+   const id=pushLocalId141();if(!pushWrite141('owner',user))throw Error('Penyimpanan browser tidak tersedia.');
+   const st=await pushCall141('push.register',{deviceId:id,registration,refresh:!ask,binding:!ask?P141.status?.binding:''},token);
+   if(pushMe141(token,user)&&seq===P141.seq){P141.status=st;P141.lastSync=Date.now();if(ask)toast('Notifikasi perangkat diaktifkan.');}
+ }catch(e){if(pushMe141(token,user)&&seq===P141.seq)P141.error=e.message||'Aktivasi notifikasi gagal.';}
+ finally{if(seq===P141.seq){P141.busy=false;pushRender141();}}
+}
+async function pushDeleteLocal141(){try{if(pushSupported141()&&Notification.permission==='granted'&&P141.messaging)await P141.messaging.deleteToken();}catch(e){}}
+async function pushAction141(a){
+ if(!S.user||S.user.mustChange||!pushSupported141()||P141.busy||S.busy||loadingCount)return;
+ if(a==='pushload')return pushStatusUI141();
+ if(a==='pushenable')return pushEnable141(true);
+ if(a==='pushall'&&!confirm('Nonaktifkan notifikasi pada semua perangkat akun ini?'))return;
+ const token=S.token,user=S.user.username,seq=++P141.seq,id=pushLocalId141();
+ P141.busy=true;P141.error='';let data={deviceId:id};
+ if(a==='pushprefs')Object.assign(data,{payment:$('#pushpayment')?.checked===true,review:$('#pushreview')?$('#pushreview').checked:P141.status?.prefs?.review!==false});
+ const route={pushdisable:'push.detach',pushall:'push.disableAll',pushtest:'push.test',pushprefs:'push.preferences'}[a];if(!route){P141.busy=false;return;}
+ pushRender141();
+ try{
+  const st=await pushCall141(route,data,token);
+  if(!pushMe141(token,user)||seq!==P141.seq)return;
+  if(a==='pushtest')toast('Notifikasi masuk antrean. Tunggu sekitar 1–2 menit.');
+  else{P141.status=st;if(a==='pushdisable'||a==='pushall'){pushWrite141('owner','');await pushDeleteLocal141();toast('Notifikasi dinonaktifkan.');}else toast('Preferensi disimpan.');}
+ }catch(e){if(pushMe141(token,user)&&seq===P141.seq)P141.error=e.message||'Perubahan belum berhasil.';}
+ finally{if(seq===P141.seq){P141.busy=false;pushRender141();}}
+}
+async function pushResume141(){
+ if(!S.user||S.user.mustChange||!pushSupported141()||P141.busy)return;
+ const id=pushLocalId141(false);if(!id)return;
+ const token=S.token,user=S.user.username,owner=pushRead141('owner'),key=user+'|'+token;
+ if(P141.resumeKey===key&&Date.now()-P141.lastSync<24*3600000)return;
+ P141.resumeKey=key;
+ try{
+   const st=await pushCall141('push.status',{deviceId:id},token);if(!pushMe141(token,user))return;
+   P141.owner=user;P141.status=st;P141.lastSync=Date.now();
+   if(owner===user&&Notification.permission==='granted'&&st.ready){
+     // Only an existing active binding is auto-refreshed. Server disable-all cannot resurrect it.
+     if(st.active)await pushEnable141(false);
+     else pushWrite141('owner','');
+   }else if(owner!==user||Notification.permission!=='granted'&&owner){
+     await pushCall141('push.detach',{deviceId:id},token);pushWrite141('owner','');
+     if(pushMe141(token,user))P141.status=null;
+   }
+ }catch(e){/* existing application remains usable */}
+}
+function pushDeep141(){
+ if(!S.user||S.user.mustChange||S.boot||S.busy||loadingCount||S.sh)return;
+ const u=new URL(location.href),target=u.searchParams.get('push');if(!['review','personal','home'].includes(target))return;
+ u.searchParams.delete('push');try{history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch(e){}
+ if(target==='review'&&staff())act('qopen');
+ else if(target==='personal'&&S.user.role==='admin'&&S.user.kkId)act('tab','personal');
+ else if(target==='personal'||target==='home'){S.tab='home';render();loadFinance(true,true);}
+}
+const pushPriorAct141=act;
+act=async function(a,v,b,ev){if(['pushload','pushenable','pushdisable','pushall','pushtest','pushprefs'].includes(a))return pushAction141(a);const result=await pushPriorAct141(a,v,b,ev);if(a==='tab'&&S.tab==='akun'&&!S.sh)pushStatusUI141();return result;};
+const pushPriorSave141=saveSes;saveSes=function(){pushPriorSave141();setTimeout(()=>{pushResume141();pushDeep141();},1000);};
+const pushPriorLogout141=logout;logout=function(expired){P141.seq++;P141.status=null;P141.owner='';P141.busy=false;P141.error='';P141.resumeKey='';pushPriorLogout141(expired);};
+const pushPriorSecureLogout141=secureLogout;secureLogout=async function(){pushWrite141('owner','');await pushPriorSecureLogout141();pushDeleteLocal141();};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pushResume141();pushDeep141();}});
+
 (async function start() {
   if (loadSes()) {
     try {
