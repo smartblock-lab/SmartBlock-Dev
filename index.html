@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JN4CUxHwKLr+VI4I5PkWLT9TCguxd0MMPBDJwTAfhws=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="smartblock-build" content="20261223.1">
+<meta name="smartblock-release" content="1.4.3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MMVpjFxpzXL8OZ83FHNhpFbVhe/qLuwb4j0D7fyplwQ=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartBlock Dev</title>
 <meta name="theme-color" content="#105B46">
@@ -305,6 +307,29 @@ label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:ch
 .nc-focus.reject{background:#fff3f2;border-color:#f1cbc7;color:#8b211a}
 .nc-focus-reason{white-space:pre-wrap;font-size:13px;margin:6px 0}
 @media(max-width:480px){.nc-sheet{max-height:min(78dvh,640px)!important}.nc-row{padding:12px 10px;gap:9px;grid-template-columns:36px minmax(0,1fr) 16px}}
+
+/* v1.4.3 UI refresh — same business/API release. */
+.app.out .lg .update-strip{display:flex;align-items:center;gap:8px;margin-top:8px;border-top:1px solid var(--ln);padding-top:8px}
+.update-strip .update-copy{flex:1;min-width:0;font-size:11px;line-height:1.35;color:var(--mu)}
+.update-strip .update-copy.attention{color:var(--wn);font-weight:700}
+.app.out .lg .update-strip .btn{min-height:36px;padding:0 10px;gap:5px;font-size:12px;white-space:nowrap;border-radius:10px;color:var(--pr)}
+.app.out .lg .update-strip .btn:not(:disabled){background:var(--pr);color:var(--prx);border-color:var(--pr)}
+.app.out .lg .update-strip .btn:disabled{opacity:.55}
+.app.out .lg .card>p.sub{margin-top:8px!important}
+.cash-page .ph-actions{justify-content:flex-end;margin-top:8px}
+.cash-page .ph-actions .cash-record{min-height:38px;padding:0 14px;border-radius:10px;font-size:13px;line-height:1.2;gap:6px;white-space:nowrap}
+.cat-picker{margin:0;min-width:0;position:relative}
+.cat-picker summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--ink);list-style:none;cursor:pointer;font-size:15px}
+.cat-picker summary::-webkit-details-marker{display:none}
+.cat-picker summary svg{flex:none;color:var(--mu);transform:rotate(90deg)}
+.cat-picker[open] summary{border-color:var(--pr);box-shadow:0 0 0 2px var(--prs)}
+.cat-picker[open] summary svg{transform:rotate(-90deg)}
+.cat-picker .cat-list{display:grid;gap:2px;margin-top:6px;padding:5px;border:1px solid var(--ln);background:var(--sf);border-radius:14px;max-height:218px;overflow:auto;overscroll-behavior:contain;box-shadow:var(--sh)}
+.cat-picker .cat-option{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:9px;min-height:42px;padding:8px 10px;font-size:14px;width:100%;line-height:1.35}
+.cat-picker .cat-option[aria-pressed="true"]{background:var(--prs);color:var(--pr);font-weight:700}
+.cat-picker .cat-option:hover{background:var(--sf2)}
+.cat-picker .cat-option svg{flex:none}
+.cat-picker .cat-option:focus-visible,.cat-picker summary:focus-visible{outline:2px solid var(--pr);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -312,7 +337,7 @@ label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:ch
 <div class="app out" id="app"><nav class="tabs" id="nav"></nav><main id="main"></main></div>
 <div id="ov"></div><div id="tt"></div>
 <div id="loading" hidden role="status" aria-live="polite"><div class="loading-panel"><div class="loading-orbit"><span class="logo"><img src="./brand-mark.svg" alt=""></span></div><strong id="loading-title">Memuat data…</strong><p id="loading-detail">Mohon tunggu sebentar</p><div class="loading-track"><i></i></div></div></div>
-<script type="application/json" id="sb-config">{"apiUrl":"https://script.google.com/macros/s/AKfycbwHzx9KpdwUZgHJ7eJCZGPeG91j9vOhLYWVexEFXxURqkWynQfgjycXRJtWyiBCS5QR/exec","environment":"UAT"}</script>
+<script type="application/json" id="sb-config">{"apiUrl":"PASTE_URL_APPS_SCRIPT_UAT_DI_SINI","environment":"UAT"}</script>
 <script>
 'use strict';
 const SB_CFG=JSON.parse(document.getElementById('sb-config').textContent);
@@ -353,6 +378,68 @@ const SES = 'smart_block_uat_session_v11';
 try{localStorage.removeItem('smart_block_uat_session');}catch(e){}
 const S = { boot: true, user: null, token: null, tab: 'home', kk: null, q: '', sh: null, f: {}, err: '', busy: false, tmpPin: null };
 
+
+// UI build is independent from the public/business API version.
+const SB_BUILD='20261223.1', SB_RELEASE='1.4.3';
+const UP={state:'checking',remote:null,flight:null,refreshing:false,loginChecking:false,error:''};
+function updateMessage(){
+ if(UP.refreshing)return 'Memuat pembaruan…';
+ if(UP.error)return UP.error;
+ return {checking:'Memeriksa pembaruan…',current:'Aplikasi sudah terbaru',available:'Pembaruan tersedia. Perbarui untuk masuk.',unknown:'Belum dapat memeriksa pembaruan. Coba masuk kembali.'}[UP.state];
+}
+function updateBlocked(){return UP.state==='available'||UP.state==='checking'||UP.refreshing||UP.loginChecking;}
+function updateStrip(){return `<div class="update-strip"><span id="update-copy" class="update-copy ${UP.state==='available'?'attention':''}" role="status" aria-live="polite">${esc(updateMessage())}</span><button id="update-app" type="button" class="btn" data-a="updateapp" ${UP.state==='available'&&!UP.refreshing&&!UP.loginChecking&&!S.busy?'':'disabled'}>${ic('refresh',15)} Perbarui</button></div>`;}
+function updateControls(){
+ const copy=$('#update-copy'),refresh=$('#update-app'),login=$('[data-a="login"]');
+ if(copy){copy.textContent=updateMessage();copy.classList.toggle('attention',UP.state==='available'||UP.state==='unknown');}
+ if(refresh)refresh.disabled=UP.state!=='available'||UP.refreshing||UP.loginChecking||S.busy;
+ if(login)login.disabled=S.busy||updateBlocked();
+}
+async function updateFetch(url,mode='json'){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+ try{const r=await fetch(url.href,{cache:'no-store',credentials:'omit',signal:controller.signal});if(!r.ok)throw Error('Pembaruan belum dapat diperiksa.');return await r[mode]();}
+ finally{clearTimeout(timer);}
+}
+function checkBuild(){
+ if(UP.flight)return UP.flight;
+ UP.flight=(async()=>{
+  UP.error='';
+  try{const url=new URL('./build.json',location.href);url.searchParams.set('_',Date.now().toString());
+   const v=await updateFetch(url);
+   if(!v||v.environment!==ENVIRONMENT||typeof v.release!=='string'||!/^\d+\.\d+\.\d+$/.test(v.release)||typeof v.build!=='string'||!/^\d{8}\.\d{1,4}$/.test(v.build))throw Error('Manifest pembaruan tidak valid');
+   UP.remote=v;UP.state=v.release===SB_RELEASE&&v.build===SB_BUILD?'current':'available';
+  }catch(e){ // Never unlock a pending update just because a later network check fails.
+   if(UP.state!=='available')UP.state='unknown';
+  }finally{UP.flight=null;updateControls();}
+  return UP.state;
+ })();return UP.flight;
+}
+async function refreshBuild(){
+ if(S.user||UP.refreshing||UP.state!=='available')return;
+ UP.refreshing=true;UP.error='';updateControls();
+ try{
+  if(await checkBuild()!=='available')throw Error('Tidak ada pembaruan yang perlu dimuat.');
+  const target=UP.remote,url=new URL('./index.html',location.href),old=new URL(location.href);
+  for(const k of ['view','push'])if(old.searchParams.has(k))url.searchParams.set(k,old.searchParams.get(k));
+  url.searchParams.set('sb_update',target.build+'-'+Date.now());
+  const html=await updateFetch(url,'text');
+  if(!html.includes('<meta name="smartblock-build" content="'+target.build+'">')||!html.includes('<meta name="smartblock-release" content="'+target.release+'">'))throw Error('Pembaruan sedang disiapkan. Coba beberapa saat lagi.');
+  // No worker unregister, storage wipe, or removal of FCM device registration.
+  location.replace(url.href);
+ }catch(e){UP.error=e.message||'Pembaruan belum berhasil. Silakan coba kembali.';UP.refreshing=false;updateControls();}
+}
+async function checkLoginBuild(){
+ if(UP.refreshing||UP.loginChecking||S.busy)return false;
+ UP.loginChecking=true;updateControls();
+ try{return await checkBuild()==='current';}
+ finally{UP.loginChecking=false;updateControls();}
+}
+function categoryPicker(opts,cur){
+ const values=Array.isArray(opts)?opts.map(String):[],selected=cur||values[0]||'';
+ const shown=selected+(selected&&!values.includes(selected)?' (kategori lama)':'');
+ return `<label class="f" id="fxcat-label">Kategori</label><input type="hidden" id="fxcat" value="${esc(selected)}"><details class="cat-picker" id="fxcat-picker"><summary aria-labelledby="fxcat-label fxcat-caption"><span id="fxcat-caption">${esc(shown||'Pilih kategori')}</span>${ic('chev',16)}</summary><div class="cat-list" role="group" aria-label="Pilihan kategori">${values.map(o=>`<button type="button" class="cat-option" data-cat="${esc(o)}" aria-pressed="${o===selected}"><span>${esc(o)}</span>${o===selected?ic('check',18):''}</button>`).join('')||'<p class="empty">Kategori belum tersedia.</p>'}</div></details>`;
+}
+
 /* ---------- sesi & API ---------- */
 function saveSes() { try { sessionStorage.setItem(SES, JSON.stringify({ t: S.token, u: S.user, e: Date.now() + 6 * 36e5 - 6e4 })); } catch (e) {} }
 function loadSes() { try { const s = JSON.parse(sessionStorage.getItem(SES) || 'null'); if (s && s.e > Date.now()) { S.token = s.t; S.user = s.u; return true; } } catch (e) {} return false; }
@@ -376,7 +463,7 @@ async function post(body) {
 
 async function request(body) {
   if(!['UAT','PROD'].includes(ENVIRONMENT)||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL))throw new Error('URL API belum dikonfigurasi.');
-  if(!secureEndpointPromise)secureEndpointPromise=(async()=>{const r=await fetch(API_URL,{cache:'no-store',credentials:'omit'});const j=await r.json();if(!j.ok||j.environment!==ENVIRONMENT||j.security!=='1.1'||j.release!=='1.4.3')throw new Error('Environment atau versi backend tidak sesuai. Request diblokir.');})().catch(e=>{secureEndpointPromise=null;throw e;});
+  if(!secureEndpointPromise)secureEndpointPromise=(async()=>{const r=await fetch(API_URL,{cache:'no-store',credentials:'omit'});const j=await r.json();if(!j.ok||j.environment!==ENVIRONMENT||j.security!=='1.1')throw new Error('Server belum siap atau konfigurasi tidak sesuai. Hubungi pengurus.');if(j.release!==SB_RELEASE){if(!S.user)await checkBuild();throw new Error('Pembaruan server sedang berlangsung. Tunggu hingga tombol Perbarui aktif, lalu coba kembali.');}})().catch(e=>{secureEndpointPromise=null;throw e;});
   await secureEndpointPromise;
   let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,clientRole:body.token&&S.user?S.user.role:undefined,environment:ENVIRONMENT,release:'1.4.3'}),cache:'no-store',credentials:'omit'});}catch(e){throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda.');}
   let j;try{j=await r.json();}catch(e){throw new Error('Respons server tidak terbaca. Coba lagi.');}
@@ -405,7 +492,7 @@ function logout(expired) {
   S.user = null; S.token = null; S.kk = null; S.sh = null; S.tmpPin = null; S.f = {}; S.err = ''; S.q = '';
   clearSes();
   if (expired) toast('Sesi berakhir, silakan masuk lagi');
-  render();
+  render();checkBuild();
 }
 
 async function run(fn) {
@@ -429,7 +516,7 @@ const vBoot = () => `<div class="lg" style="padding-top:48px;text-align:center">
 
 function vLogin() {
   return `<div class="lg"><div class="lgp"><div class="logo">${HOUSE(60)}</div><div class="brand-tagline">Dari Warga, Untuk Warga</div><h1>SmartBlock, satu aplikasi untuk warga.</h1><p>Kemudahan mengakses informasi dan layanan lingkungan, kapan saja dan di mana saja.</p><svg class="hs" viewBox="0 0 128 44" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[0, 26, 52, 78, 104].map((x, i) => `<path d="M${x} 44V${24 + i % 2 * 6}l12-10 12 10v${20 - i % 2 * 6}z"/>`).join('')}</svg></div>
-<div class="card"><label class="f" for="lu" style="margin-top:0">Nomor rumah atau username</label><input id="lu" placeholder="Contoh: C5-10" autocomplete="username" autocapitalize="characters" value="${esc(S.f.u || '')}"><label class="f" for="lp">PIN / Password</label><input id="lp" type="password" maxlength="128" placeholder="Masukkan PIN atau password" autocomplete="current-password">${S.err ? `<p class="msg">${esc(S.err)}</p>` : ''}<button class="btn p b" data-a="login" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Memproses...' : 'Masuk'}</button><p class="sub" style="margin-top:14px;text-align:center">Belum memiliki akun? Hubungi pengurus lingkungan.</p></div></div>`;
+<div class="card"><label class="f" for="lu" style="margin-top:0">Nomor rumah atau username</label><input id="lu" placeholder="Contoh: C5-10" autocomplete="username" autocapitalize="characters" value="${esc(S.f.u || '')}"><label class="f" for="lp">PIN / Password</label><input id="lp" type="password" maxlength="128" placeholder="Masukkan PIN atau password" autocomplete="current-password">${S.err ? `<p class="msg">${esc(S.err)}</p>` : ''}<button class="btn p b" data-a="login" ${S.busy || updateBlocked() ? 'disabled' : ''}>${S.busy ? 'Memproses...' : 'Masuk'}</button><p class="sub" style="margin-top:14px;text-align:center">Belum memiliki akun? Hubungi pengurus lingkungan.</p>${updateStrip()}</div></div>`;
 }
 
 function kkRows() {
@@ -541,7 +628,10 @@ async function act(a, v, b, ev) {
   if (a === 'back') { S.sh = S.sh.back; S.err = ''; return render(); }
   if (a === 'tab') { S.tab = v; S.sh = null; scrollTo(0, 0); if (v === 'kk' && S.kk === null) return loadKK(); return render(); }
   if (a === 'logout') return secureLogout();
+  if (a === 'updateapp') return refreshBuild();
   if (a === 'login') {
+    if(S.user||!await checkLoginBuild())return;
+    secureEndpointPromise=null;
     const u = g('lu'), p = $('#lp').value; S.f = { u: u };
     if (!u || !p || p.length>128) { S.err = 'Isi nomor rumah atau username dan PIN/password.'; return render(); }
     return run(async () => {
@@ -676,7 +766,7 @@ function finKas(){
  const ratio=income>0?Math.max(0,Math.min(100,100*dues/income)):0,otherRatio=income>0?100-ratio:0;
  const filter=F.transFilter||'all',category=F.transCategory||'all';
  const rows=F.data.expenses.filter(x=>x.tanggal.slice(0,7)===ym(F.m)&&(filter==='all'||x.jenis===filter)&&(filter!=='pemasukan'||category==='all'||(category==='iuran'?x.source==='iuran':x.source!=='iuran')));
- return `<section class="cash-page">${pageHeader('Kas '+F.data.cfg.namaBlok,'Pantau pemasukan, pengeluaran, dan saldo kas.','chart',{sync:'finance',actions:staff()?finBtn('fexpense','+ Catat','','p'):''})}${finNav()}
+ return `<section class="cash-page">${pageHeader('Kas '+F.data.cfg.namaBlok,'Pantau pemasukan, pengeluaran, dan saldo kas.','chart',{sync:'finance',actions:staff()?finBtn('fexpense',ic('plus',16)+' Catat transaksi','','p cash-record'):''})}${finNav()}
  <div class="card cash-hero"><div class="sub">Saldo kas akhir</div><div class="big">${r?.saldo==null?'Belum ada periode':RP(r.saldo)}</div><div class="kv"><span>Saldo awal</span><b>${opening===null?'—':RP(opening)}</b></div></div>
  <div class="cash-grid"><div class="card"><span class="pos">${ic('cashin',18)}</span><span class="sub">Total pemasukan</span><strong class="pos">${RP(income)}</strong></div><div class="card"><span class="neg">${ic('cashout',18)}</span><span class="sub">Total pengeluaran</span><strong class="neg">${RP(out)}</strong></div></div>
  <div class="card cash-breakdown"><h3>Rincian pemasukan</h3><div class="kv"><span>Iuran rutin</span><b>${RP(dues)}</b></div><div class="kv"><span>Pemasukan lainnya</span><b>${RP(other)}</b></div><div class="cash-composition" role="img" aria-label="Komposisi pemasukan: iuran ${Math.round(ratio)} persen"><i style="width:${ratio}%"></i><i style="width:${otherRatio}%"></i></div><div class="cash-legend"><span><i></i>Iuran rutin</span><span><i></i>Pemasukan lainnya</span></div></div>
@@ -698,7 +788,7 @@ if(s.t==='f:manual'){t='Catat pembayaran iuran';h=paymentFormV12(s,true);}
 if(s.t==='f:manualchoose'){t='Pilih KK';h=activeKK().filter(k=>k.id!==S.user.kkId).map(k=>finRow(k.nama,k.kd,ic('chev',18),'fmanual',k.id)).join('')||'<p class="empty">Tidak ada KK aktif.</p>';}
 if(s.t==='f:arrear'){t=s.x?'Ubah tunggakan awal':'Tambah tunggakan awal';h=arrearsFormV12(s);}
 if(s.t==='f:duesdetail'){const x=s.x;t='Detail penerimaan iuran';h=`<div class="rc"><div class="big pos">${RP(x.jumlah)}</div><p>${esc(x.keterangan)}</p><div class="kv"><span>Tanggal penerimaan</span><b>${esc(cashDateUI(x.tanggal))}</b></div>${x.metodeBayar?`<div class="kv"><span>Metode</span><b>${esc(x.metodeBayar)}</b></div>`:''}<h3>Rincian bulan dibayar</h3>${x.allocations.map(r=>`<div class="kv"><span>${esc(reportPeriod(r.periode))}</span><b>${RP(r.nominal)}</b></div>`).join('')}<p class="sub">Pembayaran terverifikasi. Dikelola melalui menu Iuran, bukan Catat transaksi.</p></div>`;}
-if(s.t==='f:expense'){const x=s.x,jenis=x.jenis||'pengeluaran';t=x.id?'Ubah transaksi':'Catat transaksi';h=`<label class="f">Jenis transaksi</label><div class="seg w">${['pengeluaran','pemasukan'].map(j=>`<button data-a="fxtype" data-v="${j}" class="${jenis===j?'on':''}" ${x.id?'disabled':''}>${j==='pemasukan'?'Pemasukan':'Pengeluaran'}</button>`).join('')}</div>${jenis==='pemasukan'?'<p class="sub">Pemasukan di luar iuran bulanan, misalnya Agustusan atau PHBI.</p>':''}`+sel('fxcat','Kategori',jenis==='pemasukan'?F.data.cfg.kategoriMasuk:F.data.cfg.kategori,x.kategori)+field('fxdesc','Keterangan',x.keterangan)+field('fxamount','Jumlah (Rp)',x.jumlah,'inputmode="numeric"')+field('fxdate','Tanggal',x.tanggal||NOW+'-'+today.day,'type="date"')+finBtn('fexpensesave','Simpan','','p b')+(x.id?finBtn('fexpensedel','Hapus','','d b'):'');}
+if(s.t==='f:expense'){const x=s.x,jenis=x.jenis||'pengeluaran';t=x.id?'Ubah transaksi':'Catat transaksi';h=`<label class="f">Jenis transaksi</label><div class="seg w">${['pengeluaran','pemasukan'].map(j=>`<button data-a="fxtype" data-v="${j}" class="${jenis===j?'on':''}" ${x.id?'disabled':''}>${j==='pemasukan'?'Pemasukan':'Pengeluaran'}</button>`).join('')}</div>${jenis==='pemasukan'?'<p class="sub">Pemasukan di luar iuran bulanan, misalnya Agustusan atau PHBI.</p>':''}`+categoryPicker(jenis==='pemasukan'?F.data.cfg.kategoriMasuk:F.data.cfg.kategori,x.kategori)+field('fxdesc','Keterangan',x.keterangan)+field('fxamount','Jumlah (Rp)',x.jumlah,'inputmode="numeric"')+field('fxdate','Tanggal',x.tanggal||NOW+'-'+today.day,'type="date"')+finBtn('fexpensesave','Simpan','','p b')+(x.id?finBtn('fexpensedel','Hapus','','d b'):'');}
 if(s.t==='f:period'){const x=s.x;t=x.id?'Ubah periode':'Tambah periode';const list=s.candidates||[];h=field('fpstart','Mulai',x.mulai||ym(F.m),'type="month"')+field('fpend','Selesai',x.selesai||ym(F.m),'type="month"')+`<label class="f" for="fpketua">Ketua (warga aktif)</label><select id="fpketua"><option value="">Pilih ketua</option>${list.map(k=>`<option value="${esc(k.id)}" ${x.ketuaKKId===k.id?'selected':''}>${esc(k.nama+' — '+k.kd)}</option>`).join('')}</select>${x.adminNama&&!list.some(k=>k.id===x.ketuaKKId)?`<p class="sub">Ketua sebelumnya: ${esc(x.adminNama)}. Pilih kembali warga aktif.</p>`:''}`+field('fpbank','Nama bank',x.bank,'placeholder="Contoh: BCA"')+field('fprekening','Nomor rekening',x.noRekening,'inputmode="numeric" maxlength="34"')+field('fpatas','Atas nama rekening',x.atasNama)+field('fpbalance','Saldo awal (kosong = otomatis)',x.saldoAwal==null?'':String(x.saldoAwal),'inputmode="numeric"')+field('fpnote','Catatan',x.catatan)+(!x.id?'<label class="f period-exempt" for="fexempt"><input id="fexempt" type="checkbox" checked><span>Bebaskan iuran ketua selama masa jabatan</span></label>':'<p class="sub">Perubahan ketua dan rekening melalui Riwayat pengurus. Rentang periode yang sudah tercatat dikunci.</p>')+finBtn('fperiodsave','Simpan','','p b')+(x.id?finBtn('fperioddel','Hapus','','d b'):'');}
 if(s.t==='f:admin'){
  if(!superRole())return '';
@@ -1246,7 +1336,11 @@ act=async function(a,v,b,ev){
 };
 
 (async function start() {
-  if (loadSes()) {
+  const hasSession=loadSes();
+  if(!hasSession){S.boot=false;render();}
+  const buildState=await checkBuild();
+  if(buildState!=='current'&&hasSession){S.user=null;S.token=null;}
+  if (buildState==='current'&&hasSession) {
     try {
       const r = await post({action:'me',token:S.token,data:{},refreshYear:F.year}); S.user = r.user; S.tab = 'home'; if(r.snapshot&&!r.user.mustChange)installFinance(r.snapshot,F.year);
       if (S.user.mustChange) S.sh = { t: 'pin', lock: 1 };
@@ -1254,8 +1348,26 @@ act=async function(a,v,b,ev){
       
     } catch (e) { S.user = null; S.token = null; clearSes(); }
   }
-  S.boot = false; render(); if(S.user && !S.user.mustChange) {await loadFinance();if(canNotify()){if(N.deep){N.deep=false;S.sh={t:'notifications'};render();}}}
+  S.boot = false; if(hasSession)render(); if(S.user && !S.user.mustChange) {await loadFinance();if(canNotify()){if(N.deep){N.deep=false;S.sh={t:'notifications'};render();}}}
 })();
+
+document.addEventListener('click',ev=>{
+ const picker=$('#fxcat-picker');if(!picker)return;
+ const option=ev.target.closest('.cat-option');
+ if(option&&picker.contains(option)){
+  const value=option.dataset.cat;$('#fxcat').value=value;$('#fxcat-caption').textContent=value;
+  picker.querySelectorAll('.cat-option').forEach(b=>{const yes=b===option;b.setAttribute('aria-pressed',String(yes));b.innerHTML='<span>'+esc(b.dataset.cat)+'</span>'+(yes?ic('check',18):'');});
+  picker.open=false;picker.querySelector('summary').focus({preventScroll:true});
+ }else if(!picker.contains(ev.target))picker.open=false;
+});
+document.addEventListener('keydown',ev=>{
+ const picker=$('#fxcat-picker');if(ev.key==='Escape'&&picker?.open){picker.open=false;picker.querySelector('summary').focus({preventScroll:true});ev.stopImmediatePropagation();}
+},true);
+function pollBuildUI(){if(!S.user&&!S.boot&&!UP.refreshing&&!UP.loginChecking&&!document.hidden)checkBuild();}
+document.addEventListener('visibilitychange',pollBuildUI);
+window.addEventListener('online',pollBuildUI);
+window.addEventListener('pageshow',pollBuildUI);
+setInterval(pollBuildUI,60000);
 
 document.addEventListener('change',ev=>{if(ev.target.id==='history-period'&&S.user?.kkId&&F.data?.residentHistory?.periods.some(p=>p.key===ev.target.value)){F.historyKey=ev.target.value;render();$('#history-period')?.focus({preventScroll:true});}});
 
