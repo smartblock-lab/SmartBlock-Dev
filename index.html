@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="smartblock-build" content="20261223.1">
+<meta name="smartblock-build" content="20261223.2">
 <meta name="smartblock-release" content="1.4.3">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MMVpjFxpzXL8OZ83FHNhpFbVhe/qLuwb4j0D7fyplwQ=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IefqebEiTsp2NUhyVtQRrbkAMsMuZYCzHMvBdLbl7hI=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartBlock Dev</title>
 <meta name="theme-color" content="#105B46">
@@ -330,6 +330,13 @@ label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:ch
 .cat-picker .cat-option:hover{background:var(--sf2)}
 .cat-picker .cat-option svg{flex:none}
 .cat-picker .cat-option:focus-visible,.cat-picker summary:focus-visible{outline:2px solid var(--pr);outline-offset:-2px}
+
+.ov.logout-overlay{align-items:center;padding:16px}.ov .sheet.logout-confirm{max-width:400px;width:100%;text-align:center;padding:22px;border-radius:22px}
+.logout-confirm .logout-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;background:var(--prs);color:var(--pr);border-radius:14px}
+.logout-confirm h2{margin:0 0 8px;font-size:20px}
+.logout-confirm .sub{line-height:1.5}
+.logout-confirm .logout-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.logout-confirm .logout-actions .btn{margin:0;min-height:44px}
 </style>
 </head>
 <body>
@@ -337,7 +344,7 @@ label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:ch
 <div class="app out" id="app"><nav class="tabs" id="nav"></nav><main id="main"></main></div>
 <div id="ov"></div><div id="tt"></div>
 <div id="loading" hidden role="status" aria-live="polite"><div class="loading-panel"><div class="loading-orbit"><span class="logo"><img src="./brand-mark.svg" alt=""></span></div><strong id="loading-title">Memuat data…</strong><p id="loading-detail">Mohon tunggu sebentar</p><div class="loading-track"><i></i></div></div></div>
-<script type="application/json" id="sb-config">{"apiUrl":"https://script.google.com/macros/s/AKfycbwHzx9KpdwUZgHJ7eJCZGPeG91j9vOhLYWVexEFXxURqkWynQfgjycXRJtWyiBCS5QR/exec","environment":"UAT"}</script>
+<script type="application/json" id="sb-config">{"apiUrl":"PASTE_URL_APPS_SCRIPT_UAT_DI_SINI","environment":"UAT"}</script>
 <script>
 'use strict';
 const SB_CFG=JSON.parse(document.getElementById('sb-config').textContent);
@@ -361,6 +368,7 @@ const IC = {
   chev: '<path d="M9 6l6 6-6 6"/>',
   refresh: '<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>'
 };
+IC.logout='<path d="M10 17l5-5-5-5M15 12H3M13 4h6a2 2 0 012 2v12a2 2 0 01-2 2h-6"/>';
 const ic = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const HOUSE = s => `<img src="./brand-mark.svg" width="${s}" height="${s}" alt="" aria-hidden="true">`;
 $('#lg').innerHTML = HOUSE(38);
@@ -380,7 +388,7 @@ const S = { boot: true, user: null, token: null, tab: 'home', kk: null, q: '', s
 
 
 // UI build is independent from the public/business API version.
-const SB_BUILD='20261223.1', SB_RELEASE='1.4.3';
+const SB_BUILD='20261223.2', SB_RELEASE='1.4.3';
 const UP={state:'checking',remote:null,flight:null,refreshing:false,loginChecking:false,error:''};
 function updateMessage(){
  if(UP.refreshing)return 'Memuat pembaruan…';
@@ -463,9 +471,9 @@ async function post(body) {
 
 async function request(body) {
   if(!['UAT','PROD'].includes(ENVIRONMENT)||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL))throw new Error('URL API belum dikonfigurasi.');
-  if(!secureEndpointPromise)secureEndpointPromise=(async()=>{const r=await fetch(API_URL,{cache:'no-store',credentials:'omit'});const j=await r.json();if(!j.ok||j.environment!==ENVIRONMENT||j.security!=='1.1')throw new Error('Server belum siap atau konfigurasi tidak sesuai. Hubungi pengurus.');if(j.release!==SB_RELEASE){if(!S.user)await checkBuild();throw new Error('Pembaruan server sedang berlangsung. Tunggu hingga tombol Perbarui aktif, lalu coba kembali.');}})().catch(e=>{secureEndpointPromise=null;throw e;});
+  if(!secureEndpointPromise)secureEndpointPromise=(async()=>{const r=await fetch(API_URL,{cache:'no-store',credentials:'omit'});const j=await r.json();if(!j.ok||j.environment!==ENVIRONMENT||j.security!=='1.1')throw new Error('Server belum siap atau konfigurasi tidak sesuai. Hubungi pengurus.');if(j.pushPolicy!=='persistent-1')throw new Error('Pembaruan server belum siap. Coba kembali setelah deployment selesai.');if(j.release!==SB_RELEASE){if(!S.user)await checkBuild();throw new Error('Pembaruan server sedang berlangsung. Tunggu hingga tombol Perbarui aktif, lalu coba kembali.');}})().catch(e=>{secureEndpointPromise=null;throw e;});
   await secureEndpointPromise;
-  let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,clientRole:body.token&&S.user?S.user.role:undefined,environment:ENVIRONMENT,release:'1.4.3'}),cache:'no-store',credentials:'omit'});}catch(e){throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda.');}
+  let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,clientRole:body.token&&S.user?S.user.role:undefined,environment:ENVIRONMENT,release:'1.4.3',pushPolicy:'persistent-1'}),cache:'no-store',credentials:'omit'});}catch(e){throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda.');}
   let j;try{j=await r.json();}catch(e){throw new Error('Respons server tidak terbaca. Coba lagi.');}
   if(j.sessionUser&&body.token===S.token&&S.user&&j.sessionUser.username===S.user.username&&j.sessionUser.role!==S.user.role&&body.action!=='me'){
  S.user=j.sessionUser;saveSes();document.body.style.visibility='hidden';location.reload();throw new Error('Hak akses berubah. Memuat ulang aplikasi.');
@@ -565,6 +573,7 @@ const sel = (id, label, opts, cur) => `<label class="f" for="${id}">${label}</la
 const wmsg = s => `Halo ${s.nama}, berikut akses aplikasi SmartBlock.\nAlamat aplikasi: ${location.origin + location.pathname}\nNomor rumah: ${s.kd}\nPIN sementara: ${s.pin}\nSilakan masuk lalu ganti PIN Anda. Jangan bagikan PIN ini ke siapa pun.`;
 
 function sheet() {
+  if(S.sh?.t==='logoutConfirm')return `<div class="ov logout-overlay"><div class="sheet logout-confirm" role="dialog" aria-modal="true" aria-labelledby="logout-title"><div class="logout-icon">${ic('logout',25)}</div><h2 id="logout-title">Keluar dari SmartBlock?</h2><p class="sub">Sesi akun pada semua perangkat akan berakhir. Notifikasi yang sudah aktif tetap diterima.</p><div class="act logout-actions"><button class="btn" data-a="logoutno" ${S.busy?'disabled':''}>Tidak</button><button class="btn p" data-a="logoutyes" ${S.busy?'disabled':''}>Ya, keluar</button></div></div></div>`;
   const s = S.sh, f = S.f, bz = S.busy;
   const err = S.err ? `<p class="msg">${esc(S.err)}</p>` : '';
   const k = s.id && S.kk ? kkOf() : null;
@@ -635,7 +644,7 @@ async function act(a, v, b, ev) {
     const u = g('lu'), p = $('#lp').value; S.f = { u: u };
     if (!u || !p || p.length>128) { S.err = 'Isi nomor rumah atau username dan PIN/password.'; return render(); }
     return run(async () => {
-      const r = await post({ action: 'login', username: u, pin: p, refreshYear:F.year });
+      const r = await post({ action: 'login', username: u, pin: p, pushDeviceId:pushDeviceForLogin143(), refreshYear:F.year });
       S.token = r.token; S.user = r.user; S.tmpPin = p; S.f = {}; saveSes();
       S.tab = 'home';
       if(r.snapshot&&!r.user.mustChange)installFinance(r.snapshot,F.year);
@@ -932,8 +941,8 @@ const act09=act;act=async function(a,v,b,ev){
 const logout09=logout;logout=function(expired){S.busy=false;tabTrail.length=0;N.seq++;Object.assign(N,{count:null,data:[],reviewUnread:0,inbox:null,inboxBusy:false,moreItems:[],morePage:0,limit:30,personalFocus:null,announcement:null,error:'',working:false,syncedAt:0});logout09(expired);};
 function backSheet(s){if(s.back)return s.back;if(s.t==='kkform'&&s.id)return {t:'kk',id:s.id};if(s.t==='agform'&&s.kkId)return {t:'kk',id:s.kkId};return null;}
 let backGuard=false;
-function syncBackGuard(){if(S.user&&(S.sh||S.tab!=='home')&&!backGuard){try{history.pushState({sbGuard:true},'');backGuard=true;}catch(e){console.warn('Navigasi browser tidak tersedia',e);}}}
-window.addEventListener('popstate',()=>{backGuard=false;if(!S.user)return;if(S.busy||loadingCount||S.sh?.lock){history.pushState({sbGuard:true},'');backGuard=true;return;}if(S.sh){S.sh=backSheet(S.sh);S.err='';render();return;}if(S.tab!=='home'){if(S.tab==='verifyqueue')queueRestore133();S.tab=tabTrail.pop()||'home';S.err='';render();if(['home','iuran','kas','set','personal'].includes(S.tab))loadFinance();}});
+function syncBackGuard(){if(S.user&&!backGuard){try{history.pushState({sbGuard:true},'');backGuard=true;}catch(e){console.warn('Navigasi browser tidak tersedia',e);}}}
+window.addEventListener('popstate',()=>{backGuard=false;if(!S.user)return;if(S.busy||loadingCount||S.sh?.lock){history.pushState({sbGuard:true},'');backGuard=true;return;}if(S.sh){S.sh=backSheet(S.sh);S.err='';render();return;}if(S.tab!=='home'){if(S.tab==='verifyqueue')queueRestore133();S.tab=tabTrail.pop()||'home';S.err='';render();if(['home','iuran','kas','set','personal'].includes(S.tab))loadFinance();return;}openLogout143();});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&S.sh&&!S.sh.lock&&!S.busy){S.sh=backSheet(S.sh);S.err='';render();}});
 document.addEventListener('change',ev=>{if(ev.target.id==='fauser'&&S.sh?.t==='f:admin')S.sh.selected=ev.target.value;});
 function poll130(){if(!canNotify()||document.hidden||S.busy||loadingCount)return;if(!S.sh&&['home','iuran','kas','personal'].includes(S.tab)&&(!F.data||Date.now()-F.freshAt>=TTL))return loadFinance(false,true);return refreshNotifications();}
@@ -1134,19 +1143,20 @@ function pushSupported141(){return window.isSecureContext&&'Notification'in wind
 function pushRead141(k){try{return localStorage.getItem(PUSH_STORE141+k)||'';}catch(e){return '';}}
 function pushWrite141(k,v){try{if(v)localStorage.setItem(PUSH_STORE141+k,v);else localStorage.removeItem(PUSH_STORE141+k);return true;}catch(e){return false;}}
 function pushLocalId141(create=true){let id=pushRead141('id');if(/^[a-f0-9]{32}$/.test(id))return id;if(!create)return '';id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');if(!pushWrite141('id',id))throw Error('Penyimpanan browser tidak tersedia.');return id;}
+function pushDeviceForLogin143(){try{return pushLocalId141(false)||(pushSupported141()?pushLocalId141():'');}catch(e){return '';}}
 function pushMe141(token,user){return S.token===token&&S.user?.username===user&&!S.user.mustChange;}
 function pushView141(){
  if(!pushSupported141())return '<h2>Notifikasi</h2><div class="card"><p class="sub">Perangkat atau browser belum mendukung Web Push. Pada iPhone iOS 16.4+, tambahkan SmartBlock ke Home Screen lalu buka dari icon aplikasi.</p><p class="sub">Lonceng dan Action Center tetap tersedia.</p></div>';
  const st=P141.owner===S.user.username?P141.status:null,permission=Notification.permission,active=permission==='granted'&&!!st?.active,prefs=st?.prefs||{payment:true,review:true};
  const lock=P141.busy?' disabled':'',bt=(a,t,cls='b')=>'<button class="btn '+cls+'" data-a="'+a+'"'+lock+'>'+t+'</button>';
  return '<h2>Pengaturan notifikasi</h2><div class="card"><div class="kv"><span>Perangkat ini</span><b class="chip '+(active?'ok':'no')+'">'+(active?'Aktif':permission==='denied'?'Izin diblokir':st?'Nonaktif':'Belum diperiksa')+'</b></div>'+
-  '<p class="sub">'+(P141.busy?'Memproses…':st&&!st.ready?'Push belum diaktifkan oleh pengelola.':permission==='denied'?'Ubah izin notifikasi pada pengaturan browser / perangkat, kemudian muat ulang.':'Aktifkan pemberitahuan untuk menerima status iuran ketika aplikasi ditutup.')+'</p>'+
+  '<p class="sub">'+(P141.busy?'Memproses…':st&&!st.ready?'Push belum diaktifkan oleh pengelola.':permission==='denied'?'Ubah izin notifikasi pada pengaturan browser / perangkat, kemudian muat ulang.':'Notifikasi tetap diterima saat aplikasi ditutup atau Anda keluar.')+'</p>'+
   (st?'<p class="sub">Perangkat aktif akun: '+Number(st.count||0)+'</p>':'')+
   (P141.error?'<p class="msg" role="status">'+esc(P141.error)+'</p>':'')+
   (!st?bt('pushload','Periksa status'):st.ready&&!active&&permission!=='denied'?bt('pushenable','Aktifkan notifikasi','p b'):'')+
-  (st?.active?bt('pushdisable','Nonaktifkan perangkat ini'):'')+
+  (st?.active||st?.resume?bt('pushdisable','Nonaktifkan perangkat ini'):'')+
   (active?bt('pushtest','Kirim notifikasi percobaan'): '')+
-  (st?.count?bt('pushall','Nonaktifkan semua perangkat','d b'):'')+
+  (st?.count||st?.consentCount||st?.resume?bt('pushall','Nonaktifkan semua perangkat','d b'):'')+
   (st?'<h3>Preferensi akun</h3><label class="f period-exempt"><input type="checkbox" id="pushpayment" '+(prefs.payment?'checked':'')+lock+'><span>Status iuran pribadi</span></label>'+
    (staff()?'<label class="f period-exempt"><input type="checkbox" id="pushreview" '+(prefs.review?'checked':'')+lock+'><span>Laporan baru menunggu verifikasi</span></label>':'')+
    bt('pushprefs','Simpan preferensi'):'')+
@@ -1187,6 +1197,7 @@ async function pushStatusUI141(){
  try{const st=await pushCall141('push.status',{deviceId:pushLocalId141()},token);if(pushMe141(token,user)&&seq===P141.seq)P141.status=st;}
  catch(e){if(pushMe141(token,user)&&seq===P141.seq)P141.error='Status notifikasi belum dapat dimuat.';}
  finally{if(seq===P141.seq){P141.busy=false;pushRender141();}}
+ if(pushMe141(token,user)&&P141.status?.resume&&!P141.status.active&&Notification.permission==='granted'){P141.resumeKey='';await pushResume141();}
 }
 async function pushEnable141(ask){
  const token=S.token,user=S.user?.username;if(!user||S.user.mustChange||P141.busy||!pushSupported141())return;
@@ -1200,10 +1211,10 @@ async function pushEnable141(ask){
    const messaging=await pushMessaging141(),reg=await pushReg141();
    const registration=await messaging.getToken({vapidKey:PUSH_VAPID141,serviceWorkerRegistration:reg});
    if(!registration||!pushMe141(token,user))throw Error('Registrasi notifikasi belum berhasil.');
-   const id=pushLocalId141();if(!pushWrite141('owner',user))throw Error('Penyimpanan browser tidak tersedia.');
-   const st=await pushCall141('push.register',{deviceId:id,registration,refresh:!ask,binding:!ask?P141.status?.binding:''},token);
-   if(pushMe141(token,user)&&seq===P141.seq){P141.status=st;P141.lastSync=Date.now();if(ask)toast('Notifikasi perangkat diaktifkan.');}
- }catch(e){if(pushMe141(token,user)&&seq===P141.seq)P141.error=e.message||'Aktivasi notifikasi gagal.';}
+   const id=pushLocalId141();
+   const st=await pushCall141('push.register',{deviceId:id,registration,resume:!ask,binding:!ask?P141.status?.binding:''},token);
+   if(pushMe141(token,user)&&seq===P141.seq){P141.status=st;P141.lastSync=Date.now();if(st.active)pushWrite141('owner',user);if(ask)toast('Notifikasi perangkat diaktifkan.');}
+ }catch(e){if(pushMe141(token,user)&&seq===P141.seq){P141.error=e.message||'Aktivasi notifikasi gagal.';if(!ask){P141.resumeKey='';P141.lastSync=0;}}}
  finally{if(seq===P141.seq){P141.busy=false;pushRender141();}}
 }
 async function pushDeleteLocal141(){try{if(pushSupported141()&&Notification.permission==='granted'&&P141.messaging)await P141.messaging.deleteToken();}catch(e){}}
@@ -1221,28 +1232,28 @@ async function pushAction141(a){
   const st=await pushCall141(route,data,token);
   if(!pushMe141(token,user)||seq!==P141.seq)return;
   if(a==='pushtest')toast('Notifikasi masuk antrean. Tunggu sekitar 1–2 menit.');
-  else{P141.status=st;if(a==='pushdisable'||a==='pushall'){pushWrite141('owner','');await pushDeleteLocal141();toast('Notifikasi dinonaktifkan.');}else toast('Preferensi disimpan.');}
+  else{P141.status=st;if(a==='pushdisable'||a==='pushall'){if(pushRead141('owner')===user)pushWrite141('owner','');toast('Notifikasi dinonaktifkan.');}else toast('Preferensi disimpan.');}
  }catch(e){if(pushMe141(token,user)&&seq===P141.seq)P141.error=e.message||'Perubahan belum berhasil.';}
  finally{if(seq===P141.seq){P141.busy=false;pushRender141();}}
 }
+
 async function pushResume141(){
  if(!S.user||S.user.mustChange||!pushSupported141()||P141.busy)return;
  const id=pushLocalId141(false);if(!id)return;
- const token=S.token,user=S.user.username,owner=pushRead141('owner'),key=user+'|'+token;
+ const token=S.token,user=S.user.username,key=user+'|'+token;
  if(P141.resumeKey===key&&Date.now()-P141.lastSync<24*3600000)return;
- P141.resumeKey=key;
+ P141.resumeKey=key;P141.busy=true;const seq=++P141.seq;
  try{
-   const st=await pushCall141('push.status',{deviceId:id},token);if(!pushMe141(token,user))return;
-   P141.owner=user;P141.status=st;P141.lastSync=Date.now();
-   if(owner===user&&Notification.permission==='granted'&&st.ready){
-     // Only an existing active binding is auto-refreshed. Server disable-all cannot resurrect it.
-     if(st.active)await pushEnable141(false);
-     else pushWrite141('owner','');
-   }else if(owner!==user||Notification.permission!=='granted'&&owner){
-     await pushCall141('push.detach',{deviceId:id},token);pushWrite141('owner','');
-     if(pushMe141(token,user))P141.status=null;
-   }
- }catch(e){/* existing application remains usable */}
+  const st=await pushCall141('push.status',{deviceId:id},token);if(!pushMe141(token,user))return;
+  P141.owner=user;P141.status=st;P141.lastSync=Date.now();
+  if(Notification.permission==='granted'&&st.ready&&st.resume){P141.busy=false;await pushEnable141(false);}
+  else if(Notification.permission!=='granted'&&(st.active||st.resume)){
+   const result=await pushCall141('push.detach',{deviceId:id},token);if(!pushMe141(token,user))return;
+   P141.status=result;pushWrite141('owner','');
+  }else if(!st.active&&pushRead141('owner')!==user)pushWrite141('owner','');
+  if(pushMe141(token,user))pushRender141();
+ }catch(e){if(pushMe141(token,user)){P141.resumeKey='';P141.lastSync=0;}}
+ finally{if(seq===P141.seq){P141.busy=false;pushRender141();}}
 }
 function pushDeep141(){
  if(!S.user||S.user.mustChange||S.boot||S.busy||loadingCount||S.sh)return;
@@ -1256,7 +1267,7 @@ const pushPriorAct141=act;
 act=async function(a,v,b,ev){if(['pushload','pushenable','pushdisable','pushall','pushtest','pushprefs'].includes(a))return pushAction141(a);const result=await pushPriorAct141(a,v,b,ev);if(a==='tab'&&S.tab==='akun'&&!S.sh)pushStatusUI141();return result;};
 const pushPriorSave141=saveSes;saveSes=function(){pushPriorSave141();setTimeout(()=>{pushResume141();pushDeep141();},1000);};
 const pushPriorLogout141=logout;logout=function(expired){P141.seq++;P141.status=null;P141.owner='';P141.busy=false;P141.error='';P141.resumeKey='';pushPriorLogout141(expired);};
-const pushPriorSecureLogout141=secureLogout;secureLogout=async function(){pushWrite141('owner','');await pushPriorSecureLogout141();pushDeleteLocal141();};
+// Ordinary logout keeps Firebase token and per-device consent. Server revokes only session generation.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pushResume141();pushDeep141();}});
 
 // Compact, single click notification rows. No per-card action buttons.
@@ -1333,6 +1344,23 @@ act=async function(a,v,b,ev){
   if(F.data?.iuran.some(x=>x.id===reviewId&&x.status==='pending'&&x.kkId!==S.user.kkId))await inboxPriorAct143('fproof',reviewId,b,ev);
   else toast('Laporan sudah berubah. Silakan periksa antrean.');
  }
+};
+
+
+function openLogout143(){
+ if(!S.user||S.busy||loadingCount||S.sh?.t==='logoutConfirm')return;
+ S.sh={t:'logoutConfirm',back:S.sh};S.err='';render();
+}
+const logoutConfirmPriorAct143=act;
+act=async function(a,v,b,ev){
+ if(a==='logout'||a==='logoutno'||a==='logoutyes'){
+  if(!S.user||S.busy||loadingCount)return;
+  if(a==='logout')return openLogout143();
+  if(S.sh?.t!=='logoutConfirm')return;
+  if(a==='logoutno'){S.sh=backSheet(S.sh);S.err='';return render();}
+  return secureLogout();
+ }
+ return logoutConfirmPriorAct143(a,v,b,ev);
 };
 
 (async function start() {
