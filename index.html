@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="smartblock-build" content="20261223.2">
+<meta name="smartblock-build" content="20261223.3">
 <meta name="smartblock-release" content="1.4.3">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IefqebEiTsp2NUhyVtQRrbkAMsMuZYCzHMvBdLbl7hI=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zinWjfIEHcaIYNhLQyJi3HlsmcmRiEuT8TNbOrL+MJA=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartBlock Dev</title>
 <meta name="theme-color" content="#105B46">
@@ -344,7 +344,7 @@ label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:ch
 <div class="app out" id="app"><nav class="tabs" id="nav"></nav><main id="main"></main></div>
 <div id="ov"></div><div id="tt"></div>
 <div id="loading" hidden role="status" aria-live="polite"><div class="loading-panel"><div class="loading-orbit"><span class="logo"><img src="./brand-mark.svg" alt=""></span></div><strong id="loading-title">Memuat data…</strong><p id="loading-detail">Mohon tunggu sebentar</p><div class="loading-track"><i></i></div></div></div>
-<script type="application/json" id="sb-config">{"apiUrl":"https://script.google.com/macros/s/AKfycbwHzx9KpdwUZgHJ7eJCZGPeG91j9vOhLYWVexEFXxURqkWynQfgjycXRJtWyiBCS5QR/exec","environment":"UAT"}</script>
+<script type="application/json" id="sb-config">{"apiUrl":"PASTE_URL_APPS_SCRIPT_UAT_DI_SINI","environment":"UAT"}</script>
 <script>
 'use strict';
 const SB_CFG=JSON.parse(document.getElementById('sb-config').textContent);
@@ -388,7 +388,7 @@ const S = { boot: true, user: null, token: null, tab: 'home', kk: null, q: '', s
 
 
 // UI build is independent from the public/business API version.
-const SB_BUILD='20261223.2', SB_RELEASE='1.4.3';
+const SB_BUILD='20261223.3', SB_RELEASE='1.4.3';
 const UP={state:'checking',remote:null,flight:null,refreshing:false,loginChecking:false,error:''};
 function updateMessage(){
  if(UP.refreshing)return 'Memuat pembaruan…';
@@ -639,6 +639,7 @@ async function act(a, v, b, ev) {
   if (a === 'logout') return secureLogout();
   if (a === 'updateapp') return refreshBuild();
   if (a === 'login') {
+    if(ev?.isTrusted)armBack143(ev);
     if(S.user||!await checkLoginBuild())return;
     secureEndpointPromise=null;
     const u = g('lu'), p = $('#lp').value; S.f = { u: u };
@@ -940,9 +941,68 @@ const act09=act;act=async function(a,v,b,ev){
 };
 const logout09=logout;logout=function(expired){S.busy=false;tabTrail.length=0;N.seq++;Object.assign(N,{count:null,data:[],reviewUnread:0,inbox:null,inboxBusy:false,moreItems:[],morePage:0,limit:30,personalFocus:null,announcement:null,error:'',working:false,syncedAt:0});logout09(expired);};
 function backSheet(s){if(s.back)return s.back;if(s.t==='kkform'&&s.id)return {t:'kk',id:s.id};if(s.t==='agform'&&s.kkId)return {t:'kk',id:s.kkId};return null;}
-let backGuard=false;
-function syncBackGuard(){if(S.user&&!backGuard){try{history.pushState({sbGuard:true},'');backGuard=true;}catch(e){console.warn('Navigasi browser tidak tersedia',e);}}}
-window.addEventListener('popstate',()=>{backGuard=false;if(!S.user)return;if(S.busy||loadingCount||S.sh?.lock){history.pushState({sbGuard:true},'');backGuard=true;return;}if(S.sh){S.sh=backSheet(S.sh);S.err='';render();return;}if(S.tab!=='home'){if(S.tab==='verifyqueue')queueRestore133();S.tab=tabTrail.pop()||'home';S.err='';render();if(['home','iuran','kas','set','personal'].includes(S.tab))loadFinance();return;}openLogout143();});
+// Back guard: create root while a real login/navigation gesture is still active.
+// Never replace a popped entry during popstate; doing so can make Chromium skip the document.
+const BACK_VERSION143='20261223.3',BACK_DOC143=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+let backView143='',backSheet143='',backGesture143=0,backHandling143=false;
+function backDepth143(){
+ const s=history.state;return s?.sbBackVersion===BACK_VERSION143&&s.sbBackDoc===BACK_DOC143&&Number.isSafeInteger(s.sbBackDepth)&&s.sbBackDepth>=0?s.sbBackDepth:0;
+}
+function pushBack143(){
+ try{
+  const depth=backDepth143(),state=history.state||{};
+  if(state.sbBackVersion!==BACK_VERSION143||state.sbBackDoc!==BACK_DOC143)history.replaceState({...state,sbBackVersion:BACK_VERSION143,sbBackDoc:BACK_DOC143,sbBackDepth:0},'');
+  history.pushState({...state,sbBackVersion:BACK_VERSION143,sbBackDoc:BACK_DOC143,sbBackDepth:depth+1},'');
+  return true;
+ }catch(e){console.warn('Navigasi browser tidak tersedia');return false;}
+}
+function ensureBackRoot143(){
+ for(let i=backDepth143();i<2;i++){if(!pushBack143())break;} // root plus one Back-to-cancel confirmation step
+}
+function armBack143(ev){
+ if(!ev.isTrusted)return;
+ const button=ev.target?.closest?.('[data-a]'),action=button?.dataset?.a;
+ const login=ev.type==='click'&&action==='login'&&!button.disabled ||
+   ev.type==='keydown'&&ev.key==='Enter'&&ev.target?.id==='lp';
+ if(!S.user&&!login)return;
+ if(action==='logoutyes')return;
+ if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' '&&!login)return;
+ backGesture143=Date.now();
+ // Use the synchronous actual gesture, before asynchronous login or API actions.
+ ensureBackRoot143();
+}
+document.addEventListener('click',armBack143,true);
+document.addEventListener('keydown',armBack143,true);
+function syncBackGuard(){
+ if(!S.user){backView143='';backSheet143='';backGesture143=0;return;}
+ if(S.boot)return;
+ const tab=S.tab,sh=S.sh?.t||'';
+ if(backHandling143){backView143=tab;backSheet143=sh;return;}
+ if(!backView143){ensureBackRoot143();} // restored session
+ else if(backGesture143&&Date.now()-backGesture143<15000&&
+   ((tab!==backView143&&tab!=='home')||(sh&&sh!==backSheet143&&sh!=='logoutConfirm'))){
+   // A real navigation has its own entry. Root stays below it.
+   ensureBackRoot143();
+   pushBack143();backGesture143=0;
+ }
+ backView143=tab;backSheet143=sh;
+}
+window.addEventListener('popstate',()=>{
+ backGesture143=0;
+ if(!S.user)return;
+ backHandling143=true;
+ try{
+  if(S.busy||loadingCount||S.sh?.lock)return;
+  if(S.sh){S.sh=backSheet(S.sh);S.err='';render();return;}
+  if(S.tab!=='home'){
+   if(S.tab==='verifyqueue')queueRestore133();
+   S.tab=tabTrail.pop()||'home';S.err='';render();
+   if(['home','iuran','kas','set','personal'].includes(S.tab))loadFinance();
+   return;
+  }
+  openLogout143();
+ }finally{backView143=S.tab;backSheet143=S.sh?.t||'';backHandling143=false;}
+});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&S.sh&&!S.sh.lock&&!S.busy){S.sh=backSheet(S.sh);S.err='';render();}});
 document.addEventListener('change',ev=>{if(ev.target.id==='fauser'&&S.sh?.t==='f:admin')S.sh.selected=ev.target.value;});
 function poll130(){if(!canNotify()||document.hidden||S.busy||loadingCount)return;if(!S.sh&&['home','iuran','kas','personal'].includes(S.tab)&&(!F.data||Date.now()-F.freshAt>=TTL))return loadFinance(false,true);return refreshNotifications();}
