@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="smartblock-build" content="20261223.3">
+<meta name="smartblock-build" content="20261224.1">
 <meta name="smartblock-release" content="1.4.3">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zinWjfIEHcaIYNhLQyJi3HlsmcmRiEuT8TNbOrL+MJA=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0E+AiLG1u9klsWiz49/+OhMGdmDLxTO9xPHGqjkcn0o=' https://www.gstatic.com/firebasejs/12.9.0/firebase-app-compat.js https://www.gstatic.com/firebasejs/12.9.0/firebase-messaging-compat.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartBlock Dev</title>
 <meta name="theme-color" content="#105B46">
@@ -337,6 +337,49 @@ label.f.period-exempt input[type=checkbox]{appearance:auto;-webkit-appearance:ch
 .logout-confirm .sub{line-height:1.5}
 .logout-confirm .logout-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .logout-confirm .logout-actions .btn{margin:0;min-height:44px}
+
+/* v1.4.3 - Compact dashboard */
+.page-head.welcome-compact{padding:9px 12px;margin-bottom:10px;border-radius:13px}
+.welcome-compact .page-head-row{gap:10px}
+.welcome-compact .ph-greet{margin:0 0 2px;font-size:11px}
+.welcome-compact h1{font-size:clamp(17px,4.4vw,20px);line-height:1.2}
+.welcome-compact .ph-icon{flex-basis:36px;height:36px;font-size:16px}
+.welcome-compact .ph-sync{margin-top:5px;padding-top:0;font-size:11px}
+.welcome-compact .ph-sync .ib{flex-basis:36px;width:36px;height:36px}
+.q-center.q-home{padding:12px;margin-bottom:10px}
+.q-home .q-metrics{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:6px;margin:8px 0}
+.q-home .q-metric:first-child{grid-column:auto}
+.q-home .q-metric{padding:8px}
+.q-home .q-metric strong{font-size:clamp(15px,4.2vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.q-home .q-metric span{display:block;line-height:1.25;font-size:11px;margin-top:3px}
+.q-home .sub{margin:4px 0;font-size:11px}
+.q-home>.btn{min-height:38px;margin-top:5px;font-size:13px}
+.card.home-dues{padding:14px;margin-top:10px;min-width:0}
+.home-dues-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.home-dues-top h3{font-size:14px;margin:0}
+.home-dues-top span{font-size:12px;color:var(--mu)}
+.home-dues-chart{display:grid;grid-template-columns:minmax(82px,116px) minmax(0,1fr);align-items:center;gap:14px;margin:12px 0}
+.home-donut{aspect-ratio:1;display:grid;place-items:center;width:100%;border-radius:50%;position:relative}
+.home-donut-hole{background:var(--sf);width:72%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.home-donut-hole strong{font-size:clamp(20px,5.5vw,27px);font-variant-numeric:tabular-nums}
+.home-donut-hole span{font-size:10px;color:var(--mu)}
+.home-dues-legend{display:grid;gap:7px;min-width:0}
+.home-dues-legend>div{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:12px;line-height:1.25}
+.home-dues-legend i{width:9px;height:9px;border-radius:50%}
+.home-dues-legend b{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.home-dues-progress{font-size:11px;color:var(--mu);margin:0 0 10px}
+.home-dues-money{border-top:1px solid var(--ln);padding-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.home-dues-money>div{min-width:0}
+.home-dues-money span{display:block;color:var(--mu);font-size:11px;line-height:1.3}
+.home-dues-money strong{display:block;font-size:clamp(15px,4.1vw,20px);line-height:1.25;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:var(--pr)}
+.home-dues-money .home-due-left{grid-column:1/-1;border-top:1px solid var(--ln);padding-top:8px}
+.home-dues-money .home-due-left strong{font-size:clamp(20px,5vw,25px);color:var(--er)}
+.home-dues-note{font-size:11px;line-height:1.35;margin:8px 0 0;color:var(--mu)}
+.ar-shortcut .ar-small>span{min-width:0;overflow-wrap:anywhere}
+.kk-head .ph-actions{justify-content:flex-end;margin-top:8px}
+.kk-head .ph-actions .kk-record{min-height:38px;padding:0 14px;border-radius:10px;font-size:13px;line-height:1.2;gap:6px;white-space:nowrap}
+@media(max-width:340px){.home-dues-chart{gap:9px;grid-template-columns:minmax(76px,96px) minmax(0,1fr)}.home-dues-legend>div{font-size:11px;gap:5px}.card.home-dues{padding:10px}.q-home .q-metric{padding:6px}}
+
 </style>
 </head>
 <body>
@@ -388,7 +431,7 @@ const S = { boot: true, user: null, token: null, tab: 'home', kk: null, q: '', s
 
 
 // UI build is independent from the public/business API version.
-const SB_BUILD='20261223.3', SB_RELEASE='1.4.3';
+const SB_BUILD='20261224.1', SB_RELEASE='1.4.3';
 const UP={state:'checking',remote:null,flight:null,refreshing:false,loginChecking:false,error:''};
 function updateMessage(){
  if(UP.refreshing)return 'Memuat pembaruan…';
@@ -535,7 +578,7 @@ function kkRows() {
   return r.map(k => `<button class="row" data-a="kk" data-v="${esc(k.id)}"><span class="av">${esc((k.nama || '?')[0])}</span><span class="grow"><span class="t">${esc(k.nama)}</span><span class="s">${esc(k.kd)}, ${esc(k.alamat)}, ${k.anggota.length + 1} jiwa</span></span><span class="chip ${k.aktif === 'Y' ? 'no' : 'er'}">${k.aktif === 'Y' ? esc(k.status) : 'Nonaktif'}</span></button>`).join('');
 }
 
-const vKK = () => `${pageHeader('Data KK',S.kk?S.kk.filter(k=>k.aktif==='Y').length+' KK aktif dari '+S.kk.length+' terdaftar':'Kelola data keluarga dan kependudukan.','users',{sync:'kk',actions:(kkFreshAt?'':'<button class="ib" data-a="reload" aria-label="Muat ulang">'+ic('refresh',20)+'</button>')+'<button class="btn p" data-a="kkadd">'+ic('plus',18)+'Tambah</button>'})}
+const vKK = () => `${pageHeader('Data KK',S.kk?S.kk.filter(k=>k.aktif==='Y').length+' KK aktif dari '+S.kk.length+' terdaftar':'Kelola data keluarga dan kependudukan.','users',{sync:'kk',kk:true,actions:(kkFreshAt?'':'<button class="ib" data-a="reload" aria-label="Muat ulang">'+ic('refresh',20)+'</button>')+'<button class="btn p kk-record" data-a="kkadd">'+ic('plus',16)+'Tambah KK</button>'})}
 <div class="srch">${ic('search', 18)}<input id="q" type="search" placeholder="Cari nama, alamat, atau No. KK" value="${esc(S.q)}" aria-label="Cari KK"></div>
 <div class="card list" id="list">${kkRows()}</div>`;
 
@@ -742,10 +785,15 @@ function installFinance(r,year){N.seq++;N.working=false;F.data={residentHistory:
 function finNav(){return `<div class="mnav"><button class="ib l" data-a="fmonth" data-v="-1">${ic('chev')}</button><div class="mt">${monthTitle()}</div><button class="ib" data-a="fmonth" data-v="1" ${ym(F.m)>=NOW?'disabled':''}>${ic('chev')}</button></div>`;}
 function pageGreeting(){const hour=Number(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Jakarta'}).format(new Date()));return hour>=4&&hour<11?'Selamat pagi,':hour>=11&&hour<15?'Selamat siang,':hour>=15&&hour<18?'Selamat sore,':'Selamat malam,';}
 function headerSync(kind){const finance=kind==='finance',stamp=finance?F.lastSynced:kkFreshAt;if(finance&&!F.data||!finance&&!stamp)return '';const busy=finance&&F.refreshing,failed=finance&&!!F.error;const label=busy?'Memperbarui data…':failed?'Menampilkan data terakhir · Gagal memperbarui':stamp?'Diperbarui '+new Date(stamp).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB':'Data sebelumnya';return `<div class="ph-sync ${failed?'warn':''}"><span role="status">${ic(busy?'refresh':failed?'clock':'check',14)} ${esc(label)}</span><button class="ib" data-a="${finance?'freload':'reload'}" aria-label="Muat ulang data" ${busy?'disabled':''}>${ic('refresh',18)}</button></div>`;}
-function pageHeader(title,desc,icon,opts={}){const avatar=opts.greeting?esc((Array.from(String(S.user.nama||'?').trim())[0]||'?').toUpperCase()):ic(icon,23);return `<section class="page-head"><div class="page-head-row"><div class="page-head-copy">${opts.greeting?`<p class="ph-greet">${pageGreeting()}</p>`:''}<h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="ph-icon ${opts.greeting?'avatar':''}" aria-hidden="true">${avatar}</div></div>${opts.sync?headerSync(opts.sync):''}${opts.actions?`<div class="ph-actions">${opts.actions}</div>`:''}</section>`;}
+function pageHeader(title,desc,icon,opts={}){const avatar=opts.greeting?esc((Array.from(String(S.user.nama||'?').trim())[0]||'?').toUpperCase()):ic(icon,23);return `<section class="page-head${opts.greeting?' welcome-compact':''}${opts.kk?' kk-head':''}"><div class="page-head-row"><div class="page-head-copy">${opts.greeting?`<p class="ph-greet">${pageGreeting()}</p>`:''}<h1>${esc(title)}</h1>${opts.greeting?'':`<p>${esc(desc)}</p>`}</div><div class="ph-icon ${opts.greeting?'avatar':''}" aria-hidden="true">${avatar}</div></div>${opts.sync?headerSync(opts.sync):''}${opts.actions?`<div class="ph-actions">${opts.actions}</div>`:''}</section>`;}
 function finGuard(fn){if(!F.data){const head=S.tab==='home'?pageHeader(S.user.nama+(String(S.user.nama).endsWith('.')?'':'.'),'Mari jaga lingkungan kita bersama.','home',{greeting:true}):S.tab==='personal'?pageHeader('Iuran pribadi','Pantau pembayaran iuran rumah Anda.','wallet'):S.tab==='iuran'?pageHeader('Iuran warga','Pantau dan kelola pembayaran iuran warga.','wallet'):S.tab==='kas'?pageHeader('Kas lingkungan','Pantau pemasukan, pengeluaran, dan saldo kas.','chart'):S.tab==='set'?pageHeader('Pengaturan','Kelola periode dan pengaturan lingkungan. · Khusus Super Admin','gear'):'';return head+(F.error?`<div class="card"><p class="msg">${esc(F.error)}</p>${finBtn('freload','Coba lagi')}</div>`:'<div class="card"><div class="sk"></div><p class="sub">Memuat data...</p></div>');}return fn();}
 const currentCash=()=>F.data.kas.months.find(r=>r.ym===ym(F.m));
-function adminHome(){const m=F.m,a=F.data.kk.filter(k=>statusFin(k.id,m)!=='na'),free=a.filter(k=>billableFin(k.id,m)&&isExempt126(k.id,m)),due=a.filter(k=>!(billableFin(k.id,m)&&isExempt126(k.id,m))),paid=due.filter(k=>statusFin(k.id,m)==='paid'),pending=a.filter(k=>statusFin(k.id,m)==='pending'),unpaid=due.filter(k=>statusFin(k.id,m)!=='paid'&&statusFin(k.id,m)!=='pending'),p=due.length?Math.round(100*paid.length/due.length):0,target=due.reduce((n,k)=>n+monthNominal(k.id,m),0);return `${pageHeader(S.tab==='personal'?'Iuran pribadi':S.user.nama+(String(S.user.nama).endsWith('.')?'':'.'),S.tab==='personal'?'Pantau pembayaran iuran rumah Anda.':'Mari jaga lingkungan kita bersama.','home',{greeting:S.tab!=='personal',sync:'finance'})}${actionCenter133()}${S.user.kkId?finBtn('tab','Iuran pribadi','personal','b'):''}<h2>Ringkasan iuran per bulan</h2>${finNav()}<div class="card hero ds-hero"><div class="rw"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--sf2)" stroke-width="9"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--pr)" stroke-width="9" stroke-dasharray="${p*2.136} 214" transform="rotate(-90 40 40)"/></svg><span>${due.length?p+'%':'—'}</span></div><div><div class="sub">Target iuran bulan tagihan</div><div class="big">${RP(target)}</div><div class="sub">${paid.length} dari ${due.length} KK wajib iuran</div><div class="sub">Kas iuran diterima: ${RP(currentCash()?.pemasukan||0)}</div></div></div><div class="grid3">${[[a.length,'KK ditagih / bebas'],[due.length,'Wajib iuran'],[paid.length,'Terbayar wajib'],[pending.length,'Menunggu verifikasi'],[unpaid.length,'Belum bayar'],[free.length,'Bebas iuran']].map(([n,t])=>`<div class="stat ${t==='Belum bayar'&&n?'stat-unpaid127':''} ${t==='Terbayar wajib'?'ds-paid':t==='Bebas iuran'?'ds-free':t==='Menunggu verifikasi'?'ds-pending':''}">${ic(t==='Terbayar wajib'?'check':t==='Bebas iuran'?'shield':t==='Menunggu verifikasi'?'clock':t==='Belum bayar'?'clock':'users',19)}<b>${n}</b><span>${t}</span></div>`).join('')}</div><div class="card"><div class="kv"><span>Sisa tagihan wajib (termasuk pending)</span><b>${RP(due.filter(k=>statusFin(k.id,m)!=='paid').reduce((n,k)=>n+monthNominal(k.id,m),0))}</b></div><p class="sub">Penerimaan kas aktual tidak sama dengan pelunasan bulan tagihan. Pembayaran lama yang sudah diterima tetap tercatat.</p></div>${arCard()}`;}
+function adminHome(){const m=F.m,a=F.data.kk.filter(k=>statusFin(k.id,m)!=='na'),free=a.filter(k=>billableFin(k.id,m)&&isExempt126(k.id,m)),due=a.filter(k=>!(billableFin(k.id,m)&&isExempt126(k.id,m))),paid=due.filter(k=>statusFin(k.id,m)==='paid'),pending=due.filter(k=>statusFin(k.id,m)==='pending'),unpaid=due.filter(k=>statusFin(k.id,m)!=='paid'&&statusFin(k.id,m)!=='pending'),p=due.length?Math.round(100*paid.length/due.length):0,target=due.reduce((n,k)=>n+monthNominal(k.id,m),0);return `${pageHeader(S.tab==='personal'?'Iuran pribadi':S.user.nama+(String(S.user.nama).endsWith('.')?'':'.'),S.tab==='personal'?'Pantau pembayaran iuran rumah Anda.':'Mari jaga lingkungan kita bersama.','home',{greeting:S.tab!=='personal',sync:'finance'})}${actionCenter133()}${S.user.kkId?finBtn('tab','Iuran pribadi','personal','b'):''}<h2>Ringkasan iuran per bulan</h2>${finNav()}${homeDuesChart(a.length,due.length,paid.length,pending.length,unpaid.length,free.length,p,target,currentCash()?.pemasukan||0,due.filter(k=>statusFin(k.id,m)!=='paid').reduce((n,k)=>n+monthNominal(k.id,m),0),a.length?free.filter(k=>statusFin(k.id,m)==='pending').length:0)}${arCard()}`;}
+function homeDuesChart(total,due,paid,pending,unpaid,free,p,target,received,left,freePending=0){
+ const items=[['Terbayar wajib',paid,'#0F6B55'],['Menunggu verifikasi',pending,'#D49A24'],['Belum bayar',unpaid,'#B3261E'],['Bebas iuran',free,'#879E98']];
+ let offset=0;const parts=items.filter(x=>x[1]>0).map(x=>{const from=offset;offset+=x[1];return x[2]+' '+(from/total*100)+'% '+(offset/total*100)+'%'});const fill=total?'conic-gradient('+parts.join(',')+')':'var(--ln)';
+ return `<section class="card home-dues"><div class="home-dues-top"><h3>Komposisi status iuran</h3><span><b>${due}</b> KK wajib iuran</span></div><div class="home-dues-chart"><div class="home-donut" style="background:${fill}" role="img" aria-label="${total} KK ditagih atau bebas iuran"><div class="home-donut-hole"><strong>${total}</strong><span>Total KK</span></div></div><div class="home-dues-legend">${items.map(([label,n,color])=>`<div><i style="background:${color}" aria-hidden="true"></i><span>${label}</span><b>${n}</b></div>`).join('')}</div></div><p class="home-dues-progress">${due? p+'% KK wajib sudah lunas':'Tidak ada KK wajib iuran'}${freePending?' · '+freePending+' KK bebas iuran memiliki laporan menunggu (lihat antrean).':''}</p><div class="home-dues-money"><div><span>Target iuran bulan tagihan</span><strong>${RP(target)}</strong></div><div><span>Kas iuran diterima</span><strong>${RP(received)}</strong></div><div class="home-due-left"><span>Sisa tagihan wajib (termasuk pending)</span><strong>${RP(left)}</strong></div></div><p class="home-dues-note">Penerimaan kas aktual dapat mencakup pembayaran bulan tagihan lain.</p></section>`;
+}
 const periodLabel = ym => MN[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
 function paymentBanner(){const p=F.data.cfg.payment;if(!p)return `<div class="warn">Rekening iuran periode aktif belum tersedia. Hubungi pengurus sebelum melakukan transfer.</div>`;return `<section class="card payment-banner"><div class="payment-heading">${ic('wallet',20)} Rekening pembayaran iuran</div><p class="sub">Pembayaran iuran periode ${esc(periodLabel(p.mulai))} – ${esc(periodLabel(p.selesai))} dilakukan ke rekening berikut.</p><div class="payment-account"><div><div class="sub">${esc(p.bank)}</div><div class="big">${esc(p.noRekening)}</div><div class="sub">a.n. ${esc(p.atasNama)}</div></div>${finBtn('fcopybank',ic('copy',18)+' Salin','','')}</div><div class="sub">Ketua: ${esc(p.ketua)}</div></section>`;}
 function historySelected132(){
@@ -1154,7 +1202,7 @@ function age133(r){const t=Number(r.submittedAt);return r.submittedAt==null||!Nu
 function ageLabel133(r){const n=age133(r);if(n===null)return 'Waktu tidak tersedia';if(n<1)return 'Baru masuk';if(n<60)return n+' menit';if(n<1440)return Math.floor(n/60)+' jam';return Math.floor(n/1440)+' hari '+Math.floor(n%1440/60)+' jam';}
 function queueStats133(){return {count:N.count,total:N.data.reduce((a,r)=>a+Number(r.nominal||0),0),over:N.data.filter(r=>age133(r)!==null&&age133(r)>=1440).length};}
 function queueSync133(){return N.error?'Gagal memperbarui. Data terakhir mungkin berubah.':N.working?'Memperbarui antrean…':N.syncedAt?'Diperbarui '+new Date(N.syncedAt).toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'})+' WIB':'Memuat antrean…';}
-function actionCenter133(detail=false){if(!canQueue133())return '';const s=queueStats133(),known=s.count!==null,clear=known&&!s.count&&!N.error;return `<section class="q-center ${clear?'clear':''}"><div class="q-head">${ic(clear?'check':'bell',21)} ${detail?'Ringkasan antrean':'Perlu tindakan'}</div><p class="sub">Menunggu verifikasi · semua periode tagihan</p><div class="q-metrics"><div class="q-metric"><strong>${known?s.count:'—'}</strong><span>Laporan menunggu</span></div><div class="q-metric"><strong>${known?RP(s.total):'—'}</strong><span>Nominal menunggu</span></div><div class="q-metric ${s.over?'over':''}"><strong>${known?s.over:'—'}</strong><span>Menunggu ≥ 24 jam</span></div></div>${clear?'<p class="sub">Semua laporan sudah ditangani.</p>':''}<p class="sub" role="status">${esc(queueSync133())}</p>${detail?'':finBtn('qopen','Lihat semua laporan '+ic('chev',18),'','b')}</section>`;}
+function actionCenter133(detail=false){if(!canQueue133())return '';const s=queueStats133(),known=s.count!==null,clear=known&&!s.count&&!N.error;return `<section class="q-center ${detail?'':'q-home'} ${clear?'clear':''}"><div class="q-head">${ic(clear?'check':'bell',21)} ${detail?'Ringkasan antrean':'Perlu tindakan'}</div><p class="sub">Menunggu verifikasi · semua periode tagihan</p><div class="q-metrics"><div class="q-metric"><strong>${known?s.count:'—'}</strong><span>Laporan menunggu</span></div><div class="q-metric"><strong>${known?RP(s.total):'—'}</strong><span>Nominal menunggu</span></div>${detail?`<div class="q-metric ${s.over?'over':''}"><strong>${known?s.over:'—'}</strong><span>Menunggu ≥ 24 jam</span></div>`:''}</div>${clear?'<p class="sub">Semua laporan sudah ditangani.</p>':''}<p class="sub" role="status">${esc(queueSync133())}</p>${detail?'':finBtn('qopen','Lihat semua laporan '+ic('chev',18),'','b')}</section>`;}
 function queueShortcut133(){if(!canQueue133())return '';return `<div class="card q-short"><b>Verifikasi semua periode</b><p class="sub">${N.count===null?'Memuat antrean…':N.count+' laporan menunggu'} · Tidak terbatas pada bulan pilihan</p>${finBtn('qopen','Lihat antrean verifikasi','','b')}</div>`;}
 function queueRow133(r){const n=age133(r),periods=(r.periodes||[r.periode]).map(reportPeriod).join(', ');return `<button class="q-row" data-a="qreview" data-v="${esc(r.id)}"><span class="q-rowhead"><b>${esc(r.kd)} · ${esc(r.nama)}</b><strong>${esc(RP(r.nominal))}</strong></span><span class="q-periods">${esc(periods)}</span><span class="q-rowfoot"><span class="q-age ${n===null?'unknown':n>=1440?'over':''}">${esc(ageLabel133(r))}</span><span class="q-link">Cek bukti ${ic('chev',16)}</span></span></button>`;}
 function queueView133(){return pageHeader('Antrean verifikasi','Seluruh laporan iuran yang masih menunggu.','wallet')+`<div class="q-tools">${finBtn('qback','Kembali','','b')}${finBtn('qrefresh',ic('refresh',18)+' Muat ulang','','b')}</div>`+actionCenter133(true)+`<h2>Daftar laporan</h2><p class="sub">Diurutkan dari yang paling lama menunggu. Satu laporan dapat mencakup beberapa bulan.</p>${Q133.reviewing?'<p class="sub" role="status">Menyiapkan detail laporan…</p>':''}<div class="card list">${N.count===null?'<p class="empty">Memuat laporan…</p>':N.data.length?N.data.slice(0,Q133.limit).map(queueRow133).join(''):N.error?'<p class="empty">Status antrean belum dapat dipastikan. Muat ulang.</p>':'<p class="empty">Tidak ada laporan menunggu.</p>'}</div>${N.data.length>Q133.limit?finBtn('qmore','Tampilkan lebih banyak ('+Math.min(Q133.limit,N.data.length)+' dari '+N.data.length+')','','b'):''}`;}
